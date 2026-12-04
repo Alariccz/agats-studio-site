@@ -289,3 +289,140 @@ body {
     transition-property: opacity, color, background-color, border-color !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Journal article reading experience (/blog/[slug])                   */
+/* Calm editorial column: 18px body, generous leading, Agats palette. */
+/* ------------------------------------------------------------------ */
+
+/* Gentle entrance for article pages (opacity only, no motion choreography) */
+@keyframes article-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.article-fade-in {
+  animation: article-fade-in 0.6s ease-out both;
+}
+
+.article-body {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 680px;
+  color: #1d2b25;
+}
+
+.article-body p {
+  margin: 0 0 1.6em;
+}
+
+.article-body strong {
+  font-weight: 700;
+  color: #1d2b25;
+}
+
+.article-body a {
+  color: #0f7a55;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.article-body a:hover {
+  color: #1d2b25;
+}
+
+.article-body h2 {
+  font-family: var(--font-headline);
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #1d2b25;
+  margin: 2em 0 0.8em;
+}
+
+@media (min-width: 768px) {
+  .article-body h2 {
+    font-size: 38px;
+  }
+}
+
+.article-body ul {
+  margin: 0 0 1.6em;
+  padding-left: 1.4em;
+  list-style: none;
+}
+
+.article-body ul li {
+  position: relative;
+  margin-bottom: 1em;
+  padding-left: 0.4em;
+}
+
+.article-body ul li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.72em;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #0f7a55;
+}
+
+.article-body blockquote {
+  margin: 2em 0;
+  padding: 0.2em 0 0.2em 1.4em;
+  border-left: 4px solid #ff9ec4;
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #0f7a55;
+}
+
+.article-body .article-callout {
+  margin: 2em 0;
+  padding: 1.2em 1.4em;
+  border-radius: 20px;
+  background: #dcece4;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #1d2b25;
+}
+
+.article-body .article-callout strong {
+  color: #0f7a55;
+}
+
+.article-body .article-stat {
+  margin: 2.2em 0;
+  text-align: center;
+}
+
+.article-body .article-stat-value {
+  display: block;
+  font-family: var(--font-headline);
+  font-size: 64px;
+  line-height: 1;
+  color: #0f7a55;
+}
+
+.article-body .article-stat-label {
+  display: block;
+  margin-top: 0.6em;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(29, 43, 37, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-fade-in {
+    animation: none !important;
+  }
+}
