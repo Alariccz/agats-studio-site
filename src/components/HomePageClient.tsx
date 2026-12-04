@@ -4,9 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  BLOG_POSTS,
   HERO_WORDS,
   SITE_BRAND,
+  type BlogPost,
 } from "@/lib/content";
 import {
   DUR,
@@ -31,7 +31,7 @@ import { BlogCardsGrid } from "@/components/BlogCardsGrid";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HomePage() {
+export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
   const [wordIdx, setWordIdx] = useState(0);
   const heroWordRef = useRef<HTMLSpanElement | null>(null);
   const manifestoRef = useRef<HTMLElement | null>(null);
@@ -271,7 +271,7 @@ export default function HomePage() {
         </div>
 
         <BlogCardsGrid
-          posts={BLOG_POSTS.slice(0, 3)}
+          posts={latestPosts.slice(0, 3)}
           variant="on-blue"
           shape="scallop"
         />

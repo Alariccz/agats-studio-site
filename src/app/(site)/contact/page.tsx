@@ -13,6 +13,8 @@ export default function ContactPage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const asteriskRef = useRef<HTMLSpanElement | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -48,9 +50,27 @@ export default function ContactPage() {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error || "Failed to send message. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setErrorMessage("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -198,13 +218,20 @@ export default function ContactPage() {
                   </div>
                 </div>
 
+                {errorMessage && (
+                  <p className="rounded-xl border border-red-700/30 bg-red-50 px-4 py-3 text-sm text-red-800">
+                    {errorMessage}
+                  </p>
+                )}
+
                 <div className="pt-2">
                   <button
                     type="submit"
+                    disabled={submitting}
                     data-cursor="SEND"
-                    className="font-headline text-[26px] tracking-wider text-[#1d2b25] uppercase underline decoration-2 underline-offset-8 transition-colors hover:text-[#0f7a55]"
+                    className="font-headline text-[26px] tracking-wider text-[#1d2b25] uppercase underline decoration-2 underline-offset-8 transition-colors hover:text-[#0f7a55] disabled:opacity-50"
                   >
-                    SEND
+                    {submitting ? "SENDING..." : "SEND"}
                   </button>
                 </div>
               </form>
