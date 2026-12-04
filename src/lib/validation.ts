@@ -1,0 +1,101 @@
+import { z } from "zod";
+import type { ArticleBlock } from "@/lib/content";
+
+export const articleBlockSchema: z.ZodType<ArticleBlock> = z.discriminatedUnion(
+  "type",
+  [
+    z.object({ type: z.literal("heading"), text: z.string().min(1) }),
+    z.object({ type: z.literal("paragraph"), text: z.string().min(1) }),
+    z.object({
+      type: z.literal("list"),
+      items: z.array(z.string().min(1)).min(1),
+    }),
+    z.object({ type: z.literal("quote"), text: z.string().min(1) }),
+    z.object({ type: z.literal("callout"), text: z.string().min(1) }),
+    z.object({
+      type: z.literal("stat"),
+      value: z.string().min(1),
+      label: z.string().min(1),
+    }),
+  ]
+);
+
+export const postInputSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Slug minimal 2 karakter")
+    .max(160)
+    .regex(/^[a-z0-9-]+$/, "Slug hanya boleh huruf kecil, angka, dan tanda hubung"),
+  contentType: z.enum(["article", "news"]).default("article"),
+  status: z.enum(["draft", "published"]).default("draft"),
+  featured: z.boolean().default(false),
+
+  title: z.string().trim().min(3, "Judul (EN) minimal 3 karakter").max(220),
+  excerpt: z.string().trim().min(10, "Ringkasan (EN) minimal 10 karakter").max(600),
+  body: z.array(articleBlockSchema).min(1, "Konten (EN) minimal 1 blok"),
+
+  titleId: z.string().trim().min(3, "Judul (ID) minimal 3 karakter").max(220),
+  excerptId: z.string().trim().min(10, "Ringkasan (ID) minimal 10 karakter").max(600),
+  bodyId: z.array(articleBlockSchema).min(1, "Konten (ID) minimal 1 blok"),
+
+  type: z.string().trim().min(2).max(40).optional(),
+  categories: z.array(z.string().trim().min(1)).min(1, "Pilih minimal 1 kategori"),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal harus YYYY-MM-DD"),
+  readingMinutes: z.coerce.number().int().min(1).max(60).optional(),
+  author: z.string().trim().min(2).max(80).default("Tim Agats"),
+  palette: z
+    .tuple([z.string().regex(/^#[0-9a-fA-F]{6}$/), z.string().regex(/^#[0-9a-fA-F]{6}$/)])
+    .default(["#0f7a55", "#1d2b25"]),
+  photo: z.string().trim().optional().nullable(),
+  sources: z.array(z.string().trim().min(1)).default([]),
+});
+
+export const postUpdateSchema = postInputSchema.partial();
+
+export const inquiryCreateSchema = z.object({
+  name: z.string().trim().min(2, "Nama minimal 2 karakter").max(120),
+  email: z.string().trim().email("Format email tidak valid").max(160),
+  phone: z.string().trim().max(40).optional().default(""),
+  message: z.string().trim().min(10, "Pesan minimal 10 karakter").max(5000),
+});
+
+export const inquiryUpdateSchema = z.object({
+  status: z.enum(["new", "replied", "archived"]),
+});
+
+export const loginSchema = z.object({
+  email: z.string().trim().email("Format email tidak valid"),
+  password: z.string().min(6, "Password minimal 6 karakter"),
+});
+
+export function slugify(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 120);
+}
+
+export function estimateReadingMinutes(blocks: ArticleBlock[]): number {
+  const words = blocks
+    .map((block) => {
+      if (block.type === "list") return block.items.join(" ");
+      if (block.type === "stat") return `${block.value} ${block.label}`;
+      return block.text;
+    })
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+export type PostInput = z.infer<typeof postInputSchema>;
+export type PostUpdateInput = z.infer<typeof postUpdateSchema>;
+export type InquiryCreateInput = z.infer<typeof inquiryCreateSchema>;

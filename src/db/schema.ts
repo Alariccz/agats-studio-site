@@ -1,0 +1,86 @@
+import {
+  boolean,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+import type { ArticleBlock } from "@/lib/content";
+
+export type PostContentType = "article" | "news";
+export type PostStatus = "draft" | "published";
+export type InquiryStatus = "new" | "replied" | "archived";
+export type AdminRole = "admin" | "editor";
+
+export const adminUsers = pgTable("admin_users", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  email: text("email").notNull().unique(),
+  name: text("name").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  role: text("role").$type<AdminRole>().notNull().default("admin"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const posts = pgTable("posts", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  slug: text("slug").notNull().unique(),
+  contentType: text("content_type")
+    .$type<PostContentType>()
+    .notNull()
+    .default("article"),
+  status: text("status").$type<PostStatus>().notNull().default("draft"),
+  featured: boolean("featured").notNull().default(false),
+
+  // English (default)
+  title: text("title").notNull(),
+  excerpt: text("excerpt").notNull(),
+  body: jsonb("body").$type<ArticleBlock[]>().notNull().default([]),
+
+  // Bahasa Indonesia
+  titleId: text("title_id").notNull(),
+  excerptId: text("excerpt_id").notNull(),
+  bodyId: jsonb("body_id").$type<ArticleBlock[]>().notNull().default([]),
+
+  // Display metadata
+  type: text("type").notNull().default("Article"),
+  categories: jsonb("categories").$type<string[]>().notNull().default([]),
+  date: text("date").notNull(), // ISO YYYY-MM-DD
+  readingMinutes: integer("reading_minutes").notNull().default(5),
+  author: text("author").notNull().default("Tim Agats"),
+  palette: jsonb("palette")
+    .$type<[string, string]>()
+    .notNull()
+    .default(["#0f7a55", "#1d2b25"]),
+  photo: text("photo"),
+  sources: jsonb("sources").$type<string[]>().notNull().default([]),
+
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const inquiries = pgTable("inquiries", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull().default(""),
+  message: text("message").notNull(),
+  status: text("status").$type<InquiryStatus>().notNull().default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export type AdminUserRow = typeof adminUsers.$inferSelect;
+export type PostRow = typeof posts.$inferSelect;
+export type InquiryRow = typeof inquiries.$inferSelect;
