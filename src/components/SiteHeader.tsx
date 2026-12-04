@@ -20,6 +20,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/" || pathname === "";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [surface, setSurface] = useState<HeaderSurface>(isHome ? "emerald" : "cream");
@@ -191,8 +192,11 @@ export function SiteHeader() {
 
   const handleToggle = () => {
     if (!menuOpen) {
+      setHoveredHref(null);
       openScrollYRef.current = window.scrollY;
       setHidden(false);
+    } else {
+      setHoveredHref(null);
     }
     setMenuOpen((prev) => !prev);
   };
@@ -284,7 +288,7 @@ export function SiteHeader() {
         </nav>
       </header>
 
-      {/* Full-screen navigation dialog: hovered link white -> #AAAAAA in 0.15s, others stay white */}
+      {/* Full-screen navigation dialog: numbered editorial index + sibling dimming */}
       <div
         ref={overlayRef}
         id="fullscreen-navigation"
@@ -294,27 +298,56 @@ export function SiteHeader() {
         onClick={(e) => {
           if (e.target === overlayRef.current) setMenuOpen(false);
         }}
-        className="fixed inset-0 z-40 hidden flex-col items-center justify-center bg-[#0f7a55] px-6 text-[#f3f0ea]"
+        className="fixed inset-0 z-40 hidden flex-col justify-between overflow-y-auto bg-[#0f7a55] px-[var(--padding-x)] pt-[calc(var(--nav-height)+24px)] pb-6 text-[#f3f0ea]"
       >
-        <nav aria-label="Overlay Navigation">
-          <ul ref={linksWrapRef} className="flex flex-col items-center gap-1 md:gap-2">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href} className="overflow-hidden">
-                <div data-menu-item="">
-                  <TransitionLink
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    data-cursor="GO"
-                    className="block text-center font-headline text-[54px] leading-[0.94] uppercase text-[#f3f0ea] transition-colors ease-out hover:text-[#ff9ec4] md:text-[108px] lg:text-[148px]"
-                    style={{ transitionDuration: `${DUR.navHover}s` }}
-                  >
-                    {item.label}
-                  </TransitionLink>
-                </div>
-              </li>
-            ))}
+        <div />
+
+        <nav aria-label="Overlay Navigation" className="mx-auto w-full max-w-[1170px]">
+          <ul
+            ref={linksWrapRef}
+            onMouseLeave={() => setHoveredHref(null)}
+            className="flex flex-col items-start gap-1 md:gap-2"
+          >
+            {NAV_LINKS.map((item, idx) => {
+              const num = String(idx + 1).padStart(2, "0");
+              const isHovered = hoveredHref === item.href;
+              const isDimmed = hoveredHref !== null && !isHovered;
+              return (
+                <li key={item.href} className="w-full overflow-hidden">
+                  <div data-menu-item="">
+                    <TransitionLink
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      onMouseEnter={() => setHoveredHref(item.href)}
+                      data-cursor="GO"
+                      className={`inline-flex items-baseline gap-4 font-headline text-[44px] leading-[0.94] uppercase transition-all ease-out sm:text-[58px] md:gap-6 md:text-[104px] lg:text-[138px] ${
+                        isHovered
+                          ? "translate-x-3 text-[#ff9ec4]"
+                          : "text-[#f3f0ea]"
+                      } ${isDimmed ? "opacity-35" : "opacity-100"}`}
+                      style={{ transitionDuration: `${DUR.navHover}s` }}
+                    >
+                      <span className="font-headline text-xl tracking-wider text-[#ff9ec4] tabular-nums md:text-3xl">
+                        {num}
+                      </span>
+                      <span>{item.label}</span>
+                    </TransitionLink>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </nav>
+
+        <div className="mx-auto flex w-full max-w-[1170px] flex-wrap items-center justify-between gap-3 border-t border-[#f3f0ea]/20 pt-5 text-xs font-medium tracking-[0.12em] text-[#f3f0ea]/80 uppercase md:text-sm">
+          <span>Asmat, South Papua — Working Worldwide</span>
+          <a
+            href="mailto:hello@agats.studio"
+            className="text-[#ff9ec4] transition-colors hover:text-[#f3f0ea]"
+          >
+            hello@agats.studio
+          </a>
+        </div>
       </div>
     </>
   );

@@ -24,7 +24,11 @@ const MONTAGE_FRAMES: MontageFrame[] = [
 ];
 
 /** Photo montage with hard cuts between scenes (all frames stay mounted so cuts are instant). */
-export function HeroMontageVideo() {
+export function HeroMontageVideo({
+  className = "aspect-[4/3.6] rounded-[24px]",
+}: {
+  className?: string;
+}) {
   const [sceneIdx, setSceneIdx] = useState(0);
 
   useEffect(() => {
@@ -49,7 +53,7 @@ export function HeroMontageVideo() {
     <div
       role="img"
       aria-label="Agats reel placeholder montage"
-      className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[24px] bg-[#1d2b25] shadow-sm"
+      className={`relative w-full overflow-hidden bg-[#1d2b25] shadow-sm ${className}`}
     >
       {MONTAGE_FRAMES.map((frame, idx) => (
         <img

@@ -1,27 +1,18 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { BlogPost } from "@/lib/content";
 import {
-  HERO_WORDS,
-  SITE_BRAND,
-  type BlogPost,
-} from "@/lib/content";
-import {
-  DUR,
   EASE_IO,
   EASE_LINEAR,
   EASE_OUT,
-  HERO_WORD_INTERVAL_MS,
   MANIFESTO_TIMELINE,
-  STAGGER,
   prefersReducedMotion,
 } from "@/lib/motion";
-import {
-  AsteriskIcon,
-  ScallopedBlobShape,
-} from "@/components/Icons";
+import { AsteriskIcon } from "@/components/Icons";
+import { AgatsHeroSection } from "@/components/AgatsHeroSection";
 import { TransitionLink } from "@/components/PageTransition";
 import { ServicesSection } from "@/components/ServicesSection";
 import { FeaturedWorkSection } from "@/components/FeaturedWorkSection";
@@ -32,47 +23,21 @@ import { BlogCardsGrid } from "@/components/BlogCardsGrid";
 gsap.registerPlugin(ScrollTrigger);
 
 export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
-  const [wordIdx, setWordIdx] = useState(0);
-  const heroWordRef = useRef<HTMLSpanElement | null>(null);
   const manifestoRef = useRef<HTMLElement | null>(null);
   const waveSvgRef = useRef<SVGSVGElement | null>(null);
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const manifestoH2Ref = useRef<HTMLHeadingElement | null>(null);
 
-  // Cycle hero middle word starting from "ALL-IN-ONE"
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setWordIdx((prev) => (prev + 1) % HERO_WORDS.length);
-    }, HERO_WORD_INTERVAL_MS);
-    return () => window.clearInterval(id);
-  }, []);
-
-  // Animate hero split chars on word change
-  useEffect(() => {
-    if (!heroWordRef.current) return;
-    const reduced = prefersReducedMotion();
-    const chars = heroWordRef.current.querySelectorAll("[data-hero-char]");
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        chars,
-        reduced ? { opacity: 0.4 } : { opacity: 0.3, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.base,
-          stagger: STAGGER.char,
-          ease: EASE_OUT,
-        }
-      );
-    }, heroWordRef);
-    return () => ctx.revert();
-  }, [wordIdx]);
-
-  // Pinned Blue Manifesto two-stage sequence:
-  // 1) Solid wavy text1 slides across the curve first (opaque, never transparent)
+  // Pinned Manifesto two-stage sequence:
+  // 1) Solid wavy text1 slides across the curve first
   // 2) After text1 exits, text2 rises and fades in cleanly
   useEffect(() => {
-    if (!manifestoRef.current || !textPathRef.current || !waveSvgRef.current || !manifestoH2Ref.current) {
+    if (
+      !manifestoRef.current ||
+      !textPathRef.current ||
+      !waveSvgRef.current ||
+      !manifestoH2Ref.current
+    ) {
       return;
     }
 
@@ -102,7 +67,6 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
         },
       });
 
-      // Stage 1: Wavy opaque text1 slides along the curve
       tl.to(
         textPathRef.current,
         {
@@ -112,7 +76,6 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
         },
         0
       )
-        // Fade wavy text1 out as it completes its slide
         .to(
           waveSvgRef.current,
           {
@@ -122,7 +85,6 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
           },
           MANIFESTO_TIMELINE.waveFadeAt
         )
-        // Stage 2: Text2 appears only after text1 finishes sliding
         .to(
           manifestoH2Ref.current,
           {
@@ -133,74 +95,26 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
           },
           MANIFESTO_TIMELINE.statementInAt
         )
-        // Hold text2 clearly visible through the remainder of the pinned track
-        .to(
-          manifestoH2Ref.current,
-          {
-            opacity: 1,
-            duration: MANIFESTO_TIMELINE.statementHoldDur,
-          }
-        );
+        .to(manifestoH2Ref.current, {
+          opacity: 1,
+          duration: MANIFESTO_TIMELINE.statementHoldDur,
+        });
     }, manifestoRef);
 
     return () => ctx.revert();
   }, []);
 
-  const currentWord = HERO_WORDS[wordIdx];
-
   return (
     <>
-      {/* SECTION 0: Full-viewport emerald hero (exact padding 16px mobile, 20px desktop) */}
+      {/* SECTION 0: Flat-Graphic Asymmetric Agats Hero */}
+      <AgatsHeroSection />
+
+      {/* SECTION 1: Pinned Wavy Pink Manifesto */}
       <section
-        data-orange-section="true"
-        className="relative flex h-svh min-h-[652px] w-full flex-col justify-between bg-[#0f7a55] p-[var(--padding-x)] text-[#f3f0ea]"
+        ref={manifestoRef}
+        data-cursor-color="#0f7a55"
+        className="relative h-[400vh] md:h-[500vh]"
       >
-        <div className="mt-[58px] text-xs leading-tight font-medium text-[#f3f0ea]/95 md:text-sm">
-          <p>{SITE_BRAND.taglineLine1}</p>
-          <p>{SITE_BRAND.taglineLine2}</p>
-        </div>
-
-        <div className="flex flex-col">
-          <h1 className="display-type flex flex-col text-[#f3f0ea]">
-            <span>Your</span>
-            <span
-              ref={heroWordRef}
-              className="inline-block min-h-[0.86em] text-[#f3f0ea]"
-              aria-live="polite"
-            >
-              {currentWord.split("").map((ch, idx) => (
-                <span
-                  key={`${currentWord}-${idx}`}
-                  data-hero-char=""
-                  className="inline-block"
-                >
-                  {ch === " " ? "\u00A0" : ch}
-                </span>
-              ))}
-            </span>
-          </h1>
-
-          <div className="mt-1 flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
-            <h1 className="display-type text-[#f3f0ea]">agency</h1>
-            <div className="flex items-center gap-4 md:gap-5">
-              <AsteriskIcon className="spin-pinwheel size-20 text-[#ff9ec4] md:size-28 lg:size-32" />
-              <TransitionLink
-                href="/contact/"
-                data-cursor="BOND"
-                className="blob-cta-wobble group relative inline-flex size-24 shrink-0 items-center justify-center bg-[#ff9ec4] text-[#1d2b25] md:size-32"
-              >
-                <ScallopedBlobShape className="pointer-events-none absolute -inset-1 size-[108%] text-[#ff9ec4] transition-transform duration-500 group-hover:rotate-12" />
-                <span className="relative z-10 font-headline text-base tracking-wide uppercase md:text-lg">
-                  LET&apos;S BOND
-                </span>
-              </TransitionLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 1: Pinned Forest Manifesto */}
-      <section ref={manifestoRef} data-cursor-color="#0f7a55" className="relative h-[400vh] md:h-[500vh]">
         <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#ff9ec4] text-[#0f7a55]">
           <div className="absolute top-0 left-0 flex items-center gap-1.5 p-[var(--padding-x)] text-[#0f7a55]">
             <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55] md:size-6" />
@@ -228,7 +142,7 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
                 fill="#0f7a55"
                 className="font-headline text-[82px] uppercase md:text-[112px]"
               >
-                THE BOND BEHIND BRAND SUCCESS
+                CRAFTED TO MOVE BRANDS FORWARD
               </textPath>
             </text>
           </svg>
@@ -247,44 +161,57 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
       {/* SECTION 2 & 3: Services Accordion + Emerald Pill CTA */}
       <ServicesSection />
 
-      {/* SECTION 4: Featured Work List */}
+      {/* SECTION 4: Featured Work List + Floating Cursor Preview */}
       <FeaturedWorkSection />
 
-      {/* SECTION 5: Our Clients (Stats + Spring + Badge + Marquee) */}
+      {/* SECTION 5: Clients Monumental Spring-Coil + 9.6 Badge + Marquee */}
       <ClientsSection showTestimonials={false} />
 
-      {/* SECTION 6: Pinned Bond section — converging emerald circles over cream reveal "NICE TO / BOND / WITH YOU" */}
+      {/* SECTION 6: Deep Forest Arch Studio Ethos Showcase */}
       <BondCirclesSection />
 
-      {/* SECTION 7: Latest News / Blog Cards on Emerald #0F7A55 */}
-      <section className="relative bg-[#0f7a55] pt-4 pb-6 text-[#f3f0ea] md:py-10">
-        <div className="mb-8 flex items-center gap-1.5 px-[var(--padding-x)] md:mb-12 md:justify-center">
-          <AsteriskIcon className="spin-asterisk size-5 text-[#ff9ec4] md:size-6" />
-          <p className="h3-type">LATEST NEWS</p>
-        </div>
+      {/* SECTION 7: Studio Journal / Blog Cards on Emerald #0F7A55 */}
+      <section className="relative bg-[#0f7a55] pt-8 pb-12 text-[#f3f0ea] md:py-14">
+        <div className="mx-auto mb-10 flex max-w-[1240px] flex-col items-start justify-between gap-6 px-[var(--padding-x)] md:mb-14 md:flex-row md:items-end">
+          <div className="max-w-[740px]">
+            <div className="mb-4 flex items-center gap-1.5">
+              <AsteriskIcon className="spin-asterisk size-5 text-[#ff9ec4] md:size-6" />
+              <p className="h3-type">STUDIO JOURNAL</p>
+            </div>
+            <h2 className="h2-type leading-[1.04]! text-[#f3f0ea]">
+              We create, but we also reflect. Explore what we’ve been
+              thinking about lately.
+            </h2>
+          </div>
 
-        <div className="mx-auto max-w-[808px] px-[var(--padding-x)] text-center">
-          <h2 className="h2-type leading-[1.04]! text-[#f3f0ea]">
-            We create, but we also reflect. Explore what we’ve been
-            thinking about lately.
-          </h2>
+          <TransitionLink
+            href="/blog/"
+            data-cursor="READ"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#f3f0ea]/40 px-6 py-3 font-headline text-xl tracking-wider text-[#f3f0ea] uppercase transition-colors duration-200 hover:border-[#ff9ec4] hover:text-[#ff9ec4]"
+          >
+            <span>SEE ALL STORIES</span>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </TransitionLink>
         </div>
 
         <BlogCardsGrid
           posts={latestPosts.slice(0, 3)}
           variant="on-blue"
-          shape="scallop"
+          shape="arch"
         />
-
-        <div className="mt-10 flex justify-center">
-          <TransitionLink
-            href="/blog/"
-            data-cursor="READ"
-            className="font-headline text-[26px] tracking-wider text-[#f3f0ea] uppercase underline underline-offset-6 transition-colors hover:text-[#ff9ec4]"
-          >
-            SEE MORE
-          </TransitionLink>
-        </div>
       </section>
     </>
   );

@@ -135,8 +135,8 @@ export const SITE_BRAND = {
   definitionMiddle: " honors the boardwalk town of ",
   definitionAccent: "Asmat, South Papua",
   definitionSuffix: "—where wooden bridges and timeless craft connect communities.",
-  transitionLine1: "THE BOND BEHIND",
-  transitionLine2: "BOLD BRAND WORK",
+  transitionLine1: "CRAFTED FROM PAPUA",
+  transitionLine2: "BOLD MOTION DNA",
 };
 
 export const HERO_WORDS = ["all-in-one", "creative", "digital", "branding"];

@@ -397,6 +397,13 @@ export function StudioPreloader({
               },
               3.4
             )
+            .call(
+              () => {
+                window.dispatchEvent(new CustomEvent("agats:preloader-done"));
+              },
+              [],
+              3.95
+            )
             .to(
               overlay,
               {
@@ -478,10 +485,10 @@ export function StudioPreloader({
       {/* Center Lockup: Pink Scallop + Emerald Spiral Squircle + "agats." */}
       <div
         ref={lockupRef}
-        className="flex items-center gap-6 px-6 will-change-transform md:gap-7"
+        className="flex items-center gap-4 px-6 will-change-transform sm:gap-6 md:gap-7"
         style={{ opacity: 0 }}
       >
-        <div className="relative flex size-20 shrink-0 items-center justify-center md:size-[92px]">
+        <div className="relative flex size-16 shrink-0 items-center justify-center sm:size-20 md:size-[92px]">
           {/* Flat Agats Pink scalloped seal behind the squircle */}
           <div
             ref={scallopRef}
@@ -559,7 +566,7 @@ export function StudioPreloader({
               viewBox="-6 6 408 156"
               fill="none"
               overflow="visible"
-              className="block aspect-[408/156] h-[54px] w-auto md:h-[66px]"
+              className="block aspect-[408/156] h-[44px] w-auto sm:h-[54px] md:h-[66px]"
               aria-hidden="true"
             >
               <g
