@@ -202,6 +202,8 @@ export type Credit = { role: string; name: string }
 export interface StickerSlapFooterProps {
   /** The giant script wordmark. Letters a–z, `!` and `.`; anything else is a space. */
   wordmark?: string
+  /** Wordmark typography style: built-in cursive "script" or the geometric "agats" brand mark. */
+  wordmarkStyle?: "script" | "agats"
   /** Where the small wordmark in the top bar points. */
   homeHref?: string
   /** The starburst link in the top-left corner. `""` hides it. */
@@ -328,6 +330,8 @@ const CSS =
   ".ssf-logo{display:block;color:var(--ssf-ink)}" +
   ".ssf-logo svg{height:clamp(24px,2.5cqw,34px);width:auto}" +
   ".ssf-logo path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}" +
+  ".ssf-logo.ssf-logo-agats svg{height:clamp(24px,2.3cqw,32px)}" +
+  ".ssf-logo.ssf-logo-agats path{stroke-width:14}" +
   ".ssf-chat{justify-self:end;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ssf-ink);transition:transform .45s cubic-bezier(.2,1.6,.3,1)}" +
   ".ssf-chat svg{width:24px;height:24px}" +
   ".ssf-chat:hover{transform:rotate(-14deg) scale(1.12)}" +
@@ -366,6 +370,8 @@ const CSS =
   ".ssf-wm-btn{display:block;width:100%;border-radius:0 !important;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
   ".ssf-wm{width:100%;height:auto;color:var(--ssf-cream)}" +
   ".ssf-wm path{fill:none;stroke:currentColor;stroke-width:" + STROKE + ";stroke-linecap:round;stroke-linejoin:round}" +
+  ".ssf-wm.ssf-wm-agats path{stroke-width:16.5}" +
+  ".ssf-wm-dot{transform-box:fill-box;transform-origin:center}" +
   // stickers
   ".ssf-st{position:absolute;z-index:3;translate:-50% -50%;touch-action:none;user-select:none;-webkit-user-select:none}" +
   ".ssf-st-btn{display:block;width:100%;cursor:grab;rotate:calc(var(--r) + var(--tilt,0deg));transition:rotate .5s cubic-bezier(.2,1.4,.3,1)}" +
@@ -410,6 +416,8 @@ const CSS =
   ".ssf .ssf-wm path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px);stroke-dashoffset:calc(var(--l,3000px) + 4px)}" +
   ".ssf:not(.is-in) .ssf-wm path{visibility:hidden}" +
   ".ssf.is-in .ssf-wm path{animation:ssf-write var(--dur) var(--at) cubic-bezier(.55,.1,.35,1) both}" +
+  ".ssf:not(.is-in) .ssf-wm-dot{opacity:0}" +
+  ".ssf.is-in .ssf-wm-dot{animation:ssf-pop .55s var(--at) cubic-bezier(.2,1.7,.3,1) both}" +
   ".ssf:not(.is-in) .ssf-st-slap{opacity:0}" +
   ".ssf.is-in .ssf-st-slap{animation:ssf-slap .62s var(--at) cubic-bezier(.3,1.5,.4,1) both}" +
   ".ssf.is-in .ssf-ring{animation:ssf-ring .7s var(--at) cubic-bezier(.2,.8,.2,1) both}" +
@@ -602,6 +610,7 @@ type Placed = { x: number; y: number }
 
 export default function StickerSlapFooter({
   wordmark = "sunny",
+  wordmarkStyle = "script",
   homeHref = "#",
   navLabel = "work",
   navHref = "#",
@@ -642,6 +651,7 @@ export default function StickerSlapFooter({
   const [order, setOrder] = React.useState<number[]>([])
   const drag = React.useRef<{ i: number; id: number; sx: number; sy: number; px: number; py: number; lx: number; t: number; tilt: number; w: number; h: number; went: boolean } | null>(null)
 
+  const isAgats = wordmarkStyle === "agats"
   const word = React.useMemo(() => layoutScript(wordmark), [wordmark])
   const small = word
   const pad = STROKE / 2 + 0.6
@@ -652,8 +662,28 @@ export default function StickerSlapFooter({
   const cutH = CUT - vbY
   const smallVb = [-pad - 1, small.top - pad, Math.max(small.width, 1) + pad * 2 + 2 - small.top * SLANT, -small.top + pad * 2 + 1].map(round).join(" ")
 
+  const agatsVbW = 410
+  const agatsVbH = 154
+  const agatsStrokes: { d: string; at: number; dur: number }[] = [
+    // a (1)
+    { d: "M70 70 A30 30 0 1 0 70 70.01", at: 1.05, dur: 0.34 },
+    { d: "M70 40 V100", at: 1.32, dur: 0.18 },
+    // g (with Asmat spiral tail)
+    { d: "M155 70 A30 30 0 1 0 155 70.01", at: 1.44, dur: 0.34 },
+    { d: "M155 40 V118 A30 30 0 0 1 125 148 A18 18 0 0 1 107 130 A9 9 0 0 1 116 121", at: 1.7, dur: 0.42 },
+    // a (2)
+    { d: "M240 70 A30 30 0 1 0 240 70.01", at: 2.0, dur: 0.34 },
+    { d: "M240 40 V100", at: 2.26, dur: 0.18 },
+    // t
+    { d: "M276 16 V84 A16 16 0 0 0 292 100 H298", at: 2.38, dur: 0.26 },
+    { d: "M262 42 H296", at: 2.6, dur: 0.16 },
+    // s
+    { d: "M359 49 C352 37 322 37 320 54 C318 70 361 66 361 84 C361 103 328 106 317 92", at: 2.68, dur: 0.38 },
+  ]
+  const agatsDotAt = 3.02
+
   const spots = React.useMemo(() => stickerSpots(word, stickers.length, 3), [word, stickers.length])
-  const drawDur = clamp(0.7 + word.width / 45, 1.1, 2.6)
+  const drawDur = isAgats ? 2.0 : clamp(0.7 + word.width / 45, 1.1, 2.6)
   const writeAt = 1.05
   const toPct = (s: Spot) => ({ x: ((s.x - s.y * SLANT - vbX) / vbW) * 100, y: ((s.y - vbY) / vbH) * 100 })
 
@@ -662,7 +692,9 @@ export default function StickerSlapFooter({
     const spot = spots[i] ?? { x: 0, y: 0, size: 11, rotate: 0, depth: 1 }
     const auto = toPct(spot)
     const home = { x: o.x ?? auto.x, y: o.y ?? auto.y }
-    const xf = clamp((home.x / 100) * vbW + vbX, 0, word.width) / Math.max(word.width, 1)
+    const xf = isAgats
+      ? clamp(home.x / 100, 0, 1)
+      : clamp((home.x / 100) * vbW + vbX, 0, word.width) / Math.max(word.width, 1)
     return {
       i,
       kind: (o.kind ?? "burst") as StickerKind,
@@ -678,9 +710,9 @@ export default function StickerSlapFooter({
       delay: writeAt + drawDur * Math.pow(xf, 0.92) + 0.08,
     }
   })
-  const endAt = writeAt + drawDur + word.extra.length * 0.16 + 0.5
+  const endAt = isAgats ? agatsDotAt + 0.45 : writeAt + drawDur + word.extra.length * 0.16 + 0.5
 
-  useStrokeLengths(rootRef, wordmark + run)
+  useStrokeLengths(rootRef, wordmark + wordmarkStyle + run)
 
   // The storyboard plays once, the first time a fifth of it is on screen.
   React.useEffect(() => {
@@ -856,7 +888,7 @@ export default function StickerSlapFooter({
     "--ssf-accent": accent,
     "--ssf-sans": fontSans,
     "--ssf-wmh": wordmarkMaxHeight,
-    "--ssf-ar": String(round(vbW / cutH)),
+    "--ssf-ar": String(round(isAgats ? agatsVbW / agatsVbH : vbW / cutH)),
     minHeight: height,
   } as React.CSSProperties
 
@@ -973,10 +1005,31 @@ export default function StickerSlapFooter({
         ) : (
           <span />
         )}
-        <a className="ssf-logo" {...linkProps(homeHref)} aria-label={wordmark + ", home"}>
-          <svg viewBox={smallVb} aria-hidden="true" focusable="false">
-            <path d={small.main + small.extra.join("")} data-draw="" transform="skewX(-9)" />
-          </svg>
+        <a className={"ssf-logo" + (isAgats ? " ssf-logo-agats" : "")} {...linkProps(homeHref)} aria-label={wordmark + ", home"}>
+          {isAgats ? (
+            <svg viewBox="0 0 586 160" aria-hidden="true" focusable="false">
+              <svg x="0" y="8" width="150" height="142" viewBox="40 40 140 132" overflow="visible">
+                <path d="M113 100 A13 13 0 0 0 87 100 A26 26 0 0 0 139 100 A39 39 0 0 0 61 100 A52 52 0 0 0 165 100" data-draw="" />
+                <path d="M165 61 V152" data-draw="" />
+              </svg>
+              <svg x="180" y="0" width="404" height="160" viewBox="-6 4 404 160" overflow="visible">
+                <path d="M70 70 A30 30 0 1 0 70 70.01" data-draw="" />
+                <path d="M70 40 V100" data-draw="" />
+                <path d="M155 70 A30 30 0 1 0 155 70.01" data-draw="" />
+                <path d="M155 40 V118 A30 30 0 0 1 125 148 A18 18 0 0 1 107 130 A9 9 0 0 1 116 121" data-draw="" />
+                <path d="M240 70 A30 30 0 1 0 240 70.01" data-draw="" />
+                <path d="M240 40 V100" data-draw="" />
+                <path d="M276 16 V84 A16 16 0 0 0 292 100 H298" data-draw="" />
+                <path d="M262 42 H296" data-draw="" />
+                <path d="M359 49 C352 37 322 37 320 54 C318 70 361 66 361 84 C361 103 328 106 317 92" data-draw="" />
+                <circle cx="386" cy="98" r="9" fill="var(--ssf-panel)" stroke="none" />
+              </svg>
+            </svg>
+          ) : (
+            <svg viewBox={smallVb} aria-hidden="true" focusable="false">
+              <path d={small.main + small.extra.join("")} data-draw="" transform="skewX(-9)" />
+            </svg>
+          )}
         </a>
         {chatHref ? (
           <a className="ssf-chat" {...linkProps(chatHref)} aria-label={chatLabel || "Message us"}>
@@ -1000,16 +1053,42 @@ export default function StickerSlapFooter({
         )}
 
         <div className="ssf-stage">
-          <div className="ssf-stage-in" ref={stageRef} style={{ marginBottom: round(-((vbH - cutH) / vbW) * 100) + "%" }}>
+          <div
+            className="ssf-stage-in"
+            ref={stageRef}
+            style={{ marginBottom: isAgats ? "-1.5%" : round(-((vbH - cutH) / vbW) * 100) + "%" }}
+          >
             <button type="button" className="ssf-wm-btn" onClick={replay} aria-label={"Write " + wordmark + " again"}>
-              <svg key={run} className="ssf-wm" viewBox={[vbX, vbY, vbW, vbH].map(round).join(" ")} aria-hidden="true" focusable="false">
-                <g transform={"skewX(-9)"}>
-                <path d={word.main} data-draw="" style={{ "--dur": drawDur + "s", "--at": writeAt + "s" } as React.CSSProperties} />
-                {word.extra.map((d, k) => (
-                  <path key={k} d={d} data-draw="" style={{ "--dur": ".28s", "--at": round(writeAt + drawDur + k * 0.16) + "s" } as React.CSSProperties} />
-                ))}
-                </g>
-              </svg>
+              {isAgats ? (
+                <svg key={run} className="ssf-wm ssf-wm-agats" viewBox="-4 6 410 154" aria-hidden="true" focusable="false">
+                  {agatsStrokes.map((st, idx) => (
+                    <path
+                      key={idx}
+                      d={st.d}
+                      data-draw=""
+                      style={{ "--dur": st.dur + "s", "--at": st.at + "s" } as React.CSSProperties}
+                    />
+                  ))}
+                  <circle
+                    className="ssf-wm-dot"
+                    cx="386"
+                    cy="98"
+                    r="10.5"
+                    fill="var(--ssf-accent)"
+                    stroke="none"
+                    style={{ "--at": agatsDotAt + "s" } as React.CSSProperties}
+                  />
+                </svg>
+              ) : (
+                <svg key={run} className="ssf-wm" viewBox={[vbX, vbY, vbW, vbH].map(round).join(" ")} aria-hidden="true" focusable="false">
+                  <g transform={"skewX(-9)"}>
+                  <path d={word.main} data-draw="" style={{ "--dur": drawDur + "s", "--at": writeAt + "s" } as React.CSSProperties} />
+                  {word.extra.map((d, k) => (
+                    <path key={k} d={d} data-draw="" style={{ "--dur": ".28s", "--at": round(writeAt + drawDur + k * 0.16) + "s" } as React.CSSProperties} />
+                  ))}
+                  </g>
+                </svg>
+              )}
             </button>
 
             {items.map((s) => (

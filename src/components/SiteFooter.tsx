@@ -70,6 +70,10 @@ const sparklePath = (cx: number, cy: number, r: number) =>
 const AGATS_STICKERS: StickerSpec[] = [
   {
     label: "Bold pink starburst sticker",
+    x: 10,
+    y: 56,
+    size: 13.5,
+    rotate: -12,
     node: (
       <DieCutShell
         clipId="agats-st-1-c"
@@ -91,6 +95,10 @@ const AGATS_STICKERS: StickerSpec[] = [
   },
   {
     label: "Asmat spiral emerald sticker",
+    x: 27,
+    y: 22,
+    size: 12.5,
+    rotate: 9,
     node: (
       <DieCutShell
         clipId="agats-st-2-c"
@@ -129,6 +137,10 @@ const AGATS_STICKERS: StickerSpec[] = [
   },
   {
     label: "Hi speech bubble sticker",
+    x: 44,
+    y: 58,
+    size: 12,
+    rotate: -8,
     node: (
       <DieCutShell
         clipId="agats-st-3-c"
@@ -149,6 +161,10 @@ const AGATS_STICKERS: StickerSpec[] = [
   },
   {
     label: "Smiley sticker",
+    x: 60,
+    y: 18,
+    size: 13.5,
+    rotate: 11,
     node: (
       <DieCutShell
         clipId="agats-st-4-c"
@@ -179,6 +195,10 @@ const AGATS_STICKERS: StickerSpec[] = [
   },
   {
     label: "Agats asterisk badge sticker",
+    x: 75,
+    y: 34,
+    size: 11.5,
+    rotate: -10,
     node: (
       <DieCutShell
         clipId="agats-st-5-c"
@@ -198,6 +218,10 @@ const AGATS_STICKERS: StickerSpec[] = [
   },
   {
     label: "Heart sticker",
+    x: 91,
+    y: 26,
+    size: 12.5,
+    rotate: 12,
     node: (
       <DieCutShell
         clipId="agats-st-6-c"
@@ -230,6 +254,7 @@ export function SiteFooter() {
   return (
     <StickerSlapFooter
       wordmark="agats."
+      wordmarkStyle="agats"
       homeHref="/"
       navLabel="work"
       navHref="/work/"
