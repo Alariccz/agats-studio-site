@@ -14,23 +14,61 @@ import { NAV_LINKS, SITE_BRAND } from "@/lib/content";
 import { StudioWordmark } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
 
+type HeaderSurface = "emerald" | "pink" | "cream";
+
 export function SiteHeader() {
   const pathname = usePathname();
+  const isHome = pathname === "/" || pathname === "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [surface, setSurface] = useState<HeaderSurface>(isHome ? "emerald" : "cream");
   const headerRef = useRef<HTMLElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const linksWrapRef = useRef<HTMLUListElement | null>(null);
   const openScrollYRef = useRef<number>(0);
   const lastScrollYRef = useRef<number>(0);
 
-  const isHome = pathname === "/" || pathname === "";
-  const isLightTheme = (isHome && !scrolled) || menuOpen;
-
   // Hide header on scroll-down / inside orange sections, show on scroll-up (0.4s, power2.out)
   useEffect(() => {
     lastScrollYRef.current = window.scrollY;
+
+    const detectSurface = (): HeaderSurface => {
+      if (typeof document.elementsFromPoint === "function") {
+        const els = document.elementsFromPoint(12, 34);
+        for (const el of els) {
+          if (
+            el.closest("header") ||
+            el.closest("[data-preloader='true']") ||
+            el.closest("[aria-hidden='true']")
+          ) {
+            continue;
+          }
+          const bg = window.getComputedStyle(el).backgroundColor;
+          const match = bg.match(
+            /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/
+          );
+          if (!match) continue;
+          const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+          if (alpha <= 0.1) continue;
+
+          const r = Number(match[1]);
+          const g = Number(match[2]);
+          const b = Number(match[3]);
+          if (
+            (r === 15 && g === 122 && b === 85) ||
+            (r === 29 && g === 43 && b === 37)
+          ) {
+            return "emerald";
+          }
+          if (r === 255 && g === 158 && b === 196) {
+            return "pink";
+          }
+          return "cream";
+        }
+      }
+      return isHome && window.scrollY <= 40 ? "emerald" : "cream";
+    };
 
     const isInsideOrangeSection = () => {
       const headerMidY = 34;
@@ -51,6 +89,7 @@ export function SiteHeader() {
       const delta = currentY - lastScrollYRef.current;
 
       setScrolled(currentY > 140);
+      setSurface(detectSurface());
 
       if (menuOpen && Math.abs(currentY - openScrollYRef.current) > 120) {
         setMenuOpen(false);
@@ -72,9 +111,17 @@ export function SiteHeader() {
     };
 
     onScroll();
+    const rafId = window.requestAnimationFrame(() => {
+      setSurface(detectSurface());
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [menuOpen]);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [menuOpen, isHome, pathname]);
 
   // Animate header visibility with measured timing (0.4s, power2.out)
   useEffect(() => {
@@ -150,27 +197,48 @@ export function SiteHeader() {
     setMenuOpen((prev) => !prev);
   };
 
+  const navThemeClass = menuOpen
+    ? "bg-transparent text-[#f3f0ea]"
+    : surface === "emerald"
+    ? isHome && !scrolled
+      ? "bg-transparent text-[#f3f0ea]"
+      : "bg-[#0f7a55]/92 text-[#f3f0ea] backdrop-blur-sm"
+    : surface === "pink"
+    ? "bg-[#ff9ec4]/92 text-[#0f7a55] backdrop-blur-sm"
+    : "bg-[#f3f0ea]/95 text-[#1d2b25] backdrop-blur-sm";
+
+  const borderThemeClass = menuOpen
+    ? "border-transparent"
+    : surface === "emerald"
+    ? "border-[#f3f0ea]/35"
+    : surface === "pink"
+    ? "border-[#0f7a55]/25"
+    : "border-[#1d2b25]/20";
+
+  const wordmarkAccent =
+    menuOpen || surface === "emerald"
+      ? "#ff9ec4"
+      : surface === "pink"
+      ? "#1d2b25"
+      : "#0f7a55";
+
+  const buttonThemeClass = menuOpen
+    ? "border-[#ff9ec4] bg-[#f3f0ea] text-[#1d2b25]"
+    : surface === "emerald"
+    ? "border-transparent bg-[#f3f0ea] text-[#1d2b25] hover:bg-[#ff9ec4]"
+    : surface === "pink"
+    ? "border-transparent bg-[#0f7a55] text-[#f3f0ea] hover:bg-[#1d2b25]"
+    : "border-transparent bg-[#1d2b25] text-[#f3f0ea] hover:bg-[#0f7a55]";
+
   return (
     <>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 will-change-transform">
         <nav
           aria-label="Main Navigation"
-          className={`h-[var(--nav-height)] w-full transition-colors duration-300 ${
-            menuOpen
-              ? "bg-transparent text-[#f3f0ea]"
-              : isHome && !scrolled
-              ? "bg-transparent text-[#f3f0ea]"
-              : "bg-[#f3f0ea]/95 text-[#1d2b25] backdrop-blur-sm"
-          }`}
+          className={`h-[var(--nav-height)] w-full transition-colors duration-300 ${navThemeClass}`}
         >
           <div
-            className={`flex h-full w-full items-center justify-between border-b px-[var(--padding-x)] py-4 ${
-              menuOpen
-                ? "border-transparent"
-                : isHome && !scrolled
-                ? "border-[#f3f0ea]/40"
-                : "border-[#1d2b25]/20"
-            }`}
+            className={`flex h-full w-full items-center justify-between border-b px-[var(--padding-x)] py-4 transition-colors duration-300 ${borderThemeClass}`}
           >
             <div className="w-full max-w-[152px] shrink-0">
               <TransitionLink
@@ -181,7 +249,7 @@ export function SiteHeader() {
               >
                 <StudioWordmark
                   className="h-6 w-auto md:h-7"
-                  accent={menuOpen || (isHome && !scrolled) ? "#ff9ec4" : "#0f7a55"}
+                  accent={wordmarkAccent}
                 />
               </TransitionLink>
             </div>
@@ -195,13 +263,7 @@ export function SiteHeader() {
                 aria-controls="fullscreen-navigation"
                 onClick={handleToggle}
                 data-cursor={menuOpen ? "CLOSE" : "MENU"}
-                className={`relative flex size-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
-                  menuOpen
-                    ? "border-[#ff9ec4] bg-[#f3f0ea] text-[#1d2b25]"
-                    : isLightTheme
-                    ? "border-transparent bg-[#f3f0ea] text-[#1d2b25] hover:bg-[#ff9ec4]"
-                    : "border-transparent bg-[#1d2b25] text-[#f3f0ea] hover:bg-[#0f7a55]"
-                }`}
+                className={`relative flex size-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${buttonThemeClass}`}
               >
                 <svg
                   viewBox="0 0 24 24"

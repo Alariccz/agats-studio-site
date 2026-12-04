@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Mulish } from "next/font/google";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { CustomCursor } from "@/components/CustomCursor";
-import { PageTransitionProvider } from "@/components/PageTransition";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { SiteShell } from "@/components/SiteShell";
 import { SITE_BRAND } from "@/lib/content";
 
 const bebasNeue = Bebas_Neue({
@@ -37,15 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bebasNeue.variable} ${mulish.variable}`}>
       <body id="top" className="min-h-screen bg-[#f3f0ea] text-[#1d2b25] antialiased">
-        <SmoothScrollProvider>
-          <PageTransitionProvider>
-            <CustomCursor />
-            <SiteHeader />
-            <main>{children}</main>
-            <SiteFooter />
-            <CookieConsentBanner />
-          </PageTransitionProvider>
-        </SmoothScrollProvider>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
