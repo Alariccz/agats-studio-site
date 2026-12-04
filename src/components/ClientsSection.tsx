@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { CLIENT_LOGOS, TESTIMONIALS } from "@/lib/content";
+import type { ManagedClient } from "@/lib/clients-repository";
 import {
   DUR,
   EASE_OUT,
@@ -14,12 +15,31 @@ import { AsteriskIcon, ClientLogoImg } from "@/components/Icons";
 export function ClientsSection({
   showTestimonials = false,
   testimonialsOnly = false,
+  clients,
 }: {
   showTestimonials?: boolean;
   testimonialsOnly?: boolean;
+  clients?: ManagedClient[];
 }) {
   const quoteRef = useRef<HTMLDivElement | null>(null);
   const [quoteIdx, setQuoteIdx] = useState(0);
+
+  const displayClients =
+    clients && clients.length > 0
+      ? clients.map((c) => ({
+          id: c.id,
+          name: c.name,
+          style: c.style,
+          logoUrl: c.logoUrl,
+          websiteUrl: c.websiteUrl,
+        }))
+      : CLIENT_LOGOS.map((c, idx) => ({
+          id: `static-${idx}`,
+          name: c.name,
+          style: c.style,
+          logoUrl: undefined as string | undefined,
+          websiteUrl: undefined as string | undefined,
+        }));
 
   useEffect(() => {
     if (!showTestimonials) return;
@@ -70,19 +90,52 @@ export function ClientsSection({
             </span>
           </h2>
 
-          {/* 4x2 Hairline Partner Grid */}
+          {/* Hairline Partner Grid */}
           <div className="mt-12 grid grid-cols-2 border-t border-l border-[#1d2b25]/15 md:mt-16 md:grid-cols-4">
-            {CLIENT_LOGOS.map((logo, idx) => {
+            {displayClients.map((logo, idx) => {
               const num = String(idx + 1).padStart(2, "0");
-              return (
-                <div
-                  key={logo.name}
-                  className="group relative flex items-center justify-center border-r border-b border-[#1d2b25]/15 px-3 py-8 transition-colors duration-300 hover:bg-[#ff9ec4]/25 sm:px-4 sm:py-10 md:py-14"
-                >
+              const content = (
+                <>
                   <span className="absolute top-3 left-3.5 font-headline text-sm tracking-wider text-[#0f7a55] tabular-nums md:top-4 md:left-4">
                     {num}
                   </span>
-                  <ClientLogoImg name={logo.name} style={logo.style} />
+                  {logo.logoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={logo.logoUrl}
+                      alt={`${logo.name} partner logo`}
+                      className="max-h-12 w-auto max-w-[160px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 md:max-h-14"
+                    />
+                  ) : (
+                    <ClientLogoImg
+                      name={logo.name.toUpperCase()}
+                      style={logo.style}
+                    />
+                  )}
+                </>
+              );
+
+              if (logo.websiteUrl) {
+                return (
+                  <a
+                    key={logo.id}
+                    href={logo.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={logo.name}
+                    className="group relative flex items-center justify-center border-r border-b border-[#1d2b25]/15 px-3 py-8 transition-colors duration-300 hover:bg-[#ff9ec4]/25 sm:px-4 sm:py-10 md:py-14"
+                  >
+                    {content}
+                  </a>
+                );
+              }
+
+              return (
+                <div
+                  key={logo.id}
+                  className="group relative flex items-center justify-center border-r border-b border-[#1d2b25]/15 px-3 py-8 transition-colors duration-300 hover:bg-[#ff9ec4]/25 sm:px-4 sm:py-10 md:py-14"
+                >
+                  {content}
                 </div>
               );
             })}

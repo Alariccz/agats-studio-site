@@ -13,6 +13,13 @@ export type PostContentType = "article" | "news";
 export type PostStatus = "draft" | "published";
 export type InquiryStatus = "new" | "replied" | "archived";
 export type AdminRole = "admin" | "editor";
+export type ClientLogoStyle =
+  | "pill"
+  | "bubble"
+  | "arc"
+  | "box"
+  | "dot"
+  | "underline";
 
 export const adminUsers = pgTable("admin_users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -81,6 +88,24 @@ export const inquiries = pgTable("inquiries", {
     .notNull(),
 });
 
+export const clients = pgTable("clients", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name").notNull(),
+  style: text("style").$type<ClientLogoStyle>().notNull().default("pill"),
+  logoUrl: text("logo_url"),
+  websiteUrl: text("website_url"),
+  industry: text("industry").notNull().default(""),
+  active: boolean("active").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
 export type AdminUserRow = typeof adminUsers.$inferSelect;
 export type PostRow = typeof posts.$inferSelect;
 export type InquiryRow = typeof inquiries.$inferSelect;
+export type ClientRow = typeof clients.$inferSelect;

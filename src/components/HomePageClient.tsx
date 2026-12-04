@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { BlogPost } from "@/lib/content";
+import type { ManagedClient } from "@/lib/clients-repository";
 import {
   EASE_IO,
   EASE_LINEAR,
@@ -22,7 +23,13 @@ import { BlogCardsGrid } from "@/components/BlogCardsGrid";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
+export function HomePageClient({
+  latestPosts,
+  clients,
+}: {
+  latestPosts: BlogPost[];
+  clients?: ManagedClient[];
+}) {
   const manifestoRef = useRef<HTMLElement | null>(null);
   const waveSvgRef = useRef<SVGSVGElement | null>(null);
   const textPathRef = useRef<SVGTextPathElement | null>(null);
@@ -165,7 +172,7 @@ export function HomePageClient({ latestPosts }: { latestPosts: BlogPost[] }) {
       <FeaturedWorkSection />
 
       {/* SECTION 5: Clients Monumental Spring-Coil + 9.6 Badge + Marquee */}
-      <ClientsSection showTestimonials={false} />
+      <ClientsSection showTestimonials={false} clients={clients} />
 
       {/* SECTION 6: Deep Forest Arch Studio Ethos Showcase */}
       <BondCirclesSection />

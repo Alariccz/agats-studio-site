@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Building2,
   ExternalLink,
   FilePlus2,
   FileText,
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { href: "/admin/", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/posts/", label: "Berita & Artikel", icon: FileText, exact: false },
   { href: "/admin/posts/new/", label: "Buat Konten", icon: FilePlus2, exact: true },
+  { href: "/admin/clients/", label: "Klien", icon: Building2, exact: false },
   { href: "/admin/inquiries/", label: "Pesan Masuk", icon: Mail, exact: false },
 ];
 

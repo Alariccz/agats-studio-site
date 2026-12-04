@@ -71,6 +71,28 @@ export const loginSchema = z.object({
   password: z.string().min(6, "Password minimal 6 karakter"),
 });
 
+export const clientInputSchema = z.object({
+  name: z.string().trim().min(1, "Nama klien wajib diisi").max(80),
+  style: z
+    .enum(["pill", "bubble", "arc", "box", "dot", "underline"])
+    .default("pill"),
+  logoUrl: z.string().trim().optional().nullable(),
+  websiteUrl: z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .refine(
+      (v) => !v || /^https?:\/\//i.test(v),
+      "URL website harus diawali http:// atau https://"
+    ),
+  industry: z.string().trim().max(80).optional().default(""),
+  active: z.boolean().default(true),
+  sortOrder: z.coerce.number().int().min(0).max(9999).optional(),
+});
+
+export const clientUpdateSchema = clientInputSchema.partial();
+
 export function slugify(input: string): string {
   return input
     .toLowerCase()
@@ -99,3 +121,5 @@ export function estimateReadingMinutes(blocks: ArticleBlock[]): number {
 export type PostInput = z.infer<typeof postInputSchema>;
 export type PostUpdateInput = z.infer<typeof postUpdateSchema>;
 export type InquiryCreateInput = z.infer<typeof inquiryCreateSchema>;
+export type ClientInput = z.infer<typeof clientInputSchema>;
+export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;

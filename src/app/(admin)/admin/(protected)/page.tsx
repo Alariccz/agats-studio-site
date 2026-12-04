@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import {
+  Building2,
   Database,
   FilePlus2,
   FileText,
@@ -11,13 +12,15 @@ import {
 import { hasDatabase } from "@/db";
 import { listPosts } from "@/lib/posts-repository";
 import { listInquiries } from "@/lib/inquiries-repository";
+import { listClients } from "@/lib/clients-repository";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
-  const [allPosts, allInquiries] = await Promise.all([
+  const [allPosts, allInquiries, allClients] = await Promise.all([
     listPosts(),
     listInquiries(),
+    listClients(false),
   ]);
 
   const articleCount = allPosts.filter((p) => p.contentType === "article").length;
@@ -25,6 +28,7 @@ export default async function AdminDashboardPage() {
   const publishedCount = allPosts.filter((p) => p.status === "published").length;
   const draftCount = allPosts.filter((p) => p.status === "draft").length;
   const newInquiryCount = allInquiries.filter((i) => i.status === "new").length;
+  const activeClientsCount = allClients.filter((c) => c.active).length;
 
   const usingPostgres = hasDatabase();
 
@@ -103,18 +107,21 @@ export default async function AdminDashboardPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#1d2b25]/10 bg-white p-5">
+        <Link
+          href="/admin/clients/"
+          className="block rounded-2xl border border-[#1d2b25]/10 bg-white p-5 transition-colors hover:border-[#0f7a55]/40"
+        >
           <div className="flex items-center justify-between text-[#1d2b25]/60">
-            <span className="text-xs font-semibold uppercase">Total Konten</span>
-            <FileText className="size-4 text-[#0f7a55]" />
+            <span className="text-xs font-semibold uppercase">Total Klien</span>
+            <Building2 className="size-4 text-[#0f7a55]" />
           </div>
           <p className="mt-3 font-headline text-4xl text-[#1d2b25]">
-            {allPosts.length}
+            {allClients.length}
           </p>
           <p className="mt-1 text-xs text-[#1d2b25]/60">
-            Bilingual EN &amp; ID
+            {activeClientsCount} aktif tampil di homepage
           </p>
-        </div>
+        </Link>
       </div>
 
       {/* Recent posts & inquiries */}

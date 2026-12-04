@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb, hasDatabase } from "./index";
-import { adminUsers, posts } from "./schema";
-import { BLOG_POSTS } from "../lib/content";
+import { adminUsers, clients, posts } from "./schema";
+import { BLOG_POSTS, CLIENT_LOGOS } from "../lib/content";
 import { hashPassword } from "../lib/password";
 
 async function seed() {
@@ -73,6 +73,24 @@ async function seed() {
   }
 
   console.log(`Seeded ${inserted} posts (skipped ${BLOG_POSTS.length - inserted} existing).`);
+
+  // 3. Seed default clients if empty
+  const existingClients = await db.select({ id: clients.id }).from(clients);
+  if (existingClients.length === 0) {
+    for (let i = 0; i < CLIENT_LOGOS.length; i++) {
+      const c = CLIENT_LOGOS[i];
+      await db.insert(clients).values({
+        name: c.name,
+        style: c.style,
+        active: true,
+        sortOrder: i,
+      });
+    }
+    console.log(`Seeded ${CLIENT_LOGOS.length} clients.`);
+  } else {
+    console.log(`Clients table already has ${existingClients.length} entries, skipping.`);
+  }
+
   process.exit(0);
 }
 
