@@ -173,10 +173,12 @@ export function RatingBadgeSvg({ className = "size-36 md:size-44" }: { className
  */
 export function ServiceSculpture({
   motif,
+  className = "h-auto w-56 text-[#0f7a55] md:w-72 lg:w-80",
 }: {
   motif: "boardwalk" | "spiral" | "shield";
+  className?: string;
 }) {
-  const svgClass = "h-auto w-56 text-[#0f7a55] md:w-72 lg:w-80";
+  const svgClass = className;
 
   if (motif === "spiral") {
     return (

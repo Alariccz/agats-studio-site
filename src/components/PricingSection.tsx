@@ -41,7 +41,7 @@ export function PricingSection() {
 
       <div className="mt-10 mb-10 flex flex-col items-start justify-between gap-4 md:mt-14 md:mb-14 md:flex-row md:items-end">
         <h2 className="h1-type max-w-[620px] leading-[0.9]!">
-          PICK YOUR BOND.
+          PICK YOUR PACE.
           <br />
           <span className="text-[#0f7a55]">WE&apos;LL BUILD THE REST.</span>
         </h2>
@@ -103,10 +103,10 @@ export function PricingSection() {
                 </div>
                 <TransitionLink
                   href="/contact/"
-                  data-cursor="BOND"
+                  data-cursor="TALK"
                   className="font-headline text-[20px] tracking-wider uppercase underline underline-offset-4 transition-opacity hover:opacity-70"
                 >
-                  LET&apos;S BOND →
+                  START PROJECT →
                 </TransitionLink>
               </div>
             </article>

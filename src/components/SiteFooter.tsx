@@ -1,186 +1,274 @@
 "use client";
 
 import React from "react";
-import { NAV_LINKS, SITE_BRAND } from "@/lib/content";
-import { ScallopedBlobShape, StudioWordmark } from "@/components/Icons";
-import { TransitionLink } from "@/components/PageTransition";
+import StickerSlapFooter, {
+  ScriptText,
+  starPath,
+  type StickerSpec,
+} from "@/components/ui/sticker-slap-footer";
 
-function FacebookIcon() {
+const AGATS_CREAM = "#f3f0ea";
+const AGATS_EMERALD = "#0f7a55";
+const AGATS_PINK = "#ff9ec4";
+const AGATS_INK = "#1d2b25";
+
+function DieCutShell({
+  clipId,
+  gradId,
+  shape,
+  children,
+}: {
+  clipId: string;
+  gradId: string;
+  shape: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
-      <rect width="24" height="24" rx="4" fill="currentColor" />
-      <path
-        d="M15.4 12.9l.4-2.6h-2.5V8.6c0-.7.3-1.4 1.5-1.4H16V5s-1-.2-2-.2c-2.1 0-3.4 1.3-3.4 3.5v2H8.3v2.6h2.3V19h2.7v-6.1h2.1z"
-        fill="#1d2b25"
-      />
+    <svg viewBox="-6 -6 132 132" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id={clipId}>{shape}</clipPath>
+        <linearGradient id={gradId} x1="0" x2="1" y1="0" y2="0">
+          <stop offset=".35" stopColor="#f3f0ea" stopOpacity="0" />
+          <stop offset=".5" stopColor="#f3f0ea" stopOpacity=".5" />
+          <stop offset=".65" stopColor="#f3f0ea" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <g
+        fill={AGATS_CREAM}
+        stroke={AGATS_CREAM}
+        strokeWidth="11"
+        strokeLinejoin="round"
+      >
+        {shape}
+      </g>
+      {children}
+      <g clipPath={`url(#${clipId})`}>
+        <g transform="rotate(20 60 60)">
+          <rect
+            className="ssf-sheen"
+            x="-30"
+            y="-30"
+            width="180"
+            height="180"
+            fill={`url(#${gradId})`}
+          />
+        </g>
+      </g>
     </svg>
   );
 }
 
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
-      <rect width="24" height="24" rx="4" fill="currentColor" />
-      <path
-        d="M7.6 10.1v7.5H5.2v-7.5h2.4zm.2-2.2c0 .7-.5 1.3-1.4 1.3h-.1c-.8 0-1.3-.6-1.3-1.3 0-.8.5-1.3 1.4-1.3.9 0 1.4.5 1.4 1.3zM18.8 13.3v4.3h-2.4v-4c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1-.1.2-.1.4-.1.6v4.1h-2.4s0-6.8 0-7.5h2.4v1.1c.3-.5 1-1.3 2.3-1.3 1.6 0 2.8 1.1 2.8 3.4z"
-        fill="#1d2b25"
-      />
-    </svg>
-  );
-}
+const BURST_PATH = starPath(13, 54, 39, 60, 60, 0.2, 4);
+const INNER_BURST_PATH = starPath(13, 44, 33, 60, 60, 0.2, 4);
+const BUBBLE_PATH =
+  "M24 22H96A14 14 0 0 1 110 36V70A14 14 0 0 1 96 84H56L34 102L38 84H24A14 14 0 0 1 10 70V36A14 14 0 0 1 24 22Z";
+const HEART_PATH =
+  "M60 100C22 76 10 56 18 38C26 20 50 18 60 38C70 18 94 20 102 38C110 56 98 76 60 100Z";
+const sparklePath = (cx: number, cy: number, r: number) =>
+  `M${cx} ${cy - r}Q${cx} ${cy} ${cx + r} ${cy}Q${cx} ${cy} ${cx} ${cy + r}Q${cx} ${cy} ${cx - r} ${cy}Q${cx} ${cy} ${cx} ${cy - r}Z`;
 
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
-      <rect width="24" height="24" rx="4" fill="currentColor" />
-      <rect
-        x="5.5"
-        y="5.5"
-        width="13"
-        height="13"
-        rx="3.8"
-        stroke="#1d2b25"
-        strokeWidth="1.9"
-      />
-      <circle cx="12" cy="12" r="3" stroke="#1d2b25" strokeWidth="1.9" />
-      <circle cx="15.8" cy="8.2" r="1" fill="#1d2b25" />
-    </svg>
-  );
-}
-
-function TikTokIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
-      <rect width="24" height="24" rx="4" fill="currentColor" />
-      <path
-        d="M16.9 9.7c-1.1 0-2.1-.4-2.8-1.2v5.3a4 4 0 1 1-3.4-4v2.1a1.9 1.9 0 1 0 1.3 1.8V5.5h2.1c.2 1.4 1.3 2.5 2.8 2.6v1.6z"
-        fill="#1d2b25"
-      />
-    </svg>
-  );
-}
-
-const SOCIAL_ITEMS = [
-  { name: "Facebook", icon: FacebookIcon },
-  { name: "LinkedIn", icon: LinkedInIcon },
-  { name: "Instagram", icon: InstagramIcon },
-  { name: "TikTok", icon: TikTokIcon },
+const AGATS_STICKERS: StickerSpec[] = [
+  {
+    label: "Bold pink starburst sticker",
+    node: (
+      <DieCutShell
+        clipId="agats-st-1-c"
+        gradId="agats-st-1-g"
+        shape={<path d={BURST_PATH} />}
+      >
+        <path d={BURST_PATH} fill={AGATS_PINK} />
+        <path d={INNER_BURST_PATH} fill={AGATS_CREAM} opacity="0.28" />
+        <ScriptText
+          text="bold"
+          cx={60}
+          cy={58}
+          w={62}
+          color={AGATS_INK}
+          stroke={3.4}
+        />
+      </DieCutShell>
+    ),
+  },
+  {
+    label: "Asmat spiral emerald sticker",
+    node: (
+      <DieCutShell
+        clipId="agats-st-2-c"
+        gradId="agats-st-2-g"
+        shape={<rect x="14" y="14" width="92" height="92" rx="28" />}
+      >
+        <rect
+          x="14"
+          y="14"
+          width="92"
+          height="92"
+          rx="28"
+          fill={AGATS_EMERALD}
+        />
+        <rect
+          x="22"
+          y="22"
+          width="76"
+          height="76"
+          rx="22"
+          fill="none"
+          stroke={AGATS_CREAM}
+          strokeWidth="2.5"
+          opacity="0.35"
+        />
+        <path
+          d="M60 60m0-5a5 5 0 1 1-5 5a10 10 0 1 1 10 10a16 16 0 1 1-16-16a22 22 0 1 1 22 22"
+          fill="none"
+          stroke={AGATS_CREAM}
+          strokeWidth="6.5"
+          strokeLinecap="round"
+        />
+        <circle cx="84" cy="36" r="5" fill={AGATS_PINK} />
+      </DieCutShell>
+    ),
+  },
+  {
+    label: "Hi speech bubble sticker",
+    node: (
+      <DieCutShell
+        clipId="agats-st-3-c"
+        gradId="agats-st-3-g"
+        shape={<path d={BUBBLE_PATH} />}
+      >
+        <path d={BUBBLE_PATH} fill={AGATS_INK} />
+        <ScriptText
+          text="hi!"
+          cx={60}
+          cy={53}
+          w={46}
+          color={AGATS_PINK}
+          stroke={3.6}
+        />
+      </DieCutShell>
+    ),
+  },
+  {
+    label: "Smiley sticker",
+    node: (
+      <DieCutShell
+        clipId="agats-st-4-c"
+        gradId="agats-st-4-g"
+        shape={<circle cx="60" cy="60" r="50" />}
+      >
+        <circle cx="60" cy="60" r="50" fill={AGATS_PINK} />
+        <circle
+          cx="60"
+          cy="60"
+          r="40"
+          fill="none"
+          stroke={AGATS_INK}
+          strokeWidth="2.8"
+          opacity="0.22"
+        />
+        <ellipse cx="47" cy="50" rx="4.2" ry="7.5" fill={AGATS_INK} />
+        <ellipse cx="73" cy="50" rx="4.2" ry="7.5" fill={AGATS_INK} />
+        <path
+          d="M36 66Q60 92 84 66M32 63L39 69M88 63L81 69"
+          fill="none"
+          stroke={AGATS_INK}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+      </DieCutShell>
+    ),
+  },
+  {
+    label: "Agats asterisk badge sticker",
+    node: (
+      <DieCutShell
+        clipId="agats-st-5-c"
+        gradId="agats-st-5-g"
+        shape={<circle cx="60" cy="60" r="48" />}
+      >
+        <circle cx="60" cy="60" r="48" fill={AGATS_CREAM} />
+        <g stroke={AGATS_EMERALD} strokeWidth="9" strokeLinecap="round">
+          <line x1="60" y1="26" x2="60" y2="94" />
+          <line x1="26" y1="60" x2="94" y2="60" />
+          <line x1="36" y1="36" x2="84" y2="84" />
+          <line x1="84" y1="36" x2="36" y2="84" />
+        </g>
+        <circle cx="60" cy="60" r="10" fill={AGATS_PINK} />
+      </DieCutShell>
+    ),
+  },
+  {
+    label: "Heart sticker",
+    node: (
+      <DieCutShell
+        clipId="agats-st-6-c"
+        gradId="agats-st-6-g"
+        shape={
+          <>
+            <path d={HEART_PATH} />
+            <path d={sparklePath(100, 20, 14)} />
+            <path d={sparklePath(18, 92, 10)} />
+          </>
+        }
+      >
+        <path d={HEART_PATH} fill={AGATS_PINK} />
+        <path
+          d="M30 42Q32 30 45 29"
+          fill="none"
+          stroke={AGATS_CREAM}
+          strokeWidth="5.5"
+          strokeLinecap="round"
+          opacity="0.9"
+        />
+        <path d={sparklePath(100, 20, 14)} fill={AGATS_INK} />
+        <path d={sparklePath(18, 92, 10)} fill={AGATS_EMERALD} />
+      </DieCutShell>
+    ),
+  },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="flex w-full flex-col justify-between overflow-hidden border-t border-[#f3f0ea]/15 bg-[#0f7a55] px-5 pt-10 pb-10 text-[#f3f0ea] md:px-[var(--padding-x)] md:pb-6 lg:min-h-[720px]">
-      <div className="mb-16 flex flex-col items-start gap-14 md:mb-28 lg:mb-0 lg:grid lg:grid-cols-2 lg:gap-8">
-        {/* Left brand definition column */}
-        <div className="flex max-w-md flex-col">
-          <TransitionLink
-            href="/"
-            aria-label={SITE_BRAND.name}
-            className="mb-6 inline-block w-44 text-[#f3f0ea] transition-opacity hover:opacity-85 md:w-72"
-          >
-            <StudioWordmark className="h-auto w-full" />
-          </TransitionLink>
-          <h4 className="font-body text-[19px] font-medium text-[#f3f0ea]">
-            {SITE_BRAND.phonetic}
-          </h4>
-          <p className="mt-2 text-[15px] leading-snug text-[#f3f0ea]/85 md:text-[16px]">
-            {SITE_BRAND.definitionPrefix}
-            <em className="text-[#ff9ec4]">{SITE_BRAND.definitionWord}</em>
-            {SITE_BRAND.definitionMiddle}
-            <em className="text-[#ff9ec4]">{SITE_BRAND.definitionAccent}</em>
-            {SITE_BRAND.definitionSuffix}
-          </p>
-        </div>
-
-        {/* Right huge stacked links + pink blob CTA */}
-        <div className="flex w-full flex-col items-start justify-between gap-10 lg:flex-row lg:items-start">
-          <nav aria-label="Footer Navigation">
-            <ul className="flex flex-col gap-0.5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <TransitionLink
-                    href={link.href}
-                    data-cursor="GO"
-                    className="h1-type block leading-[0.94]! text-[#f3f0ea] transition-colors duration-300 hover:text-[#ff9ec4]"
-                  >
-                    {link.label}
-                  </TransitionLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <TransitionLink
-            href="/contact/"
-            data-cursor="BOND"
-            className="blob-cta-wobble group relative inline-flex size-32 shrink-0 items-center justify-center bg-[#ff9ec4] text-[#1d2b25] md:size-36"
-          >
-            <ScallopedBlobShape className="pointer-events-none absolute -inset-1 size-[108%] text-[#ff9ec4] opacity-95 transition-transform duration-500 group-hover:rotate-12" />
-            <span className="relative z-10 font-headline text-[22px] tracking-wide uppercase">
-              LET&apos;S BOND
-            </span>
-          </TransitionLink>
-        </div>
-      </div>
-
-      {/* Bottom legal + social row */}
-      <div className="flex flex-col items-start justify-between gap-6 pt-6 text-[13px] font-medium text-[#f3f0ea] md:text-[14px] lg:grid lg:grid-cols-[1fr_auto_auto] lg:items-center lg:gap-20">
-        <p className="text-[#f3f0ea]">
-          Developed and designed by{" "}
-          <TransitionLink
-            href="/about/"
-            className="underline underline-offset-4 transition-colors hover:text-[#ff9ec4]"
-          >
-            Agats
-          </TransitionLink>
-          , 2026. All rights reserved by {SITE_BRAND.name}.
-        </p>
-
-        <ul className="flex items-center gap-6">
-          {SOCIAL_ITEMS.map(({ name, icon: Icon }) => (
-            <li key={name}>
-              <a
-                href="#top"
-                aria-label={name}
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="block text-[#f3f0ea] transition-colors hover:text-[#ff9ec4]"
-              >
-                <Icon />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <ul className="flex flex-col gap-3 md:flex-row md:items-center md:gap-7">
-          <li>
-            <TransitionLink
-              href="/contact/"
-              className="transition-colors hover:text-[#ff9ec4]"
-            >
-              Terms and Conditions
-            </TransitionLink>
-          </li>
-          <li>
-            <TransitionLink
-              href="/contact/"
-              className="transition-colors hover:text-[#ff9ec4]"
-            >
-              Privacy Policy
-            </TransitionLink>
-          </li>
-          <li>
-            <TransitionLink
-              href="/contact/"
-              className="transition-colors hover:text-[#ff9ec4]"
-            >
-              Cookie policy
-            </TransitionLink>
-          </li>
-        </ul>
-      </div>
-    </footer>
+    <StickerSlapFooter
+      wordmark="agats."
+      homeHref="/"
+      navLabel="work"
+      navHref="/work/"
+      chatHref="/contact/"
+      chatLabel="start a project"
+      jobsLabel="open roles"
+      jobs={[
+        { title: "motion designer", href: "/about/" },
+        { title: "brand strategist", href: "/about/" },
+        { title: "creative developer", href: "/about/" },
+      ]}
+      officeLabel="studio"
+      address={["asmat, south papua", "working worldwide"]}
+      mapLabel="inside agats"
+      mapHref="/about/"
+      contactLabel="contact"
+      email="hello@agats.studio"
+      copiedLabel="copied, talk soon!"
+      note="*[ah-gahts] noun ● Papua — boardwalk craft & bold motion DNA."
+      socials={[
+        { kind: "linkedin", href: "https://linkedin.com", label: "LinkedIn" },
+        { kind: "instagram", href: "https://instagram.com", label: "Instagram" },
+        { kind: "tiktok", href: "https://tiktok.com", label: "TikTok" },
+        { kind: "dribbble", href: "https://dribbble.com", label: "Dribbble" },
+      ]}
+      stickers={AGATS_STICKERS}
+      credits={[
+        { role: "studio", name: "Agats — Crafted from Papua" },
+        { role: "disciplines", name: "strategy, identity & kinetic web" },
+        { role: "copyright", name: "© 2026 Agats. All rights reserved." },
+      ]}
+      height="clamp(640px, 88svh, 920px)"
+      wordmarkMaxHeight="44svh"
+      paper={AGATS_CREAM}
+      panel={AGATS_EMERALD}
+      ink={AGATS_INK}
+      cream={AGATS_CREAM}
+      accent={AGATS_PINK}
+      fontSans="var(--font-mulish), 'Mulish', ui-sans-serif, system-ui, sans-serif"
+    />
   );
 }
