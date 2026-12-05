@@ -301,6 +301,488 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "id": "ai-google-mencuri-klik-seo-lokal",
+    "slug": "ai-google-mencuri-klik-seo-lokal",
+    "photo": "https://www.amalgame.fr/images/posts/placewithedits.webp",
+    "title": "Google's AI Is Answering Your Customers Before They Click — Here's How Small Businesses Fight Back",
+    "titleId": "AI Google Menjawab Pelangganmu Sebelum Mereka Klik — Begini Cara Usaha Kecil Melawan",
+    "excerpt": "AI summaries are cutting clicks to websites, but local searches still end in calls and visits. Here is the practical SEO checklist Indonesian small businesses should fix first.",
+    "excerptId": "Ringkasan AI memangkas klik ke website, tapi pencarian lokal tetap berakhir pada telepon dan kunjungan. Ini checklist SEO praktis yang harus dibereskan usaha kecil Indonesia lebih dulu.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Search a simple question about your own business category — “how much does a website cost”, “best coffee near campus”. Chances are Google now answers before showing the familiar blue links. That AI summary is convenient for searchers, but for the business that used to earn the click, it changes the game: **being found is no longer the same as being visited**."
+      },
+      {
+        "type": "stat",
+        "value": "8% vs 15%",
+        "label": "Share of Google visits where users clicked a traditional result, with vs without an AI summary (Pew Research Center, March 2025 browsing data)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pew Research Center analyzed the March 2025 browsing of 900 U.S. adults across 68,879 Google searches. When an AI summary appeared, users clicked a traditional result in only **8% of visits**, compared with **15%** when no summary appeared. Clicks on links inside the summary itself were rarer still, at about **1%**. In other words, the answer box does not just move your link down — for many informational searches, it ends the journey before your website gets a chance to speak."
+      },
+      {
+        "type": "paragraph",
+        "text": "Marketing data tells a similar story. Seer Interactive found organic click-through rate on queries with an AI Overview fell **61%** between June 2024 and September 2025. But brands cited inside the AI Overview earned about **35% higher organic CTR** than brands not cited on the same page. Seer notes this is correlation, not proof citation alone causes the lift — stronger brands may simply get cited more. Still, visibility inside the answer now matters alongside ranking below it."
+      },
+      {
+        "type": "heading",
+        "text": "Ranking #1 is no longer the finish line"
+      },
+      {
+        "type": "paragraph",
+        "text": "The good news for Indonesian small businesses is that not every search behaves the same way. AI summaries appear most often on informational, question-shaped queries — the “what”, “why”, and “how” searches. Searches with buying intent behave differently: someone typing “rental PS terdekat”, “digital printing Babarsari”, or “jasa AC panggilan Jogja” usually wants a place, a price, a phone number, and directions. Those searches still end in calls, chats, and visits — if your business is the one Google can confidently show."
+      },
+      {
+        "type": "stat",
+        "value": "46%",
+        "label": "Share of Google searches with local intent; 76% of “near me” searchers visit a related business within a day (Backlinko compilation, 2025)"
+      },
+      {
+        "type": "heading",
+        "text": "What to fix this week (before writing more content)"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Claim and complete your Google Business Profile.** Correct category, accurate opening hours including holidays, service area, WhatsApp number, and at least ten real photos of your place, products, and team — not stock images.",
+          "**Keep name, address, and phone identical everywhere.** Your Google profile, website, Instagram, and marketplace listings should match exactly, so Google never has to guess which version is true.",
+          "**Collect and reply to reviews.** Ask happy customers for honest reviews and respond to every one, including the negative ones. In local search, fresh reviews are a trust signal competitors cannot copy overnight.",
+          "**Make service pages answer buying questions.** Price ranges, service area, process, timeline, and a clear WhatsApp button beat poetic paragraphs. Write in the words customers actually type, including your city or neighborhood.",
+          "**Check that Google can index you.** Register the site in Google Search Console, confirm key pages are indexed, and make sure the site loads fast on a mid-range phone. A page Google cannot crawl cannot be cited by its AI either."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Content that AI can cite — and humans still click"
+      },
+      {
+        "type": "paragraph",
+        "text": "Google's own guidance for AI Overviews and AI Mode is refreshingly unglamorous: optimizing for generative AI search is **still SEO**. There is no special file to install and no requirement to chop articles into tiny pieces. What Google asks for is valuable, non-commodity content — first-hand experience, original numbers, clear structure, and information kept accurate and up to date. For a small business, that means publishing what only you know: real price ranges, before-and-after results, common customer mistakes, local case notes, and honest comparisons. Generic tips copied from other websites give AI nothing unique to cite and give readers no reason to click."
+      },
+      {
+        "type": "callout",
+        "text": "Practical rule: if your page could have been written by anyone, anywhere, it will struggle in AI search. If it contains your prices, your area, your process, and your proof, it becomes citable — and clickable."
+      },
+      {
+        "type": "paragraph",
+        "text": "Finally, change how you read the numbers. Impressions may rise while clicks fall, because your business can be seen inside an AI answer without a visit. Track actions that pay rent instead: calls, WhatsApp chats, direction requests, and quote requests. If traffic dips but inquiries hold steady, AI search may be filtering casual readers and sending fewer, more serious buyers. If both fall, fix profile, reviews, and service pages — in that order."
+      },
+      {
+        "type": "paragraph",
+        "text": "AI answers are not killing search for small businesses; they are raising the standard for being chosen. Businesses that keep their local profile sharp, publish genuinely useful local content, and measure leads instead of vanity traffic will still be found — and, more importantly, contacted. That is exactly the work our Performance & Growth and Digital Presence services are built for: making sure that when Google answers, your business is part of the answer."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Coba cari pertanyaan sederhana tentang kategori bisnismu sendiri — “berapa harga buat website”, “kopi enak dekat kampus”, “cara memperbaiki atap bocor”. Kemungkinan besar Google sekarang menjawab sebelum menampilkan daftar tautan biru yang familiar. Ringkasan AI di posisi teratas itu memang memudahkan pencari, tapi bagi bisnis yang dulu mendapatkan kliknya, permainan berubah: **ditemukan tidak lagi sama dengan dikunjungi**."
+      },
+      {
+        "type": "stat",
+        "value": "8% vs 15%",
+        "label": "Persentase kunjungan Google di mana pengguna mengklik hasil tradisional, dengan vs tanpa ringkasan AI (Pew Research Center, data browsing Maret 2025)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pew Research Center menganalisis browsing 900 orang dewasa di AS sepanjang Maret 2025, mencakup 68.879 pencarian Google. Saat ringkasan AI muncul, pengguna hanya mengklik hasil tradisional pada **8% kunjungan**, dibandingkan **15%** saat ringkasan tidak muncul. Klik pada tautan di dalam ringkasannya sendiri bahkan lebih jarang, sekitar **1%**. Artinya, kotak jawaban itu bukan sekadar menggeser tautanmu ke bawah — untuk banyak pencarian informasional, perjalanan berakhir sebelum websitemu sempat bicara."
+      },
+      {
+        "type": "paragraph",
+        "text": "Data pemasaran menunjukkan pola serupa. Seer Interactive melacak kueri informasional di akun-akun kliennya dan menemukan click-through rate organik pada kueri dengan AI Overview turun **61%** antara Juni 2024 dan September 2025. Tapi ada sisi menariknya: brand yang dikutip di dalam AI Overview meraih CTR organik sekitar **35% lebih tinggi** dibanding brand yang tidak dikutip di halaman hasil yang sama. Seer sendiri menegaskan ini korelasi, bukan bukti bahwa dikutip saja yang menyebabkan kenaikan — brand yang lebih kuat memang lebih sering dikutip. Meski begitu arahnya jelas: terlihat di dalam jawaban kini sama pentingnya dengan peringkat di bawahnya."
+      },
+      {
+        "type": "heading",
+        "text": "Peringkat #1 bukan lagi garis finis"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kabar baiknya bagi usaha kecil di Indonesia: tidak semua pencarian berperilaku sama. Ringkasan AI paling sering muncul pada kueri informasional berbentuk pertanyaan — pencarian “apa”, “kenapa”, dan “bagaimana”. Pencarian dengan niat membeli berbeda: orang yang mengetik “rental PS terdekat”, “digital printing Babarsari”, atau “jasa AC panggilan Jogja” biasanya menginginkan tempat, harga, nomor telepon, dan rute. Pencarian seperti itu tetap berakhir pada telepon, chat, dan kunjungan — asalkan bisnismulah yang bisa ditampilkan Google dengan yakin."
+      },
+      {
+        "type": "stat",
+        "value": "46%",
+        "label": "Persentase pencarian Google yang berniat lokal; 76% pencari “near me” mengunjungi bisnis terkait dalam satu hari (kompilasi Backlinko, 2025)"
+      },
+      {
+        "type": "heading",
+        "text": "Yang perlu dibereskan minggu ini (sebelum menulis konten lagi)"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Klaim dan lengkapi Google Business Profile.** Kategori yang tepat, jam buka akurat termasuk hari libur, area layanan, nomor WhatsApp, dan minimal sepuluh foto asli tempat, produk, dan timmu — bukan foto stok.",
+          "**Samakan nama, alamat, dan nomor telepon di semua tempat.** Profil Google, website, Instagram, dan listing marketplace harus identik persis, supaya Google tidak perlu menebak mana yang benar.",
+          "**Kumpulkan dan balas ulasan.** Minta ulasan jujur dari pelanggan yang puas dan balas semuanya, termasuk yang negatif. Di pencarian lokal, ulasan segar adalah sinyal kepercayaan yang tidak bisa ditiru kompetitor dalam semalam.",
+          "**Buat halaman layanan menjawab pertanyaan pembeli.** Kisaran harga, area layanan, proses, timeline, dan tombol WhatsApp yang jelas mengalahkan paragraf puitis. Tulis dengan kata yang benar-benar diketik pelanggan, termasuk kota atau kawasanmu.",
+          "**Pastikan Google bisa mengindeksmu.** Daftarkan situs di Google Search Console, pastikan halaman penting terindeks, dan pastikan situs cepat dibuka di ponsel kelas menengah. Halaman yang tidak bisa di-crawl Google juga tidak bisa dikutip AI-nya."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Konten yang bisa dikutip AI — dan tetap diklik manusia"
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan resmi Google untuk AI Overviews dan AI Mode ternyata tidak glamor: optimasi untuk pencarian AI generatif **tetaplah SEO**. Tidak ada file khusus yang harus dipasang dan tidak ada kewajiban memotong artikel jadi potongan kecil. Yang diminta Google adalah konten bernilai dan tidak komoditas — pengalaman langsung, angka orisinal, struktur jelas, dan informasi yang akurat serta mutakhir. Bagi usaha kecil, artinya terbitkan hal yang hanya kamu yang tahu: kisaran harga nyata, hasil sebelum-sesudah, kesalahan umum pelanggan, catatan kasus lokal, dan perbandingan yang jujur. Tips generik hasil salinan dari website lain tidak memberi AI sesuatu yang unik untuk dikutip, dan tidak memberi pembaca alasan untuk klik."
+      },
+      {
+        "type": "callout",
+        "text": "Aturan praktisnya: kalau halamanmu bisa ditulis siapa saja, di mana saja, ia akan kesulitan di pencarian AI. Kalau isinya harga, area, proses, dan buktimu sendiri, ia menjadi layak dikutip — dan layak diklik."
+      },
+      {
+        "type": "paragraph",
+        "text": "Terakhir, ubah cara membaca angka. Impresi bisa naik sementara klik turun, karena bisnismu bisa terlihat di dalam jawaban AI tanpa kunjungan. Lacak tindakan yang membayar sewa: telepon masuk, chat WhatsApp, permintaan rute dari Google Maps, dan permintaan penawaran. Kalau traffic turun tapi inquiry stabil, pencarian AI mungkin sedang menyaring pembaca kasual dan mengirim pembeli yang lebih serius. Kalau keduanya turun, profil, ulasan, dan halaman layananmu perlu dibereskan — dengan urutan itu."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jawaban AI tidak membunuh pencarian bagi usaha kecil; ia menaikkan standar untuk dipilih. Bisnis yang menjaga profil lokalnya rapi, menerbitkan konten lokal yang benar-benar berguna, dan mengukur leads alih-alih traffic vanity akan tetap ditemukan — dan yang lebih penting, dihubungi. Itulah pekerjaan yang dibangun layanan Performance & Growth dan Digital Presence kami: memastikan saat Google menjawab, bisnismu menjadi bagian dari jawabannya."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Marketing"
+    ],
+    "date": "2026-12-05",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#B8DFCE",
+      "#FF9EC4"
+    ],
+    "sources": [
+      "https://www.pewresearch.org/short-reads/2025/12/09/striking-findings-from-2025/",
+      "https://developers-dot-devsite-v2-prod.appspot.com/search/docs/fundamentals/ai-optimization-guide",
+      "https://kotajogja.co.id/2403/strategi-seo-umkm-jogja-agar-mudah-ditemukan-pelanggan/",
+      "https://aecited.com/posts/ai-overviews-ctr-studies-compared/"
+    ]
+  },
+  {
+    "author": "Ibrahim",
+    "body": [
+      {
+        "text": "Ask an Indonesian small-business owner where sales actually happen and the honest answer is rarely a website. It is a phone. Orders arrive as WhatsApp chats, questions come in at 11 p.m., and the catalog is a folder of photos forwarded one by one. That is the shape of Indonesian commerce: a 2024 Statistics Indonesia (BPS) survey found **94.76% of online businesses sell through instant-messaging apps** such as WhatsApp, far ahead of the 29.66% relying on social media. Your customers are not waiting for you to build a store. They are already chatting.",
+        "type": "paragraph"
+      },
+      {
+        "label": "of Indonesian internet users message a business on WhatsApp every day, according to Kantar research presented by Meta in August 2026 — up from 60% in 2024.",
+        "type": "stat",
+        "value": "71%"
+      },
+      {
+        "text": "That figure, presented at the WhatsApp Business Summit in Jakarta on 11 August 2026, shows where the closing happens. But discovery — the moment a stranger first wants your product — increasingly happens on short video. TikTok Shop recorded about **US$13.1 billion in GMV in Indonesia in 2025** (Momentum Works), its second-largest market after the United States. Shopee still leads with roughly 54% share; TikTok Shop with Tokopedia holds about 38%. Video creates the craving; the marketplace and the chat window fight over who gets paid.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Three rails, three different jobs",
+        "type": "heading"
+      },
+      {
+        "text": "The mistake many small businesses make is treating these channels as rivals. Each rail does a job the others cannot. Short video is your loudest salesperson: it demonstrates and reaches people who have never heard of you. Marketplaces are your cash register with built-in traffic and buyer protection — but you pay rent on every sale, and the rent is rising. From 18 May 2026, TikTok Shop raised its dynamic commission cap from Rp40,000 to **Rp650,000 per item**. It only bites on higher-priced products, but it proves platform fees are set by the platform, not you. WhatsApp is your relationship: no commission, direct access to repeat buyers, and where hesitant customers ask the questions that decide the sale.",
+        "type": "paragraph"
+      },
+      {
+        "items": [
+          "**Short video (TikTok, Reels, Shorts):** discovery. Show the product working, not just sitting. One honest demo beats ten polished posters.",
+          "**Marketplace (Shopee, TikTok Shop, Tokopedia):** transaction. Borrow their traffic and trust, but recalculate your margin per product after commissions and logistics fees.",
+          "**WhatsApp Business:** retention. Catalog, quick replies, and broadcast to past buyers turn one-time orders into repeat customers you actually own.",
+          "**Your own website:** credibility. The address you control, where margins, data, and the brand story are yours — even if most sales still close elsewhere."
+        ],
+        "type": "list"
+      },
+      {
+        "text": "The WhatsApp playbook that actually works",
+        "type": "heading"
+      },
+      {
+        "text": "Most businesses have WhatsApp; few have a system inside it. Start free: a complete business profile, a catalog with clear photos and prices, and quick replies for the five questions you answer daily — price, stock, shipping, payment, opening hours. Meta's Business Agent, launched in Indonesia at the August 2026 summit, can answer routine chats automatically around the clock using your catalog, and 83% of surveyed Indonesian consumers said AI agents help them get information faster. Let it handle repetition; humans handle judgment.",
+        "type": "paragraph"
+      },
+      {
+        "text": "The 71 percent figure means 7 out of 10 adult internet users in Indonesia exchange WhatsApp chats with businesses every day. — Sandhya Devanathan, VP India & Southeast Asia, Meta",
+        "type": "quote"
+      },
+      {
+        "text": "Speed is the real conversion lever in chat commerce. A customer comparing three sellers usually buys from whoever answers first and clearly. That is why the catalog matters: with prices visible in chat, the conversation starts at \"I want this one\" instead of \"how much is it?\" Every message removed between interest and payment is margin kept. And because the number is yours, every satisfied buyer becomes a contact you can reach again without paying a platform — as long as you respect consent and never spam.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Where your own website fits",
+        "type": "heading"
+      },
+      {
+        "text": "None of this makes a website obsolete; it changes its job. In 2026 a small-business website is less a checkout machine than a trust anchor: the link in your bio, on packaging, and in proposals, where your story, prices, and proof live under your own name. It is also insurance. Algorithms change, commission caps jump, accounts get restricted — a business running entirely through one platform is renting its future. Our recommended setup: a fast one-page or company site whose main call to action opens WhatsApp, fed by short video, with marketplace storefronts kept for reach. Each channel points at the others; none can switch you off.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Rule of thumb: rent reach from platforms, but own the relationship. Video and marketplaces find customers; WhatsApp and your website keep them.",
+        "type": "callout"
+      },
+      {
+        "text": "Start this week, in order. First, fix your WhatsApp Business profile and catalog — free, and where your buyers already are. Second, post three short product videos, however rough, and watch the questions they generate. Third, recalculate marketplace margins with today's fees, not last year's. Then build the simple website that ties it together. In Indonesia's chat-first market, winners are not the businesses with the fanciest store. They are the ones who answer fastest, in the app their customers never close.",
+        "type": "paragraph"
+      }
+    ],
+    "bodyId": [
+      {
+        "text": "Tanya pemilik usaha kecil di Indonesia di mana penjualan sebenarnya terjadi, dan jawaban jujurnya jarang berupa website. Jawabannya adalah ponsel. Pesanan masuk sebagai chat WhatsApp, pertanyaan produk datang jam 11 malam, dan katalognya berupa folder foto yang diteruskan satu per satu. Itu bukan kegagalan adopsi digital — itulah bentuk perdagangan Indonesia. Survei Badan Pusat Statistik (BPS) tahun 2024 mencatat **94,76% pelaku usaha online di Indonesia berjualan lewat aplikasi pesan instan** seperti WhatsApp, jauh di atas 29,66% yang mengandalkan media sosial. Pelangganmu tidak menunggu kamu membangun toko. Mereka sudah sedang mengobrol.",
+        "type": "paragraph"
+      },
+      {
+        "label": "pengguna internet Indonesia mengirim pesan ke bisnis lewat WhatsApp setiap hari, menurut riset Kantar yang dipaparkan Meta pada Agustus 2026 — naik dari 60% pada 2024.",
+        "type": "stat",
+        "value": "71%"
+      },
+      {
+        "text": "Angka itu, yang dipaparkan di WhatsApp Business Summit Jakarta pada 11 Agustus 2026, menunjukkan di mana transaksi ditutup. Tapi itu baru separuh cerita. Penemuan — momen ketika orang asing pertama kali menginginkan produkmu — makin sering terjadi di video pendek. TikTok Shop mencatat GMV sekitar **US$13,1 miliar di Indonesia pada 2025**, menurut Momentum Works, menjadikannya pasar TikTok Shop terbesar kedua di dunia setelah Amerika Serikat. Shopee masih memimpin dengan pangsa pasar sekitar 54%, sedangkan TikTok Shop bersama Tokopedia memegang sekitar 38%. Video menciptakan keinginan; marketplace dan jendela chat berebut siapa yang dibayar.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Tiga rel, tiga tugas berbeda",
+        "type": "heading"
+      },
+      {
+        "text": "Kesalahan banyak usaha kecil adalah memperlakukan kanal-kanal ini sebagai rival lalu memilih satu. Setiap rel punya tugas yang tidak bisa dilakukan rel lain. Video pendek adalah sales terbesarmu: ia mendemonstrasikan, menghibur, dan menjangkau orang yang belum pernah mendengarmu. Marketplace adalah kasir dengan trafik dan perlindungan pembeli bawaan — tapi kamu membayar sewa di setiap penjualan, dan sewanya naik. Mulai 18 Mei 2026, TikTok Shop menaikkan batas maksimum Biaya Komisi Dinamis dari Rp40.000 menjadi **Rp650.000 per item**. Batas itu hanya terasa pada produk berharga tinggi, tapi ini pengingat bahwa biaya platform ditentukan platform, bukan kamu. WhatsApp, sementara itu, adalah relasimu: tanpa komisi, akses langsung ke pembeli berulang, dan tempat pelanggan yang ragu mengajukan pertanyaan penentu pembelian.",
+        "type": "paragraph"
+      },
+      {
+        "items": [
+          "**Video pendek (TikTok, Reels, Shorts):** penemuan. Tunjukkan produknya bekerja, bukan cuma diam. Satu demo jujur mengalahkan sepuluh poster poles.",
+          "**Marketplace (Shopee, TikTok Shop, Tokopedia):** transaksi. Pinjam trafik dan kepercayaan mereka, tapi hitung ulang margin per produk setelah komisi dan biaya logistik.",
+          "**WhatsApp Business:** retensi. Katalog, balasan cepat, dan broadcast ke pembeli lama mengubah pesanan sekali jadi pelanggan berulang yang benar-benar kamu miliki.",
+          "**Website milikmu sendiri:** kredibilitas. Alamat yang kamu kendalikan, tempat margin, data, dan cerita brand menjadi milikmu — meski sebagian besar penjualan tetap ditutup di tempat lain."
+        ],
+        "type": "list"
+      },
+      {
+        "text": "Playbook WhatsApp yang benar-benar bekerja",
+        "type": "heading"
+      },
+      {
+        "text": "Kebanyakan bisnis sudah punya WhatsApp; sedikit yang punya sistem di dalamnya. Mulai dari lapisan gratis: profil bisnis yang lengkap, katalog dengan foto dan harga yang jelas, serta balasan cepat untuk lima pertanyaan yang kamu jawab setiap hari — harga, stok, ongkir, pembayaran, jam buka. Meta Business Agent, yang diluncurkan di Indonesia pada summit Agustus 2026, kini bisa menjawab chat rutin secara otomatis sepanjang waktu memakai katalog dan informasi bisnismu, dan 83% konsumen Indonesia yang disurvei mengatakan agen AI membantu mereka mendapat informasi lebih cepat. Kamu tidak perlu mencintai chatbot untuk memakainya menjawab pertanyaan berulang, sementara manusia menangani percakapan yang butuh pertimbangan.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Angka 71 persen itu berarti 7 dari 10 orang dewasa pengguna internet di Indonesia berkirim chat WA dengan bisnis setiap hari. — Sandhya Devanathan, VP India & Southeast Asia, Meta",
+        "type": "quote"
+      },
+      {
+        "text": "Kecepatan adalah tuas konversi sebenarnya di chat commerce. Pelanggan yang membandingkan tiga penjual biasanya membeli dari yang menjawab paling dulu dan paling jelas. Karena itu katalog penting: ketika harga terlihat di dalam chat, percakapan dimulai dari \"saya mau yang ini\", bukan \"berapa harganya?\" Setiap pesan yang kamu hilangkan antara minat dan pembayaran adalah margin yang kamu simpan. Dan karena nomornya milikmu, setiap pembeli yang puas menjadi kontak yang bisa kamu jangkau lagi tanpa membayar platform — selama kamu menghormati izin dan tidak spam.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Di mana posisi website milikmu sendiri",
+        "type": "heading"
+      },
+      {
+        "text": "Semua ini tidak membuat website usang; ia mengubah tugasnya. Website usaha kecil di 2026 bukan lagi mesin checkout, melainkan jangkar kepercayaan: tautan yang kamu taruh di bio, kemasan, dan proposal, tempat cerita, harga, dan buktimu tinggal atas namamu sendiri. Ia juga asuransi. Algoritma berubah, batas komisi melonjak belasan kali lipat, akun dibatasi — bisnis yang seluruh pendapatannya berjalan lewat satu platform sedang menyewa masa depannya. Susunan praktis yang kami rekomendasikan adalah situs satu halaman atau company profile cepat yang ajakan utamanya membuka WhatsApp, diumpan konten video pendek, dengan etalase marketplace dipertahankan untuk jangkauan. Setiap kanal menunjuk ke kanal lain; tidak ada yang bisa mematikanmu.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Patokannya: sewa jangkauan dari platform, tapi miliki relasinya. Video dan marketplace menemukan pelanggan; WhatsApp dan websitemu mempertahankannya.",
+        "type": "callout"
+      },
+      {
+        "text": "Mulai minggu ini, berurutan. Pertama, bereskan profil dan katalog WhatsApp Business — gratis, dan di sanalah pembelimu berada. Kedua, unggah tiga video produk pendek, sekasar apa pun, dan perhatikan pertanyaan yang muncul. Ketiga, hitung ulang margin marketplace-mu dengan biaya hari ini, bukan tahun lalu. Lalu bangun website sederhana yang mengikat semuanya. Di pasar Indonesia yang mengutamakan chat, pemenangnya bukan bisnis dengan toko termewah. Pemenangnya adalah yang menjawab paling cepat, di aplikasi yang tidak pernah ditutup pelanggannya.",
+        "type": "paragraph"
+      }
+    ],
+    "categories": [
+      "Marketing"
+    ],
+    "date": "2026-12-05",
+    "excerpt": "In Indonesia, selling in 2026 runs on three rails: short video creates demand, marketplaces capture it, and WhatsApp closes it. Here is how a small business should split its energy across all three — without renting its whole future from a platform.",
+    "excerptId": "Di Indonesia, jualan di 2026 berjalan di tiga rel: video pendek menciptakan permintaan, marketplace menangkapnya, dan WhatsApp menutup transaksinya. Ini cara usaha kecil membagi energi ke ketiganya — tanpa menyewa seluruh masa depannya dari satu platform.",
+    "id": "jualan-di-whatsapp-tiktok-website",
+    "palette": [
+      "#F4C4D8",
+      "#0F7A55"
+    ],
+    "photo": "https://www.nextinsurance.com/wp-content/uploads/2023/03/EDU_WC-Sole-Prop-1000-550.jpeg",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "slug": "jualan-di-whatsapp-tiktok-website",
+    "sources": [
+      "https://blabak.com/brand-global-pindah-jualan-ke-kolom-chat-whatsapp-umkm-ri-ada-di-titik-krusial",
+      "https://impostmedia.com/articles/view/data-social-commerce-dan-tiktok-shop-indonesia-terbaru",
+      "https://sendwia.com/blog/rekap-whatsapp-business-summit-2026"
+    ],
+    "title": "Your Customers Already Live in WhatsApp. Your Shop Should Too",
+    "titleId": "Pelangganmu Sudah Hidup di WhatsApp. Tokomu Seharusnya Juga",
+    "type": "Journal"
+  },
+  {
+    "id": "asisten-ai-jawab-chat-pelanggan-umkm",
+    "slug": "asisten-ai-jawab-chat-pelanggan-umkm",
+    "photo": "https://kira.id/images/blog/customer-service-trends-2026.jpg",
+    "title": "Your Customers Chat at 10 P.M. Who Answers? The Case for an AI Assistant — With a Human Escape Hatch",
+    "titleId": "Pelanggan Chat Jam 10 Malam, Siapa yang Jawab? Alasan UMKM Perlu Asisten AI — Asal Ada Jalan ke Manusia",
+    "excerpt": "44% of Indonesian MSME owners want AI-powered replies on WhatsApp. Here is what an AI assistant can genuinely do for your shop, where it can go wrong, and a checklist to start safely.",
+    "excerptId": "44% pemilik UMKM Indonesia menginginkan balasan berbasis AI di WhatsApp. Ini yang benar-benar bisa dilakukan asisten AI untuk toko Anda, di mana risikonya, dan checklist untuk memulai dengan aman.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "It is 10 p.m. Your shop is closed, your admin has gone home, and a customer is asking on WhatsApp whether the blue one is still in stock and how much shipping to Sleman costs. By morning, they have bought from the shop that answered at 10:01. This is the quiet problem AI customer-service assistants are built to solve — and in Indonesia, where business runs on chat, it is no longer a big-company luxury."
+      },
+      {
+        "type": "stat",
+        "value": "44%",
+        "label": "of Indonesian MSME owners in a Meta and YouGov survey named AI-powered customer replies on WhatsApp and Messenger as the capability they most want to use"
+      },
+      {
+        "type": "heading",
+        "text": "Why now: the demand is already here"
+      },
+      {
+        "type": "paragraph",
+        "text": "A Meta and YouGov survey of 3,983 small-business owners across nine Asia-Pacific markets, including Indonesia, found that **39% of Indonesian MSME owners see AI tools and autonomous AI agents as equally useful**. The most wanted capability was automated customer replies through messaging apps (44%), and the task owners are most willing to hand to an AI agent is answering customer questions (34%). Meta also reports weekly conversations through its business AI features on WhatsApp and Messenger grew tenfold to **10 million** since the start of 2026 — customers are already talking to these systems, whether your business uses one or not."
+      },
+      {
+        "type": "paragraph",
+        "text": "The example Meta highlights is Zayya, a modest-fashion business from Bogor run by Husnul Khotimah. Using Meta Business Agent for routine questions — prices, materials, sizes, purchase links — Zayya reports responses **15 to 30 times faster**, with around **80% of 185 customer conversations** handled by automated replies, saving roughly two to three hours of work a day. One business is not a benchmark, and vendor case studies deserve skepticism. But the pattern is believable: most customer chats are the same ten questions, asked again and again."
+      },
+      {
+        "type": "heading",
+        "text": "What an AI assistant is actually good at"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Instant first response, around the clock.** Price, stock, opening hours, location, and shipping questions answered in seconds, including at night and on holidays.",
+          "**Consistency.** Every customer gets the same accurate price list and policy wording, instead of whichever version the admin on duty remembers.",
+          "**Triage.** The assistant collects name, order details, and intent before a human steps in, so your team starts with context instead of \"hello, how can I help?\"",
+          "**Follow-up.** Order confirmations, payment reminders, and delivery updates sent automatically — the messages businesses most often forget.",
+          "**Data.** Every repeated question is a signal: if fifty people ask about sizes, your product page is missing something."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The limits nobody puts in the brochure"
+      },
+      {
+        "type": "paragraph",
+        "text": "Here is the honest part. Gartner research cited in 2026 customer-service trend reporting found that **87% of customers say an option to reach a human agent is essential** when a company uses generative AI, and only **27% would try a chatbot again after a bad experience**. One confident wrong answer — an invented price, a promised discount that does not exist — can cost you the customer for good. AI models can hallucinate, especially when they are allowed to improvise beyond your actual product and policy information."
+      },
+      {
+        "type": "paragraph",
+        "text": "Privacy is the other limit. In the Meta and YouGov survey, **40% of MSME owners named privacy as their main concern** about autonomous AI agents. Chat logs contain names, phone numbers, addresses, and sometimes payment details. In Indonesia, PP 33/2026 sets a compliance deadline of **16 January 2027** for personal-data obligations, so where customer chats are stored — and who can read them — is becoming a legal question, not just an operational one. An assistant that answers from your own written sources, says \"I don't know\" when the answer is not there, and hands over cleanly to a person is the whole design, not a nice-to-have."
+      },
+      {
+        "type": "callout",
+        "text": "Rule of thumb: let AI answer what is written down, and let humans handle what is felt — complaints, negotiations, exceptions, and anything involving money disputes."
+      },
+      {
+        "type": "heading",
+        "text": "A practical starting checklist for MSMEs"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Write your source of truth first.** One document with prices, stock rules, shipping, returns, and opening hours. The assistant is only as good as this file.",
+          "**Start with the top 10 questions.** Automate those; leave everything else to your team while you learn.",
+          "**Always offer a human exit.** A visible \"chat with admin\" option, and automatic handover when the customer is frustrated or the question is outside scope.",
+          "**Keep the chat history in the handover.** Customers hate repeating themselves; your admin should see what the assistant already said.",
+          "**Review transcripts weekly.** Fix wrong answers at the source document, not one chat at a time.",
+          "**Mind the data.** Know where chat logs live, who has access, and how long they are kept — before the January 2027 deadline forces the question."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "None of this requires replacing your team. Businesses getting value from AI assistants treat them as a night shift and first responder, not a substitute for judgment. At Agats, this is the kind of system we help brands set up: an assistant grounded in your real catalog and policies, on the channels customers already use, with a clear path to a human. The question is no longer whether your customers chat at 10 p.m. — they do. It is who answers."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Jam 10 malam. Toko sudah tutup, admin sudah pulang, dan seorang pelanggan bertanya lewat WhatsApp apakah yang warna biru masih ada, berapa ongkir ke Sleman, dan apakah bisa bayar transfer. Besok paginya, dia sudah membeli di toko yang menjawab jam 22.01. Inilah masalah senyap yang ingin diselesaikan asisten AI untuk layanan pelanggan — dan di Indonesia, tempat bisnis berjalan lewat chat, ini bukan lagi kemewahan perusahaan besar."
+      },
+      {
+        "type": "stat",
+        "value": "44%",
+        "label": "pemilik UMKM Indonesia dalam survei Meta dan YouGov menyebut balasan pelanggan berbasis AI di WhatsApp dan Messenger sebagai kemampuan yang paling ingin mereka manfaatkan"
+      },
+      {
+        "type": "heading",
+        "text": "Kenapa sekarang: permintaannya sudah ada"
+      },
+      {
+        "type": "paragraph",
+        "text": "Survei Meta dan YouGov terhadap 3.983 pemilik usaha kecil di sembilan pasar Asia Pasifik, termasuk Indonesia, menemukan **39% pemilik UMKM Indonesia menilai perangkat AI dan agen AI otonom sama-sama bermanfaat** bagi bisnis mereka. Kemampuan yang paling diminati adalah respons pelanggan otomatis melalui aplikasi perpesanan, dipilih 44% responden, dan tugas yang paling bersedia dipercayakan kepada agen AI adalah menjawab pertanyaan pelanggan (34%). Meta juga melaporkan percakapan mingguan melalui fitur AI bisnis di WhatsApp dan Messenger meningkat sepuluh kali lipat menjadi **10 juta percakapan** sejak awal 2026 — tanda bahwa pelanggan sudah berbicara dengan sistem seperti ini, entah bisnis Anda memakainya atau tidak."
+      },
+      {
+        "type": "paragraph",
+        "text": "Contoh yang disorot Meta adalah Zayya, bisnis fesyen modest asal Bogor milik Husnul Khotimah. Dengan Meta Business Agent untuk pertanyaan rutin — harga, bahan, ukuran, tautan pembelian — Zayya melaporkan waktu respons **15 sampai 30 kali lebih cepat**, dengan sekitar **80% dari 185 percakapan pelanggan** ditangani respons otomatis, menghemat kira-kira dua sampai tiga jam kerja setiap hari. Satu bisnis bukan patokan, dan studi kasus dari vendor memang layak disikapi skeptis. Tapi polanya masuk akal: sebagian besar chat pelanggan adalah sepuluh pertanyaan yang sama, ditanyakan berulang-ulang."
+      },
+      {
+        "type": "heading",
+        "text": "Untuk apa asisten AI sebenarnya bagus"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Respons pertama instan, 24 jam.** Pertanyaan harga, stok, jam buka, lokasi, dan ongkir dijawab dalam hitungan detik, termasuk malam hari dan hari libur.",
+          "**Konsistensi.** Setiap pelanggan menerima daftar harga dan redaksi kebijakan yang sama dan akurat, bukan versi yang diingat admin yang sedang bertugas.",
+          "**Penyaringan awal.** Asisten mengumpulkan nama, detail pesanan, dan kebutuhan sebelum manusia turun tangan, sehingga tim Anda mulai dengan konteks, bukan \"halo, ada yang bisa dibantu?\"",
+          "**Tindak lanjut.** Konfirmasi pesanan, pengingat pembayaran, dan update pengiriman terkirim otomatis — pesan-pesan yang paling sering dilupakan bisnis.",
+          "**Data.** Setiap pertanyaan berulang adalah sinyal: kalau lima puluh orang menanyakan ukuran, halaman produk Anda kekurangan sesuatu."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Batasan yang tidak ditulis di brosur"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ini bagian jujurnya. Riset Gartner yang dikutip dalam laporan tren customer service 2026 menemukan **87% pelanggan menganggap pilihan menghubungi agen manusia wajib ada** saat perusahaan memakai AI generatif, dan hanya **27% yang mau mencoba chatbot lagi setelah pengalaman buruk**. Satu jawaban salah yang terdengar yakin — harga karangan, janji diskon yang tidak ada — bisa membuat pelanggan pergi selamanya. Model AI bisa berhalusinasi, terutama kalau dibiarkan berimprovisasi di luar informasi produk dan kebijakan Anda yang sebenarnya."
+      },
+      {
+        "type": "paragraph",
+        "text": "Privasi adalah batasan lainnya. Dalam survei Meta dan YouGov, **40% pemilik UMKM menyebut privasi sebagai kekhawatiran utama** terkait agen AI otonom. Log chat berisi nama, nomor telepon, alamat, dan kadang detail pembayaran. Di Indonesia, PP 33/2026 menetapkan tenggat kepatuhan **16 Januari 2027** untuk kewajiban data pribadi, jadi di mana chat pelanggan Anda disimpan — dan siapa yang bisa membacanya — mulai menjadi pertanyaan hukum, bukan sekadar operasional. Asisten yang menjawab dari sumber tertulis Anda sendiri, berkata \"saya belum tahu\" saat jawabannya tidak ada, dan menyerahkan percakapan ke manusia dengan rapi bukanlah fitur tambahan; itulah inti desainnya."
+      },
+      {
+        "type": "callout",
+        "text": "Patokan sederhana: biarkan AI menjawab yang tertulis, dan manusia menangani yang terasa — keluhan, negosiasi, pengecualian, dan apa pun yang menyangkut sengketa uang."
+      },
+      {
+        "type": "heading",
+        "text": "Checklist memulai yang praktis untuk UMKM"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Tulis sumber kebenaran Anda dulu.** Satu dokumen berisi harga, aturan stok, pengiriman, retur, dan jam buka. Asisten hanya sebaik dokumen ini.",
+          "**Mulai dari 10 pertanyaan teratas.** Otomatiskan itu dulu; sisanya serahkan ke tim sambil Anda belajar.",
+          "**Selalu sediakan jalan ke manusia.** Opsi \"chat dengan admin\" yang terlihat, dan serah terima otomatis saat pelanggan frustrasi atau pertanyaannya di luar cakupan.",
+          "**Riwayat chat ikut saat serah terima.** Pelanggan benci mengulang cerita; admin Anda harus bisa melihat apa yang sudah dikatakan asisten.",
+          "**Tinjau transkrip setiap minggu.** Perbaiki jawaban yang salah di dokumen sumbernya, bukan satu chat setiap kali.",
+          "**Perhatikan datanya.** Ketahui di mana log chat disimpan, siapa yang punya akses, dan berapa lama disimpan — sebelum tenggat Januari 2027 memaksa pertanyaan itu."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Semua ini tidak mengharuskan Anda mengganti tim. Bisnis yang mendapat manfaat dari asisten AI memperlakukannya sebagai shift malam dan penanggap pertama, bukan pengganti pertimbangan manusia. Di Agats, sistem seperti inilah yang kami bantu siapkan untuk brand: asisten yang berpijak pada katalog dan kebijakan nyata Anda, terhubung ke kanal yang sudah dipakai pelanggan, dengan jalan yang jelas menuju manusia. Karena pertanyaannya bukan lagi apakah pelanggan Anda chat jam 10 malam — mereka memang chat. Pertanyaannya: siapa yang menjawab."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "IT"
+    ],
+    "date": "2026-12-05",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#DCECE4",
+      "#FF9EC4"
+    ],
+    "sources": [
+      "https://olenka.id/survei-meta-39-umkm-indonesia-nilai-agen-ai-bermanfaat-untuk-bisnis",
+      "https://kira.id/blog/customer-service-trends-2026"
+    ]
+  },
+  {
     id: "pp-33-2026-checklist-data-pribadi",
     slug: "pp-33-2026-checklist-data-pribadi",
     photo: "photo-1551288049-bebda4e38f71",
