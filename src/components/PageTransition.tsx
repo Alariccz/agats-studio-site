@@ -1,10 +1,20 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
-import { DELAY, DUR, EASE_IO, prefersReducedMotion } from "@/lib/motion";
-import { SITE_BRAND } from "@/lib/content";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
+import { NAV_LINKS, SITE_BRAND } from "@/lib/content";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface TransitionContextValue {
   navigateTo: (href: string) => void;
@@ -20,20 +30,192 @@ export function usePageTransition() {
   return useContext(TransitionContext);
 }
 
-export function PageTransitionProvider({ children }: { children: React.ReactNode }) {
+type TransitionPhase = "idle" | "covering" | "waiting" | "revealing";
+
+function normalizePath(p: string): string {
+  const base = (p || "/").split(/[?#]/)[0] || "/";
+  return base.replace(/\/+$/, "") || "/";
+}
+
+function getPageContent(): HTMLElement | null {
+  if (typeof document === "undefined") return null;
+  return document.querySelector<HTMLElement>("[data-page-content='true']");
+}
+
+export function PageTransitionProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const pathname = usePathname();
+  const pinkPanelRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
-  const textRef = useRef<HTMLDivElement | null>(null);
+  const line1Ref = useRef<HTMLSpanElement | null>(null);
+  const line2Ref = useRef<HTMLSpanElement | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const pendingRef = useRef<string | null>(null);
+
+  const phaseRef = useRef<TransitionPhase>("idle");
+  const targetPathRef = useRef<string | null>(null);
+  const coverCompletedAtRef = useRef<number>(0);
+  const activeTlRef = useRef<gsap.core.Timeline | null>(null);
+  const revealTimerRef = useRef<number | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
+  const rafIdsRef = useRef<number[]>([]);
+
+  const clearScheduled = useCallback(() => {
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+    if (rafIdsRef.current.length > 0) {
+      for (const id of rafIdsRef.current) {
+        window.cancelAnimationFrame(id);
+      }
+      rafIdsRef.current = [];
+    }
+  }, []);
+
+  const runReveal = useCallback(() => {
+    if (!panelRef.current) return;
+
+    clearScheduled();
+    activeTlRef.current?.kill();
+    phaseRef.current = "revealing";
+
+    const lineEls = [line1Ref.current, line2Ref.current].filter(
+      Boolean
+    ) as HTMLSpanElement[];
+    const mainEl = getPageContent();
+
+    const tl = gsap.timeline();
+    activeTlRef.current = tl;
+
+    if (lineEls.length > 0) {
+      tl.to(
+        lineEls,
+        {
+          yPercent: -115,
+          opacity: 0,
+          duration: 0.28,
+          stagger: 0.04,
+          ease: "power2.inOut",
+        },
+        0
+      );
+    }
+
+    tl.to(
+      panelRef.current,
+      {
+        yPercent: -100,
+        duration: 0.56,
+        ease: "power3.inOut",
+      },
+      0.1
+    );
+
+    if (pinkPanelRef.current) {
+      tl.to(
+        pinkPanelRef.current,
+        {
+          yPercent: -100,
+          duration: 0.56,
+          ease: "power3.inOut",
+        },
+        0.16
+      );
+    }
+
+    if (mainEl) {
+      tl.to(
+        mainEl,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.56,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        },
+        0.2
+      );
+    }
+
+    tl.eventCallback("onComplete", () => {
+      if (panelRef.current) {
+        gsap.set(panelRef.current, {
+          x: 0,
+          y: 0,
+          yPercent: 100,
+          autoAlpha: 0,
+          pointerEvents: "none",
+        });
+      }
+      if (pinkPanelRef.current) {
+        gsap.set(pinkPanelRef.current, {
+          x: 0,
+          y: 0,
+          yPercent: 100,
+          autoAlpha: 0,
+          pointerEvents: "none",
+        });
+      }
+      const settledMain = getPageContent();
+      if (settledMain) {
+        gsap.set(settledMain, { clearProps: "transform,opacity" });
+      }
+      phaseRef.current = "idle";
+      targetPathRef.current = null;
+      setIsTransitioning(false);
+
+      const id = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+      rafIdsRef.current.push(id);
+    });
+  }, [clearScheduled]);
+
+  // Warm up primary navigation routes after mount
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      for (const link of NAV_LINKS) {
+        router.prefetch(link.href);
+      }
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [router]);
+
+  // Cleanup active timers, rAFs, timelines, and main transforms on unmount
+  useEffect(() => {
+    return () => {
+      clearScheduled();
+      activeTlRef.current?.kill();
+      const mainEl = getPageContent();
+      if (mainEl) {
+        gsap.set(mainEl, { clearProps: "transform,opacity" });
+      }
+    };
+  }, [clearScheduled]);
 
   const navigateTo = useCallback(
     (href: string) => {
-      const normalizedTarget = href.replace(/\/$/, "") || "/";
-      const normalizedCurrent = (pathname || "/").replace(/\/$/, "") || "/";
+      const normalizedTarget = normalizePath(href);
+      const normalizedCurrent = normalizePath(pathname || "/");
+
       if (normalizedTarget === normalizedCurrent) {
+        window.dispatchEvent(new CustomEvent("agats:scroll-top"));
         window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (
+        phaseRef.current !== "idle" &&
+        targetPathRef.current === normalizedTarget
+      ) {
         return;
       }
 
@@ -42,76 +224,193 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
         return;
       }
 
+      router.prefetch(href);
+      clearScheduled();
+      activeTlRef.current?.kill();
+
+      targetPathRef.current = normalizedTarget;
       setIsTransitioning(true);
-      pendingRef.current = href;
+
+      const wasIdle = phaseRef.current === "idle";
+      phaseRef.current = "covering";
+
+      const lineEls = [line1Ref.current, line2Ref.current].filter(
+        Boolean
+      ) as HTMLSpanElement[];
+      const mainEl = getPageContent();
 
       const tl = gsap.timeline();
-      tl.set(panelRef.current, {
-        clipPath: "inset(100% 0% 0% 0%)",
-        autoAlpha: 1,
-        pointerEvents: "auto",
-      })
-        .set(textRef.current, { opacity: 0, y: 24 })
-        .to(panelRef.current, {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: DUR.transition,
-          ease: EASE_IO,
-        })
-        .to(
-          textRef.current,
-          {
-            opacity: 1,
+      activeTlRef.current = tl;
+
+      if (wasIdle) {
+        if (pinkPanelRef.current) {
+          tl.set(pinkPanelRef.current, {
+            x: 0,
             y: 0,
-            duration: DUR.fast,
-            ease: EASE_IO,
-          },
-          `-=${DUR.fast * 0.5}`
-        )
-        .add(() => {
-          router.push(href);
-        })
-        .to(textRef.current, {
-          opacity: 0,
-          y: -16,
-          duration: DUR.fast * 0.8,
-          delay: DELAY.transitionHold,
-          ease: EASE_IO,
-        })
-        .to(panelRef.current, {
-          clipPath: "inset(0% 0% 100% 0%)",
-          duration: DUR.transition,
-          ease: EASE_IO,
-          onComplete: () => {
-            if (panelRef.current) {
-              gsap.set(panelRef.current, { autoAlpha: 0, pointerEvents: "none" });
-            }
-            pendingRef.current = null;
-            setIsTransitioning(false);
-          },
+            yPercent: 100,
+            autoAlpha: 1,
+            pointerEvents: "auto",
+          });
+        }
+        tl.set(panelRef.current, {
+          x: 0,
+          y: 0,
+          yPercent: 100,
+          autoAlpha: 1,
+          pointerEvents: "auto",
         });
+        if (lineEls.length > 0) {
+          tl.set(lineEls, { x: 0, y: 0, yPercent: 115, opacity: 0 });
+        }
+      } else {
+        if (pinkPanelRef.current) {
+          tl.set(pinkPanelRef.current, {
+            x: 0,
+            y: 0,
+            autoAlpha: 1,
+            pointerEvents: "auto",
+          });
+        }
+        tl.set(panelRef.current, {
+          x: 0,
+          y: 0,
+          autoAlpha: 1,
+          pointerEvents: "auto",
+        });
+      }
+
+      if (pinkPanelRef.current) {
+        tl.to(
+          pinkPanelRef.current,
+          {
+            yPercent: 0,
+            duration: 0.5,
+            ease: "power3.inOut",
+          },
+          0
+        );
+      }
+
+      if (mainEl) {
+        tl.to(
+          mainEl,
+          {
+            y: -20,
+            opacity: 0.78,
+            duration: 0.44,
+            ease: "power2.inOut",
+          },
+          0
+        );
+      }
+
+      tl.to(
+        panelRef.current,
+        {
+          yPercent: 0,
+          duration: 0.54,
+          ease: "power3.inOut",
+        },
+        0.06
+      );
+
+      if (lineEls.length > 0) {
+        tl.to(
+          lineEls,
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.06,
+            ease: "power3.out",
+          },
+          0.24
+        );
+      }
+
+      tl.add(() => {
+        phaseRef.current = "waiting";
+        coverCompletedAtRef.current = performance.now();
+        router.push(href, { scroll: false });
+        fallbackTimerRef.current = window.setTimeout(() => {
+          if (phaseRef.current === "waiting") {
+            window.dispatchEvent(new CustomEvent("agats:scroll-reset"));
+            window.scrollTo(0, 0);
+            ScrollTrigger.refresh();
+            runReveal();
+          }
+        }, 3500);
+      });
     },
-    [pathname, router]
+    [pathname, router, clearScheduled, runReveal]
   );
 
-  // Scroll to top when route settles
+  // Sync reveal with Next.js pathname update & handle browser back/forward
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const current = normalizePath(pathname || "/");
+
+    if (phaseRef.current === "waiting") {
+      if (targetPathRef.current === null || current === targetPathRef.current) {
+        if (fallbackTimerRef.current !== null) {
+          window.clearTimeout(fallbackTimerRef.current);
+          fallbackTimerRef.current = null;
+        }
+        const elapsed = performance.now() - coverCompletedAtRef.current;
+        const holdMs = Math.max(0, 180 - elapsed);
+
+        revealTimerRef.current = window.setTimeout(() => {
+          revealTimerRef.current = null;
+          const id1 = window.requestAnimationFrame(() => {
+            window.dispatchEvent(new CustomEvent("agats:scroll-reset"));
+            window.scrollTo(0, 0);
+            const mainEl = getPageContent();
+            if (mainEl) {
+              gsap.set(mainEl, { y: 32, opacity: 0.6 });
+            }
+            ScrollTrigger.refresh();
+            const id2 = window.requestAnimationFrame(() => {
+              runReveal();
+            });
+            rafIdsRef.current.push(id2);
+          });
+          rafIdsRef.current.push(id1);
+        }, holdMs);
+      }
+    } else if (phaseRef.current === "idle") {
+      window.dispatchEvent(new CustomEvent("agats:scroll-reset"));
+      window.scrollTo(0, 0);
+      const id = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+      rafIdsRef.current.push(id);
+    }
+  }, [pathname, runReveal]);
 
   return (
     <TransitionContext.Provider value={{ navigateTo, isTransitioning }}>
       {children}
       <div
+        ref={pinkPanelRef}
+        aria-hidden="true"
+        className="pointer-events-none invisible fixed inset-0 z-[79] bg-[#ff9ec4] opacity-0 will-change-transform"
+      />
+      <div
         ref={panelRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center bg-[#0f7a55] opacity-0"
-        style={{ clipPath: "inset(100% 0% 0% 0%)" }}
+        className="pointer-events-none invisible fixed inset-0 z-[80] flex items-center justify-center bg-[#0f7a55] opacity-0 shadow-[0_-24px_60px_rgba(29,43,37,0.28)] will-change-transform"
       >
-        <div ref={textRef} className="px-6 text-center text-[#f3f0ea]">
-          <p className="display-type leading-[0.88]!">
-            {SITE_BRAND.transitionLine1}
-            <br />
-            {SITE_BRAND.transitionLine2}
+        <div className="px-6 text-center text-[#f3f0ea]">
+          <p className="display-type text-[clamp(2.5rem,10vw,5.5rem)]! leading-[0.9]! md:text-[96px]! xl:text-[132px]!">
+            <span className="block overflow-hidden">
+              <span ref={line1Ref} className="block will-change-transform">
+                {SITE_BRAND.transitionLine1}
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span ref={line2Ref} className="block will-change-transform">
+                {SITE_BRAND.transitionLine2}
+              </span>
+            </span>
           </p>
         </div>
       </div>
@@ -119,18 +418,34 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
   );
 }
 
-interface TransitionLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface TransitionLinkProps
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   children: React.ReactNode;
 }
 
-export function TransitionLink({ href, onClick, children, ...rest }: TransitionLinkProps) {
+export function TransitionLink({
+  href,
+  onClick,
+  onMouseEnter,
+  onFocus,
+  children,
+  ...rest
+}: TransitionLinkProps) {
   const { navigateTo } = usePageTransition();
+  const router = useRouter();
+  const isInternal = !href.startsWith("http") && !href.startsWith("#");
+
+  const prefetchHref = () => {
+    if (isInternal) {
+      router.prefetch(href);
+    }
+  };
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(e);
     if (e.defaultPrevented) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || href.startsWith("http") || href.startsWith("#")) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !isInternal) {
       return;
     }
     e.preventDefault();
@@ -138,7 +453,19 @@ export function TransitionLink({ href, onClick, children, ...rest }: TransitionL
   };
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a
+      href={href}
+      onClick={handleClick}
+      onMouseEnter={(e) => {
+        prefetchHref();
+        onMouseEnter?.(e);
+      }}
+      onFocus={(e) => {
+        prefetchHref();
+        onFocus?.(e);
+      }}
+      {...rest}
+    >
       {children}
     </a>
   );

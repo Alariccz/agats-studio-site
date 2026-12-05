@@ -27,10 +27,23 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       lenis.raf(time * 1000);
     };
 
+    const handleScrollReset = () => {
+      lenis.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo(0, 0);
+    };
+
+    const handleScrollTop = () => {
+      lenis.scrollTo(0);
+    };
+
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+    window.addEventListener("agats:scroll-reset", handleScrollReset);
+    window.addEventListener("agats:scroll-top", handleScrollTop);
 
     return () => {
+      window.removeEventListener("agats:scroll-reset", handleScrollReset);
+      window.removeEventListener("agats:scroll-top", handleScrollTop);
       gsap.ticker.remove(raf);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
