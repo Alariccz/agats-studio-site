@@ -93,6 +93,35 @@ export const clientInputSchema = z.object({
 
 export const clientUpdateSchema = clientInputSchema.partial();
 
+export const projectMetricSchema = z.object({
+  label: z.string().trim().min(1, "Label metrik wajib diisi").max(60),
+  value: z.string().trim().min(1, "Nilai metrik wajib diisi").max(40),
+});
+
+export const projectInputSchema = z.object({
+  name: z.string().trim().min(2, "Nama proyek/klien minimal 2 karakter").max(100),
+  category: z
+    .enum(["Digital Presence", "Performance & Growth", "Creative Solutions"])
+    .default("Digital Presence"),
+  summary: z.string().trim().min(10, "Deskripsi proyek minimal 10 karakter").max(1200),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  palette: z
+    .tuple([
+      z.string().regex(/^#[0-9a-fA-F]{6}$/),
+      z.string().regex(/^#[0-9a-fA-F]{6}$/),
+      z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    ])
+    .default(["#DCECE4", "#B8D9CA", "#0F7A55"]),
+  photo: z.string().trim().optional().nullable(),
+  accentLabel: z.string().trim().min(1).max(60).default("CASE STUDY"),
+  metrics: z.array(projectMetricSchema).default([]),
+  featured: z.boolean().default(false),
+  active: z.boolean().default(true),
+  sortOrder: z.coerce.number().int().min(0).max(9999).optional(),
+});
+
+export const projectUpdateSchema = projectInputSchema.partial();
+
 export function slugify(input: string): string {
   return input
     .toLowerCase()
@@ -123,3 +152,5 @@ export type PostUpdateInput = z.infer<typeof postUpdateSchema>;
 export type InquiryCreateInput = z.infer<typeof inquiryCreateSchema>;
 export type ClientInput = z.infer<typeof clientInputSchema>;
 export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
+export type ProjectInput = z.infer<typeof projectInputSchema>;
+export type ProjectUpdateInput = z.infer<typeof projectUpdateSchema>;

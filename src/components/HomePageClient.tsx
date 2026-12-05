@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { BlogPost } from "@/lib/content";
+import type { BlogPost, ProjectItem } from "@/lib/content";
 import type { ManagedClient } from "@/lib/clients-repository";
 import {
   EASE_IO,
@@ -26,9 +26,11 @@ gsap.registerPlugin(ScrollTrigger);
 export function HomePageClient({
   latestPosts,
   clients,
+  projects,
 }: {
   latestPosts: BlogPost[];
   clients?: ManagedClient[];
+  projects?: ProjectItem[];
 }) {
   const manifestoRef = useRef<HTMLElement | null>(null);
   const waveSvgRef = useRef<SVGSVGElement | null>(null);
@@ -169,7 +171,7 @@ export function HomePageClient({
       <ServicesSection />
 
       {/* SECTION 4: Featured Work List + Floating Cursor Preview */}
-      <FeaturedWorkSection />
+      <FeaturedWorkSection projects={projects} />
 
       {/* SECTION 5: Clients Monumental Spring-Coil + 9.6 Badge + Marquee */}
       <ClientsSection showTestimonials={false} clients={clients} />

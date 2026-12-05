@@ -20,6 +20,14 @@ export type ClientLogoStyle =
   | "box"
   | "dot"
   | "underline";
+export type ProjectCategory =
+  | "Digital Presence"
+  | "Performance & Growth"
+  | "Creative Solutions";
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
 
 export const adminUsers = pgTable("admin_users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -105,7 +113,35 @@ export const clients = pgTable("clients", {
     .notNull(),
 });
 
+export const projects = pgTable("projects", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name").notNull(),
+  category: text("category")
+    .$type<ProjectCategory>()
+    .notNull()
+    .default("Digital Presence"),
+  summary: text("summary").notNull(),
+  tags: jsonb("tags").$type<string[]>().notNull().default([]),
+  palette: jsonb("palette")
+    .$type<[string, string, string]>()
+    .notNull()
+    .default(["#DCECE4", "#B8D9CA", "#0F7A55"]),
+  photo: text("photo"),
+  accentLabel: text("accent_label").notNull().default("CASE STUDY"),
+  metrics: jsonb("metrics").$type<ProjectMetric[]>().notNull().default([]),
+  featured: boolean("featured").notNull().default(false),
+  active: boolean("active").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
 export type AdminUserRow = typeof adminUsers.$inferSelect;
 export type PostRow = typeof posts.$inferSelect;
 export type InquiryRow = typeof inquiries.$inferSelect;
 export type ClientRow = typeof clients.$inferSelect;
+export type ProjectRow = typeof projects.$inferSelect;

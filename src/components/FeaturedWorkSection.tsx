@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROJECTS } from "@/lib/content";
+import { PROJECTS, type ProjectItem } from "@/lib/content";
 import {
   DUR,
   EASE_OUT,
@@ -15,7 +15,12 @@ import { TransitionLink } from "@/components/PageTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function FeaturedWorkSection() {
+export function FeaturedWorkSection({
+  projects,
+}: {
+  projects?: ProjectItem[];
+}) {
+  const items = projects && projects.length > 0 ? projects : PROJECTS;
   const sectionRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -159,7 +164,7 @@ export function FeaturedWorkSection() {
     setExpandedIndex((prev) => (prev === idx ? null : idx));
   };
 
-  const previewProject = hoveredIdx !== null ? PROJECTS[hoveredIdx] : PROJECTS[0];
+  const previewProject = hoveredIdx !== null ? items[hoveredIdx] ?? items[0] : items[0];
 
   return (
     <section
@@ -202,7 +207,7 @@ export function FeaturedWorkSection() {
         ref={listRef}
         className="mx-auto flex w-full max-w-[1240px] flex-col py-8 md:py-12"
       >
-        {PROJECTS.map((project, idx) => {
+        {items.map((project, idx) => {
           const isExpanded = idx === expandedIndex;
           const isHighlighted = idx === highlightedIndex || isExpanded;
           const num = String(idx + 1).padStart(2, "0");

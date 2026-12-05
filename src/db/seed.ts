@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb, hasDatabase } from "./index";
-import { adminUsers, clients, posts } from "./schema";
-import { BLOG_POSTS, CLIENT_LOGOS } from "../lib/content";
+import { adminUsers, clients, posts, projects } from "./schema";
+import { BLOG_POSTS, CLIENT_LOGOS, PROJECTS } from "../lib/content";
 import { hashPassword } from "../lib/password";
 
 async function seed() {
@@ -89,6 +89,30 @@ async function seed() {
     console.log(`Seeded ${CLIENT_LOGOS.length} clients.`);
   } else {
     console.log(`Clients table already has ${existingClients.length} entries, skipping.`);
+  }
+
+  // 4. Seed default portfolio projects if empty
+  const existingProjects = await db.select({ id: projects.id }).from(projects);
+  if (existingProjects.length === 0) {
+    for (let i = 0; i < PROJECTS.length; i++) {
+      const p = PROJECTS[i];
+      await db.insert(projects).values({
+        name: p.name,
+        category: p.category,
+        summary: p.summary,
+        tags: p.tags,
+        palette: p.palette,
+        photo: p.photo ?? null,
+        accentLabel: p.accentLabel,
+        metrics: p.metrics,
+        featured: i === 1,
+        active: true,
+        sortOrder: i,
+      });
+    }
+    console.log(`Seeded ${PROJECTS.length} projects.`);
+  } else {
+    console.log(`Projects table already has ${existingProjects.length} entries, skipping.`);
   }
 
   process.exit(0);
