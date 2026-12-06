@@ -5,7 +5,7 @@ import { asc, eq } from "drizzle-orm";
 import { getDb, hasDatabase } from "@/db";
 import { projects, type ProjectRow } from "@/db/schema";
 import { PROJECTS, type ProjectItem } from "@/lib/content";
-import type { ProjectInput, ProjectUpdateInput } from "@/lib/validation";
+import { slugify, type ProjectInput, type ProjectUpdateInput } from "@/lib/validation";
 
 export interface ManagedProject extends ProjectItem {
   featured: boolean;
@@ -100,8 +100,27 @@ export async function listProjects(onlyActive = false): Promise<ManagedProject[]
   return sortProjects(onlyActive ? items.filter((p) => p.active) : items);
 }
 
+export function getProjectSlug(project: Pick<ProjectItem, "id" | "name">): string {
+  return slugify(project.name) || project.id;
+}
+
 export async function getActiveProjects(): Promise<ManagedProject[]> {
   return listProjects(true);
+}
+
+export async function getProjectBySlug(
+  slug: string,
+  includeInactive = false
+): Promise<ManagedProject | null> {
+  const all = await listProjects(!includeInactive);
+  const normalized = slug.toLowerCase();
+  return (
+    all.find(
+      (p) =>
+        p.id.toLowerCase() === normalized ||
+        getProjectSlug(p).toLowerCase() === normalized
+    ) ?? null
+  );
 }
 
 export async function createProject(input: ProjectInput): Promise<ManagedProject> {

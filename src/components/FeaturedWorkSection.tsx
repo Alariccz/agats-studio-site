@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS, type ProjectItem } from "@/lib/content";
+import { slugify } from "@/lib/validation";
 import {
   DUR,
   EASE_OUT,
@@ -319,18 +320,27 @@ export function FeaturedWorkSection({
                         </li>
                       ))}
                     </ul>
-                    <TransitionLink
-                      href="/work/"
-                      data-cursor="VIEW"
-                      className="inline-flex items-center gap-2 font-headline text-xl tracking-wide text-[#0f7a55] underline underline-offset-4 transition-colors hover:text-[#1d2b25]"
-                    >
-                      EXPLORE ALL WORK →
-                    </TransitionLink>
+                    <div className="flex flex-wrap items-center gap-5 pt-1">
+                      <TransitionLink
+                        href={`/work/${slugify(project.name) || project.id}/`}
+                        data-cursor="VIEW"
+                        className="inline-flex items-center gap-2 font-headline text-xl tracking-wide text-[#0f7a55] underline underline-offset-4 transition-colors hover:text-[#1d2b25]"
+                      >
+                        VIEW CASE STUDY →
+                      </TransitionLink>
+                      <TransitionLink
+                        href="/work/"
+                        data-cursor="VIEW"
+                        className="inline-flex items-center gap-2 font-headline text-lg tracking-wide text-[#1d2b25]/65 uppercase transition-colors hover:text-[#0f7a55]"
+                      >
+                        ALL WORK
+                      </TransitionLink>
+                    </div>
                   </div>
 
                   <div className="md:col-span-7">
                     <TransitionLink
-                      href="/work/"
+                      href={`/work/${slugify(project.name) || project.id}/`}
                       data-cursor="VIEW"
                       className="group block overflow-hidden rounded-[24px] border border-[#1d2b25]/10"
                     >

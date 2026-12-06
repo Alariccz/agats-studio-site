@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/posts-repository";
+import { getActiveProjects, getProjectSlug } from "@/lib/projects-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +18,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map((route) => ({
     url: `${baseUrl}${route || "/"}`,
     lastModified: new Date(),
-    changeFrequency: route === "/blog/" ? "daily" : "weekly",
+    changeFrequency: route === "/blog/" || route === "/work/" ? "daily" : "weekly",
     priority: route === "" ? 1 : 0.8,
   }));
 
-  const posts = await getPublishedPosts();
+  const [posts, projects] = await Promise.all([
+    getPublishedPosts(),
+    getActiveProjects(),
+  ]);
+
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}/`,
     lastModified: new Date(post.updatedAt || post.date),
@@ -29,5 +34,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  const workRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${baseUrl}/work/${getProjectSlug(project)}/`,
+    lastModified: new Date(project.updatedAt || new Date()),
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...workRoutes, ...postRoutes];
 }

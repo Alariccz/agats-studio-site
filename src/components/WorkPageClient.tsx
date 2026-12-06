@@ -2,8 +2,9 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
-import { PROJECTS, ProjectItem, SITE_BRAND } from "@/lib/content";
+import { PROJECTS, SITE_BRAND } from "@/lib/content";
 import type { ManagedProject } from "@/lib/projects-repository";
+import { slugify } from "@/lib/validation";
 import { DUR, EASE_OUT, STAGGER, prefersReducedMotion } from "@/lib/motion";
 import { AsteriskIcon, PlaceholderArtwork } from "@/components/Icons";
 import { SplitHeading } from "@/components/SplitHeading";
@@ -18,7 +19,6 @@ const WORK_FILTERS = [
 
 export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
   const [filter, setFilter] = useState<(typeof WORK_FILTERS)[number]>("All");
-  const [activeCase, setActiveCase] = useState<ProjectItem | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
 
   const list = projects.length > 0 ? projects : PROJECTS.map((p, i) => ({
@@ -29,6 +29,9 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
     createdAt: "",
     updatedAt: "",
   }));
+
+  const projectHref = (p: { id: string; name: string }) =>
+    `/work/${slugify(p.name) || p.id}/`;
 
   const featured = list.find((p) => p.featured) ?? list[0];
   const otherProjects = useMemo(() => {
@@ -58,16 +61,6 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
     }, gridRef);
     return () => ctx.revert();
   }, [filter]);
-
-  // Close active case modal on Escape
-  useEffect(() => {
-    if (!activeCase) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveCase(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeCase]);
 
   return (
     <section className="relative min-h-screen bg-[#f3f0ea] px-4 pt-[108px] pb-[48px] md:px-5 md:pt-[150px] md:pb-[120px]">
@@ -138,15 +131,35 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
                 </li>
               ))}
             </ul>
+
+            <div className="pt-2">
+              <TransitionLink
+                href={projectHref(featured)}
+                data-cursor="VIEW"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#0f7a55] px-6 py-3 font-headline text-xl tracking-wider text-[#f3f0ea] uppercase transition-colors duration-200 hover:bg-[#1d2b25]"
+              >
+                <span>VIEW CASE STUDY</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </TransitionLink>
+            </div>
           </div>
 
           <div className="mx-auto w-full max-w-[680px] lg:col-span-7 lg:max-w-none">
-            <a
-              href={`#${featured.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setActiveCase(featured);
-              }}
+            <TransitionLink
+              href={projectHref(featured)}
               data-cursor="VIEW"
               className="group block w-full focus:outline-none"
             >
@@ -161,7 +174,7 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
                   />
                 </div>
               </div>
-            </a>
+            </TransitionLink>
           </div>
         </div>
 
@@ -180,14 +193,10 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
               const num = String(idx + 1).padStart(2, "0");
               const topMetric = project.metrics[0];
               return (
-                <a
+                <TransitionLink
                   key={project.id}
-                  href={`#${project.id}`}
+                  href={projectHref(project)}
                   data-work-card=""
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setActiveCase(project);
-                  }}
                   data-cursor="VIEW"
                   className="group flex flex-col focus:outline-none"
                 >
@@ -225,94 +234,12 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
                       {project.category}
                     </span>
                   </div>
-                </a>
+                </TransitionLink>
               );
             })}
           </div>
         </div>
       </div>
-
-      {activeCase && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeCase.name}
-          onClick={() => setActiveCase(null)}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1d2b25]/75 p-4 backdrop-blur-xs"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-[#f3f0ea] p-6 text-[#1d2b25] shadow-2xl md:p-10"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <span className="text-xs font-semibold tracking-wider text-[#0f7a55] uppercase">
-                {activeCase.category} — {activeCase.accentLabel}
-              </span>
-              <button
-                type="button"
-                aria-label="Close case study"
-                onClick={() => setActiveCase(null)}
-                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#1d2b25] text-sm text-[#f3f0ea] hover:bg-[#0f7a55]"
-              >
-                ✕
-              </button>
-            </div>
-
-            <h2 className="h1-type mt-3 text-[#1d2b25]">{activeCase.name}</h2>
-
-            <div className="mt-5 aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-[#1d2b25]/10">
-              <PlaceholderArtwork
-                photo={activeCase.photo}
-                palette={activeCase.palette}
-                label={activeCase.name}
-                sublabel={activeCase.accentLabel}
-                variant="project"
-              />
-            </div>
-
-            <p className="mt-6 text-[15px] leading-relaxed text-[#1d2b25]/85 md:text-base">
-              {activeCase.summary}
-            </p>
-
-            <div className="mt-6 grid grid-cols-2 gap-4">
-              {activeCase.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-2xl border border-[#1d2b25]/20 bg-white/60 p-4"
-                >
-                  <p className="font-headline text-4xl text-[#0f7a55]">
-                    {metric.value}
-                  </p>
-                  <p className="mt-1 text-xs text-[#1d2b25]/75 uppercase">
-                    {metric.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {activeCase.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-[#1d2b25]/40 px-3 py-1 text-xs text-[#1d2b25]"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8">
-              <TransitionLink
-                href="/contact/"
-                onClick={() => setActiveCase(null)}
-                className="inline-flex items-center gap-2 font-headline text-2xl tracking-wide text-[#0f7a55] underline underline-offset-4 hover:text-[#1d2b25]"
-              >
-                START A SIMILAR PROJECT →
-              </TransitionLink>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
