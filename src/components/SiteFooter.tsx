@@ -271,7 +271,7 @@ export function SiteFooter() {
         { title: "creative developer", href: "/about/" },
       ]}
       officeLabel="studio"
-      address={["indonesia (wib)", "working worldwide"]}
+      address={["yogyakarta, indonesia", "working worldwide"]}
       mapLabel="inside agats"
       mapHref="/about/"
       contactLabel="contact"
@@ -279,10 +279,9 @@ export function SiteFooter() {
       copiedLabel="copied, talk soon!"
       note="*[ah-gahts] noun ● Studio — connected craft & bold motion DNA."
       socials={[
-        { kind: "linkedin", href: "https://linkedin.com", label: "LinkedIn" },
-        { kind: "instagram", href: "https://instagram.com", label: "Instagram" },
-        { kind: "tiktok", href: "https://tiktok.com", label: "TikTok" },
-        { kind: "dribbble", href: "https://dribbble.com", label: "Dribbble" },
+        { kind: "instagram", href: "https://www.instagram.com/agatsstudio/", label: "Instagram" },
+        { kind: "tiktok", href: "https://www.tiktok.com/@agats.studio?lang=id-ID", label: "TikTok" },
+        { kind: "linkedin", href: "https://www.linkedin.com/in/agats-studio-9347b1454/", label: "LinkedIn" },
       ]}
       stickers={AGATS_STICKERS}
       credits={[

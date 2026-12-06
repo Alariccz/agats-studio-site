@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
-import { PROJECTS, SITE_BRAND } from "@/lib/content";
+import { PROJECTS } from "@/lib/content";
 import type { ManagedProject } from "@/lib/projects-repository";
 import { slugify } from "@/lib/validation";
 import { DUR, EASE_OUT, STAGGER, prefersReducedMotion } from "@/lib/motion";
@@ -65,11 +65,6 @@ export function WorkPageClient({ projects }: { projects: ManagedProject[] }) {
   return (
     <section className="relative min-h-screen bg-[#f3f0ea] px-4 pt-[108px] pb-[48px] md:px-5 md:pt-[150px] md:pb-[120px]">
       <div className="mx-auto max-w-[1536px]">
-        <div className="mb-6 text-xs leading-tight font-medium text-[#1d2b25]/80 md:text-sm">
-          <p>{SITE_BRAND.taglineLine1}</p>
-          <p>{SITE_BRAND.taglineLine2}</p>
-        </div>
-
         {/* Asymmetric Awwwards Editorial Header + Filter Pills */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-[#1d2b25]/15 pb-8 lg:flex-row lg:items-end">
           <SplitHeading

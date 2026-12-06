@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BOND_PILLARS, SITE_BRAND } from "@/lib/content";
+import { SITE_BRAND } from "@/lib/content";
 import { HERO_CHAR_COLORS } from "@/lib/motion";
 import { AsteriskIcon, PlaceholderArtwork } from "@/components/Icons";
 import { SplitHeading } from "@/components/SplitHeading";
@@ -39,11 +39,6 @@ export default function AboutPage() {
       {/* SECTION 0: Editorial About Hero on Warm Cream #F3F0EA */}
       <section className="relative bg-[#f3f0ea] px-[var(--padding-x)] pt-[108px] pb-14 text-[#1d2b25] md:pt-[150px] md:pb-20">
         <div className="mx-auto max-w-[1440px]">
-          <div className="mb-6 text-xs leading-tight font-medium text-[#1d2b25]/80 md:text-sm">
-            <p>{SITE_BRAND.taglineLine1}</p>
-            <p>{SITE_BRAND.taglineLine2}</p>
-          </div>
-
           <div className="flex flex-col items-start justify-between gap-6 border-b border-[#1d2b25]/15 pb-8 lg:flex-row lg:items-end">
             <div>
               <SplitHeading
@@ -65,7 +60,7 @@ export default function AboutPage() {
                 around building digital work people actually feel.
               </p>
               <p className="text-[11px] font-semibold tracking-[0.14em] text-[#1d2b25]/60 uppercase">
-                PAPUA ORIGIN · MULTIDISCIPLINARY · GLOBAL REACH
+                YOGYAKARTA, ID · MULTIDISCIPLINARY · GLOBAL REACH
               </p>
             </div>
           </div>
@@ -104,76 +99,6 @@ export default function AboutPage() {
                 </TransitionLink>
               </div>
             </aside>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 1: Interactive Studio Philosophy (OUR CRAFT) on Bright Pink #FF9EC4 */}
-      <section
-        data-cursor-color="#0f7a55"
-        className="relative bg-[#ff9ec4] px-[var(--padding-x)] py-20 text-[#1d2b25] md:py-28"
-      >
-        <div className="mx-auto max-w-[1240px]">
-          <div className="border-b border-[#0f7a55]/25 pb-7">
-            <div className="mb-4 flex items-center gap-1.5 text-[#0f7a55]">
-              <AsteriskIcon className="spin-asterisk size-5 md:size-6" />
-              <p className="h3-type">OUR CRAFT</p>
-            </div>
-            <h2 className="h1-type max-w-[720px] leading-[0.92]! text-[#1d2b25]">
-              FOUR PRINCIPLES THAT SHAPE{" "}
-              <span className="text-[#0f7a55]">EVERY PIXEL.</span>
-            </h2>
-          </div>
-
-          {/* 2x2 Staggered Editorial Lookbook Spread */}
-          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
-            {BOND_PILLARS.map((pillar, idx) => {
-              const num = String(idx + 1).padStart(2, "0");
-              const isOffset = idx % 2 === 1;
-
-              return (
-                <article
-                  key={pillar.id}
-                  className={`group flex flex-col ${isOffset ? "md:mt-16" : ""}`}
-                >
-                  <div
-                    className={`relative w-full overflow-hidden border-2 border-[#0f7a55]/20 bg-[#0f7a55] ${
-                      isOffset
-                        ? "aspect-[4/4.2] rounded-t-[100px] rounded-b-[24px] sm:rounded-t-[140px] md:rounded-t-[160px] md:rounded-b-[28px]"
-                        : "aspect-[16/11] rounded-[28px]"
-                    }`}
-                  >
-                    <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
-                      <PlaceholderArtwork
-                        photo={pillar.photo}
-                        palette={pillar.palette}
-                        label={pillar.title}
-                        sublabel={pillar.caption}
-                        variant="portrait"
-                      />
-                    </div>
-                    <div className="pointer-events-none absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#1d2b25]/88 px-3.5 py-1 text-[11px] font-medium tracking-wider text-[#f3f0ea] uppercase backdrop-blur-xs">
-                      <span className="size-1.5 rounded-full bg-[#ff9ec4]" />
-                      <span>{pillar.caption}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex items-baseline gap-4 border-t border-[#0f7a55]/25 pt-4">
-                    <span className="font-headline text-2xl tracking-wider text-[#0f7a55] tabular-nums md:text-3xl">
-                      {num}
-                    </span>
-                    <div>
-                      <h3 className="h2-type leading-none text-[#1d2b25] uppercase">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2.5 max-w-[480px] text-[15px] leading-relaxed text-[#1d2b25]/85">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
           </div>
         </div>
       </section>

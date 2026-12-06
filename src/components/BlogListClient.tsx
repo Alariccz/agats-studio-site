@@ -5,7 +5,6 @@ import {
   categoryLabelEn,
   formatDateEn,
   readTimeEn,
-  SITE_BRAND,
 } from "@/lib/content";
 import type { ManagedPost } from "@/lib/posts-repository";
 import { AsteriskIcon, PlaceholderArtwork } from "@/components/Icons";
@@ -65,11 +64,6 @@ export function BlogListClient({ posts }: { posts: ManagedPost[] }) {
   return (
     <section className="relative min-h-screen bg-[#f3f0ea] px-4 pt-[108px] pb-[48px] md:px-5 md:pt-[150px] md:pb-[120px]">
       <div className="mx-auto max-w-[1536px]">
-        <div className="mb-6 text-xs leading-tight font-medium text-[#1d2b25]/80 md:text-sm">
-          <p>{SITE_BRAND.taglineLine1}</p>
-          <p>{SITE_BRAND.taglineLine2}</p>
-        </div>
-
         {/* Asymmetric Editorial Journal Header */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-[#1d2b25]/15 pb-8 lg:flex-row lg:items-end">
           <SplitHeading

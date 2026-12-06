@@ -241,12 +241,8 @@ export function AgatsHeroSection() {
       {/* Top Quiet Origin Rail */}
       <div
         data-hero-fade=""
-        className="relative z-10 flex items-start justify-between gap-4 text-xs leading-tight font-medium text-[#f3f0ea]/85 md:text-sm"
+        className="relative z-10 flex items-start justify-end gap-4 text-xs leading-tight font-medium text-[#f3f0ea]/85 md:text-sm"
       >
-        <div>
-          <p>{SITE_BRAND.taglineLine1}</p>
-          <p>{SITE_BRAND.taglineLine2}</p>
-        </div>
         <p className="hidden tracking-wide text-[#f3f0ea]/75 sm:block">
           {SITE_BRAND.phonetic}
         </p>

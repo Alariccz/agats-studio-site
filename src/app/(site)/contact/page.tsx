@@ -492,7 +492,7 @@ export default function ContactPage() {
                   </span>
                 </button>
                 <span className="text-xs font-semibold tracking-[0.12em] text-[#1d2b25]/55 uppercase tabular-nums">
-                  INDONESIA · {studioTime || "WIB"}
+                  YOGYAKARTA · {studioTime || "WIB"}
                 </span>
               </div>
             </div>
@@ -586,7 +586,7 @@ export default function ContactPage() {
             </form>
 
             <p className="text-xs font-semibold tracking-[0.12em] text-[#1d2b25]/60 uppercase tabular-nums">
-              Indonesia · {studioTime || "WIB"} · Replies within 24h
+              Yogyakarta, Indonesia · {studioTime || "WIB"} · Replies within 24h
             </p>
           </div>
         )}
