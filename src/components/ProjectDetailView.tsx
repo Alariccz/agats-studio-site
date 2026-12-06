@@ -3,7 +3,7 @@
 import React from "react";
 import type { ProjectItem } from "@/lib/content";
 import { slugify } from "@/lib/validation";
-import { AsteriskIcon, PlaceholderArtwork } from "@/components/Icons";
+import { AsteriskIcon, PlaceholderArtwork, unsplashUrl } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
 import { ArticleProgressBar } from "@/components/ArticleProgressBar";
 
@@ -38,6 +38,11 @@ export function ProjectDetailView({
             <span className="rounded-full bg-[#0f7a55] px-3.5 py-1 text-xs font-semibold tracking-wider text-[#f3f0ea] uppercase">
               {project.category}
             </span>
+            {project.year && (
+              <span className="rounded-full border border-[#1d2b25]/25 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#1d2b25] uppercase tabular-nums">
+                {project.year}
+              </span>
+            )}
             {project.accentLabel && (
               <span className="rounded-full border border-[#1d2b25]/25 px-3.5 py-1 text-xs font-medium tracking-wider text-[#1d2b25]/75 uppercase">
                 {project.accentLabel}
@@ -53,10 +58,38 @@ export function ProjectDetailView({
               {project.name}
             </h1>
           </div>
-          <div className="lg:col-span-5">
+          <div className="space-y-5 lg:col-span-5">
             <p className="text-[16px] leading-relaxed text-[#1d2b25]/85 md:text-[19px]">
               {project.summary}
             </p>
+
+            {project.liveUrl && (
+              <div>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="VISIT"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#1d2b25] px-6 py-3 font-headline text-xl tracking-wider text-[#f3f0ea] uppercase transition-colors duration-200 hover:bg-[#0f7a55]"
+                >
+                  <span>VISIT LIVE WEBSITE</span>
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
@@ -124,6 +157,78 @@ export function ProjectDetailView({
             </ul>
           </div>
         </div>
+
+        {/* Real Case Study Breakdown (Challenge / Solution / Outcome) */}
+        {(project.challenge || project.solution || project.outcome) && (
+          <div className="mt-14 space-y-8 border-t border-[#1d2b25]/15 pt-10 md:mt-20 md:pt-14">
+            <div className="flex items-center gap-2 text-[#1d2b25]">
+              <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55]" />
+              <h2 className="h3-type">CASE STUDY DEEP DIVE</h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {project.challenge && (
+                <div className="rounded-[26px] border border-[#1d2b25]/15 bg-white/75 p-6 md:p-8">
+                  <p className="font-headline text-lg tracking-wider text-[#0f7a55] uppercase">
+                    01 / THE CHALLENGE
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line text-[#1d2b25]/85 md:text-base">
+                    {project.challenge}
+                  </p>
+                </div>
+              )}
+
+              {project.solution && (
+                <div className="rounded-[26px] border border-[#1d2b25]/15 bg-white/75 p-6 md:p-8">
+                  <p className="font-headline text-lg tracking-wider text-[#0f7a55] uppercase">
+                    02 / OUR APPROACH &amp; SOLUTION
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line text-[#1d2b25]/85 md:text-base">
+                    {project.solution}
+                  </p>
+                </div>
+              )}
+
+              {project.outcome && (
+                <div className="rounded-[26px] border border-[#0f7a55]/30 bg-[#0f7a55]/8 p-6 md:p-8">
+                  <p className="font-headline text-lg tracking-wider text-[#0f7a55] uppercase">
+                    03 / THE OUTCOME
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line text-[#1d2b25]/90 md:text-base">
+                    {project.outcome}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Case Study Visual Gallery */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="mt-14 space-y-6 border-t border-[#1d2b25]/15 pt-10 md:mt-20 md:pt-14">
+            <div className="flex items-center gap-2 text-[#1d2b25]">
+              <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55]" />
+              <h2 className="h3-type">PROJECT GALLERY</h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {project.gallery.map((imgUrl, idx) => (
+                <div
+                  key={`${imgUrl}-${idx}`}
+                  className="overflow-hidden rounded-[24px] border border-[#1d2b25]/10 bg-white/60"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={unsplashUrl(imgUrl, 1400)}
+                    alt={`${project.name} showcase ${idx + 1}`}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Emerald CTA Banner */}
         <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[30px] bg-[#0f7a55] p-8 text-[#f3f0ea] md:mt-20 md:flex-row md:items-center md:p-12">

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
+  ExternalLink,
   ImagePlus,
   Pencil,
   Plus,
@@ -61,6 +62,14 @@ export function ProjectsManagerClient({
   ]);
   const [featured, setFeatured] = useState(false);
   const [active, setActive] = useState(true);
+  const [liveUrl, setLiveUrl] = useState("");
+  const [year, setYear] = useState("2026");
+  const [challenge, setChallenge] = useState("");
+  const [solution, setSolution] = useState("");
+  const [outcome, setOutcome] = useState("");
+  const [gallery, setGallery] = useState<string[]>([]);
+  const [galleryUrlInput, setGalleryUrlInput] = useState("");
+  const [uploadingGallery, setUploadingGallery] = useState(false);
 
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -82,6 +91,13 @@ export function ProjectsManagerClient({
     ]);
     setFeatured(false);
     setActive(true);
+    setLiveUrl("");
+    setYear("2026");
+    setChallenge("");
+    setSolution("");
+    setOutcome("");
+    setGallery([]);
+    setGalleryUrlInput("");
     setError(null);
   };
 
@@ -98,6 +114,13 @@ export function ProjectsManagerClient({
     );
     setFeatured(proj.featured);
     setActive(proj.active);
+    setLiveUrl(proj.liveUrl ?? "");
+    setYear(proj.year ?? "");
+    setChallenge(proj.challenge ?? "");
+    setSolution(proj.solution ?? "");
+    setOutcome(proj.outcome ?? "");
+    setGallery(proj.gallery ?? []);
+    setGalleryUrlInput("");
     setError(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -147,6 +170,41 @@ export function ProjectsManagerClient({
     }
   };
 
+  const handleUploadGalleryImage = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingGallery(true);
+    setError(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Upload gambar galeri gagal.");
+        return;
+      }
+      setGallery((prev) => [...prev, data.url]);
+    } catch {
+      setError("Koneksi gagal saat upload gambar galeri.");
+    } finally {
+      setUploadingGallery(false);
+      e.target.value = "";
+    }
+  };
+
+  const handleAddGalleryUrl = () => {
+    const clean = galleryUrlInput.trim();
+    if (!clean) return;
+    setGallery((prev) => [...prev, clean]);
+    setGalleryUrlInput("");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -164,6 +222,12 @@ export function ProjectsManagerClient({
       photo: photo.trim() || null,
       tags,
       metrics: cleanedMetrics,
+      liveUrl: liveUrl.trim() || null,
+      year: year.trim(),
+      challenge: challenge.trim(),
+      solution: solution.trim(),
+      outcome: outcome.trim(),
+      gallery,
       featured,
       active,
     };
@@ -519,6 +583,144 @@ export function ProjectsManagerClient({
             </div>
           </div>
 
+          {/* Live Website URL & Year */}
+          <div className="space-y-3 border-t border-[#1d2b25]/10 pt-4">
+            <p className="text-xs font-bold tracking-wider text-[#0f7a55] uppercase">
+              Link Website Asli &amp; Studi Kasus Nyata
+            </p>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="sm:col-span-2">
+                <label className="mb-1 block text-xs font-semibold text-[#1d2b25]/75 uppercase">
+                  URL Website Asli (Opsional)
+                </label>
+                <input
+                  type="url"
+                  value={liveUrl}
+                  onChange={(e) => setLiveUrl(e.target.value)}
+                  placeholder="https://website-klien.com"
+                  className="w-full rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-2 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-[#1d2b25]/75 uppercase">
+                  Tahun
+                </label>
+                <input
+                  type="text"
+                  value={year}
+                  onChange={(e) => setYear(e.target.value)}
+                  placeholder="2026"
+                  className="w-full rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-2 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#1d2b25]/75 uppercase">
+                01. The Challenge (Tantangan Klien)
+              </label>
+              <textarea
+                rows={3}
+                value={challenge}
+                onChange={(e) => setChallenge(e.target.value)}
+                placeholder="Apa masalah atau kebutuhan utama klien sebelum bekerja sama dengan Agats?"
+                className="w-full resize-y rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-2 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#1d2b25]/75 uppercase">
+                02. Our Approach &amp; Solution (Solusi yang Dibangun)
+              </label>
+              <textarea
+                rows={3}
+                value={solution}
+                onChange={(e) => setSolution(e.target.value)}
+                placeholder="Strategi, desain, arsitektur, atau fitur nyata yang kita bangun untuk menjawab tantangan tersebut..."
+                className="w-full resize-y rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-2 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#1d2b25]/75 uppercase">
+                03. The Outcome (Hasil &amp; Dampak Nyata)
+              </label>
+              <textarea
+                rows={3}
+                value={outcome}
+                onChange={(e) => setOutcome(e.target.value)}
+                placeholder="Dampak bisnis, peningkatan performa, atau testimoni hasil setelah proyek meluncur..."
+                className="w-full resize-y rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-2 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            {/* Case Study Gallery */}
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-[#1d2b25]/75 uppercase">
+                Galeri Screenshot / Visual Tambahan (Opsional)
+              </label>
+              {gallery.length > 0 && (
+                <div className="grid grid-cols-2 gap-2">
+                  {gallery.map((imgUrl, gi) => (
+                    <div
+                      key={`${imgUrl}-${gi}`}
+                      className="relative overflow-hidden rounded-xl border border-[#1d2b25]/15"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={unsplashUrl(imgUrl, 400)}
+                        alt={`Gallery ${gi + 1}`}
+                        className="h-20 w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGallery((prev) => prev.filter((_, i) => i !== gi))
+                        }
+                        className="absolute top-1 right-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-white hover:bg-black"
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0f7a55]/40 bg-[#0f7a55]/5 px-3 py-2 text-xs font-semibold text-[#0f7a55] hover:bg-[#0f7a55]/10">
+                <Upload className="size-3.5" />
+                {uploadingGallery
+                  ? "Mengunggah..."
+                  : "Upload Screenshot Galeri"}
+                <input
+                  type="file"
+                  accept="image/png,image/webp,image/jpeg,image/avif,image/gif"
+                  onChange={handleUploadGalleryImage}
+                  disabled={uploadingGallery}
+                  className="hidden"
+                />
+              </label>
+
+              <div className="flex gap-2">
+                <input
+                  type="url"
+                  value={galleryUrlInput}
+                  onChange={(e) => setGalleryUrlInput(e.target.value)}
+                  placeholder="Atau tempel URL screenshot..."
+                  className="flex-1 rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-1.5 text-xs text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleAddGalleryUrl}
+                  className="rounded-xl bg-[#1d2b25] px-3 py-1.5 text-xs font-semibold text-[#f3f0ea]"
+                >
+                  Tambah
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div className="space-y-2 pt-1">
             <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#1d2b25]">
               <input
@@ -610,6 +812,18 @@ export function ProjectsManagerClient({
                       <p className="mt-1 line-clamp-2 text-xs text-[#1d2b25]/70">
                         {proj.summary}
                       </p>
+
+                      {proj.liveUrl && (
+                        <a
+                          href={proj.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[#0f7a55] hover:underline"
+                        >
+                          {proj.liveUrl.replace(/^https?:\/\//, "")}
+                          <ExternalLink className="size-3" />
+                        </a>
+                      )}
 
                       {proj.metrics.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-2">

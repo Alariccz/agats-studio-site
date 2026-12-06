@@ -41,6 +41,12 @@ function rowToProject(row: ProjectRow): ManagedProject {
     photo: row.photo ?? undefined,
     accentLabel: row.accentLabel,
     metrics: row.metrics,
+    liveUrl: row.liveUrl ?? undefined,
+    year: row.year || undefined,
+    challenge: row.challenge || undefined,
+    solution: row.solution || undefined,
+    outcome: row.outcome || undefined,
+    gallery: row.gallery?.length ? row.gallery : undefined,
     featured: row.featured,
     active: row.active,
     sortOrder: row.sortOrder,
@@ -146,6 +152,12 @@ export async function createProject(input: ProjectInput): Promise<ManagedProject
         photo: input.photo || null,
         accentLabel: input.accentLabel,
         metrics: input.metrics,
+        liveUrl: input.liveUrl || null,
+        year: input.year ?? "",
+        challenge: input.challenge ?? "",
+        solution: input.solution ?? "",
+        outcome: input.outcome ?? "",
+        gallery: input.gallery ?? [],
         featured: input.featured,
         active: input.active,
         sortOrder,
@@ -171,6 +183,12 @@ export async function createProject(input: ProjectInput): Promise<ManagedProject
     photo: input.photo || undefined,
     accentLabel: input.accentLabel,
     metrics: input.metrics,
+    liveUrl: input.liveUrl || undefined,
+    year: input.year || undefined,
+    challenge: input.challenge || undefined,
+    solution: input.solution || undefined,
+    outcome: input.outcome || undefined,
+    gallery: input.gallery?.length ? input.gallery : undefined,
     featured: input.featured,
     active: input.active,
     sortOrder: input.sortOrder ?? items.length,
@@ -205,6 +223,12 @@ export async function updateProject(
     if (input.photo !== undefined) patch.photo = input.photo || null;
     if (input.accentLabel !== undefined) patch.accentLabel = input.accentLabel;
     if (input.metrics !== undefined) patch.metrics = input.metrics;
+    if (input.liveUrl !== undefined) patch.liveUrl = input.liveUrl || null;
+    if (input.year !== undefined) patch.year = input.year;
+    if (input.challenge !== undefined) patch.challenge = input.challenge;
+    if (input.solution !== undefined) patch.solution = input.solution;
+    if (input.outcome !== undefined) patch.outcome = input.outcome;
+    if (input.gallery !== undefined) patch.gallery = input.gallery;
     if (input.featured !== undefined) patch.featured = input.featured;
     if (input.active !== undefined) patch.active = input.active;
     if (input.sortOrder !== undefined) patch.sortOrder = input.sortOrder;
@@ -233,6 +257,20 @@ export async function updateProject(
     photo: input.photo !== undefined ? input.photo || undefined : cur.photo,
     accentLabel: input.accentLabel ?? cur.accentLabel,
     metrics: input.metrics ?? cur.metrics,
+    liveUrl: input.liveUrl !== undefined ? input.liveUrl || undefined : cur.liveUrl,
+    year: input.year !== undefined ? input.year || undefined : cur.year,
+    challenge:
+      input.challenge !== undefined ? input.challenge || undefined : cur.challenge,
+    solution:
+      input.solution !== undefined ? input.solution || undefined : cur.solution,
+    outcome:
+      input.outcome !== undefined ? input.outcome || undefined : cur.outcome,
+    gallery:
+      input.gallery !== undefined
+        ? input.gallery.length
+          ? input.gallery
+          : undefined
+        : cur.gallery,
     featured: input.featured ?? cur.featured,
     active: input.active ?? cur.active,
     sortOrder: input.sortOrder ?? cur.sortOrder,

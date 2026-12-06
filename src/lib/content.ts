@@ -16,6 +16,12 @@ export interface ProjectItem {
   photo?: string;
   accentLabel: string;
   metrics: { label: string; value: string }[];
+  liveUrl?: string;
+  year?: string;
+  challenge?: string;
+  solution?: string;
+  outcome?: string;
+  gallery?: string[];
 }
 
 /* Structured article body: each block renders as one typographic unit on the

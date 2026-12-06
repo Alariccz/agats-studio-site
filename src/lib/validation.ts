@@ -115,6 +115,20 @@ export const projectInputSchema = z.object({
   photo: z.string().trim().optional().nullable(),
   accentLabel: z.string().trim().min(1).max(60).default("CASE STUDY"),
   metrics: z.array(projectMetricSchema).default([]),
+  liveUrl: z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .refine(
+      (v) => !v || /^https?:\/\//i.test(v),
+      "URL website asli harus diawali http:// atau https://"
+    ),
+  year: z.string().trim().max(20).optional().default(""),
+  challenge: z.string().trim().max(3000).optional().default(""),
+  solution: z.string().trim().max(3000).optional().default(""),
+  outcome: z.string().trim().max(3000).optional().default(""),
+  gallery: z.array(z.string().trim().min(1)).optional().default([]),
   featured: z.boolean().default(false),
   active: z.boolean().default(true),
   sortOrder: z.coerce.number().int().min(0).max(9999).optional(),
