@@ -271,13 +271,13 @@ export function SiteFooter() {
         { title: "creative developer", href: "/about/" },
       ]}
       officeLabel="studio"
-      address={["asmat, south papua", "working worldwide"]}
+      address={["indonesia (wib)", "working worldwide"]}
       mapLabel="inside agats"
       mapHref="/about/"
       contactLabel="contact"
-      email="hello@agats.studio"
+      email="agatsstudio@gmail.com"
       copiedLabel="copied, talk soon!"
-      note="*[ah-gahts] noun ● Papua — boardwalk craft & bold motion DNA."
+      note="*[ah-gahts] noun ● Studio — connected craft & bold motion DNA."
       socials={[
         { kind: "linkedin", href: "https://linkedin.com", label: "LinkedIn" },
         { kind: "instagram", href: "https://instagram.com", label: "Instagram" },
@@ -286,7 +286,7 @@ export function SiteFooter() {
       ]}
       stickers={AGATS_STICKERS}
       credits={[
-        { role: "studio", name: "Agats — Crafted from Papua" },
+        { role: "studio", name: "Agats — Creative & Digital Studio" },
         { role: "disciplines", name: "strategy, identity & kinetic web" },
         { role: "copyright", name: "© 2026 Agats. All rights reserved." },
       ]}

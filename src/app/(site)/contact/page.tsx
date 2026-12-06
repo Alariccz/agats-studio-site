@@ -14,10 +14,10 @@ const PROJECT_SCOPES = [
 ] as const;
 
 const BUDGET_TIERS = [
-  "< $5k",
-  "$5k – $15k",
-  "$15k – $30k",
-  "$30k+",
+  "< IDR 750K",
+  "IDR 750K – 1.5M",
+  "IDR 1.5M – 10M",
+  "IDR 10M+",
   "Flexible",
 ] as const;
 
@@ -42,14 +42,14 @@ export default function ContactPage() {
     const updateClock = () => {
       try {
         const formatted = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Jayapura",
+          timeZone: "Asia/Jakarta",
           hour: "2-digit",
           minute: "2-digit",
           hour12: false,
         }).format(new Date());
-        setStudioTime(`${formatted} WIT`);
+        setStudioTime(`${formatted} WIB`);
       } catch {
-        setStudioTime("WIT");
+        setStudioTime("WIB");
       }
     };
 
@@ -105,7 +105,7 @@ export default function ContactPage() {
   };
 
   const handleCopyEmail = async () => {
-    const email = "hello@agats.studio";
+    const email = "agatsstudio@gmail.com";
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
@@ -488,11 +488,11 @@ export default function ContactPage() {
                   }`}
                 >
                   <span>
-                    {copied ? "COPIED — TALK SOON!" : "hello@agats.studio"}
+                    {copied ? "COPIED — TALK SOON!" : "agatsstudio@gmail.com"}
                   </span>
                 </button>
                 <span className="text-xs font-semibold tracking-[0.12em] text-[#1d2b25]/55 uppercase tabular-nums">
-                  ASMAT · {studioTime || "WIT"}
+                  INDONESIA · {studioTime || "WIB"}
                 </span>
               </div>
             </div>
@@ -517,7 +517,7 @@ export default function ContactPage() {
                   {copied ? "COPIED — TALK SOON!" : "CLICK TO COPY"}
                 </span>
                 <span className="display-type break-all text-[clamp(2.2rem,9.5vw,5.2rem)]! leading-none! text-[#0f7a55] transition-colors group-hover:text-[#1d2b25]">
-                  hello@agats.studio
+                  agatsstudio@gmail.com
                 </span>
               </button>
             </div>
@@ -586,7 +586,7 @@ export default function ContactPage() {
             </form>
 
             <p className="text-xs font-semibold tracking-[0.12em] text-[#1d2b25]/60 uppercase tabular-nums">
-              Asmat, South Papua · {studioTime || "WIT"} · Replies within 24h
+              Indonesia · {studioTime || "WIB"} · Replies within 24h
             </p>
           </div>
         )}

@@ -362,12 +362,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="mx-auto flex w-full max-w-[1170px] flex-wrap items-center justify-between gap-3 border-t border-[#f3f0ea]/20 pt-5 text-xs font-medium tracking-[0.12em] text-[#f3f0ea]/80 uppercase md:text-sm">
-          <span>Asmat, South Papua — Working Worldwide</span>
+          <span>Indonesia (WIB) — Working Worldwide</span>
           <a
-            href="mailto:hello@agats.studio"
+            href="mailto:agatsstudio@gmail.com"
             className="text-[#ff9ec4] transition-colors hover:text-[#f3f0ea]"
           >
-            hello@agats.studio
+            agatsstudio@gmail.com
           </a>
         </div>
       </div>

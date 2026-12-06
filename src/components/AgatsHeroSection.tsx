@@ -277,7 +277,7 @@ export function AgatsHeroSection() {
           className="flex max-w-[320px] flex-col items-start gap-5 lg:pb-2"
         >
           <p className="text-sm leading-relaxed text-[#f3f0ea]/88 md:text-[15px]">
-            Strategy, identity, and kinetic web craft—built from Papua to
+            Strategy, identity, and kinetic web craft—built in Indonesia to
             connect brands with people.
           </p>
 
