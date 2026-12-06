@@ -5,10 +5,16 @@ import {
   getActiveProjects,
   getProjectBySlug,
 } from "@/lib/projects-repository";
-import { unsplashUrl } from "@/components/Icons";
 import { ProjectDetailView } from "@/components/ProjectDetailView";
 
 export const dynamic = "force-dynamic";
+
+function resolveImageUrl(photo: string): string {
+  if (/^https?:\/\//i.test(photo) || photo.startsWith("/") || photo.startsWith("data:")) {
+    return photo;
+  }
+  return `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=1200&q=80`;
+}
 
 export async function generateMetadata({
   params,
@@ -26,7 +32,7 @@ export async function generateMetadata({
       type: "article",
       title: `${project.name} — Agats Studio Case Study`,
       description: project.summary,
-      images: project.photo ? [{ url: unsplashUrl(project.photo) }] : undefined,
+      images: project.photo ? [{ url: resolveImageUrl(project.photo) }] : undefined,
     },
   };
 }
