@@ -301,6 +301,477 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "id": "pph-final-umkm-2027-pp-20-2026",
+    "slug": "pph-final-umkm-2027-pp-20-2026",
+    "photo": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200",
+    "title": "Your 0.5% Final Tax May End on 1 January 2027 — Check If Your Business Still Qualifies",
+    "titleId": "PPh Final 0,5% Bisa Berakhir 1 Januari 2027 — Cek Apakah Usahamu Masih Berhak",
+    "excerpt": "PP 20/2026 keeps the 0.5% final income tax for individual taxpayers and single-founder PTs — but CVs, firms, and regular PTs are on a countdown, and two groups lose the facility entirely on 1 January 2027. Run this eligibility check before the year ends.",
+    "excerptId": "PP 20/2026 mempertahankan PPh Final 0,5% untuk wajib pajak orang pribadi dan PT Perorangan — tapi CV, firma, dan PT biasa sedang dihitung mundur, dan dua kelompok kehilangan fasilitas ini sepenuhnya pada 1 Januari 2027. Jalankan uji kelayakan ini sebelum tahun berakhir.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "December is when small businesses count stock and close the books. This December, count one more thing: whether your business can still use the 0.5% final income tax in 2027. Government Regulation No. 20 of 2026 (PP 20/2026), enacted on 22 April 2026, rewrites the rules of PP 55/2022 — and the headline is reassuring: the 0.5% rate is not abolished. What changes is who may use it. With the new tax year starting on 1 January 2027, now is the moment to check where your business stands, because a wrong assumption usually surfaces only when the tax bill arrives."
+      },
+      {
+        "type": "stat",
+        "value": "0.5% · Rp4.8 billion",
+        "label": "Final income-tax rate and turnover ceiling — unchanged by PP 20/2026"
+      },
+      {
+        "type": "paragraph",
+        "text": "The biggest change favours the smallest. PP 20/2026 deletes Article 59 of PP 55/2022, which limited how many years a taxpayer could use the facility: seven tax years for individuals, four for cooperatives, CVs, and firms, three for limited companies. Individual taxpayers and single-founder PT Perorangan can now use the 0.5% rate with no time limit, as long as combined gross turnover stays at or below Rp4.8 billion a year. Cooperatives keep a four-tax-year limit from registration. Only three groups remain eligible: individuals, PT Perorangan, and cooperatives."
+      },
+      {
+        "type": "heading",
+        "text": "Two groups lose the facility on 1 January 2027"
+      },
+      {
+        "type": "paragraph",
+        "text": "The first group is PT Perorangan owned by professionals selling services similar to freelance professions — the regulation's example is a tax consultant selling tax consulting through one. The list of freelance professions now expressly includes online content creators: influencers, selebgram, bloggers, and vloggers. The second group is an individual whose turnover, combined with all PT Perorangan they founded, exceeds Rp4.8 billion in a tax year. Both get a transition: if they already used the facility under PP 55/2022, they may keep it until the end of Tax Year 2026 — no longer. Once out, they cannot return, even if turnover later falls below the ceiling."
+      },
+      {
+        "type": "paragraph",
+        "text": "Third, a countdown for everyone else. CVs, firms, regular PTs, and BUMDes that already used the facility may finish their remaining quota under PP 55/2022: four tax years from registration for CVs and firms, three for PTs. A CV registered in 2023 uses it last in Tax Year 2026; a CV from 2024 keeps it until 2027; a PT from 2024 loses it after 2026. Any CV, firm, or regular PT registered on or after 22 April 2026 never gets the facility at all — it goes straight to the general income-tax rules."
+      },
+      {
+        "type": "stat",
+        "value": "Rp500 million",
+        "label": "Turnover exempt from final income tax for individuals — the 0.5% rate applies only above it"
+      },
+      {
+        "type": "heading",
+        "text": "If you have to switch, what replaces it?"
+      },
+      {
+        "type": "paragraph",
+        "text": "For individuals, the alternative is the Net Income Calculation Norm (NPPN) or bookkeeping. NPPN computes net income as a fixed percentage of turnover, but you must notify the tax office (DJP) within the first three months of the tax year — for 2027, by 31 March 2027 — and keep proper records. Otherwise bookkeeping applies, with tax on fiscal profit under the Article 17 progressive rates: 5% up to Rp60 million, then 15%, 25%, 30%, and 35% in the higher bands. Companies leaving the facility must keep books and pay 22% corporate tax, although Article 31E halves it — effectively 11% — on taxable income from turnover up to Rp4.8 billion."
+      },
+      {
+        "type": "callout",
+        "text": "Check your 2026 turnover first: eligibility for 2027 is tested on 2026 gross turnover — your businesses, your spouse's if taxes are filed jointly, and any PT Perorangan you founded."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Check your entity type and registration year against the countdown above.** That alone decides most cases.",
+          "**Total your 2026 gross turnover before deductions.** Include freelance and foreign income; the ceiling is tested on gross turnover.",
+          "**Check whether your PT Perorangan sells professional services.** If they resemble the founder's freelance profession, the facility ends with 2026.",
+          "**If you must switch, start bookkeeping from the first transaction of January 2027.** Rebuilding a year afterwards is far more painful than recording as you go.",
+          "**Talk to a tax consultant before 31 March 2027 if you plan to use NPPN.** The notification deadline is easy to miss — and missing it means bookkeeping by default."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A friendlier rule — for genuinely small businesses"
+      },
+      {
+        "type": "paragraph",
+        "text": "On balance, PP 20/2026 is friendlier to genuinely small businesses: no time limit for individuals and single-founder companies, the Rp500 million exemption stays, the rate untouched. But it is stricter about who counts as small, closing the door on sheltering professional income in a small-company form. The worst outcome is not paying more tax. It is discovering halfway through 2027 that the facility you relied on had expired, with a year of bookkeeping to rebuild and instalments to catch up."
+      },
+      {
+        "type": "paragraph",
+        "text": "A one-hour check this December beats a surprise in July. Pull your 2026 turnover, check your deed and registration year, and note which rule applies on 1 January. If the answer is unclear, ask a professional now, while there is still time to choose — not in March, when the choice is made for you. This article is general information based on PP 20/2026 and DJP guidance, not tax advice for your specific situation."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Desember biasanya menjadi bulan usaha kecil Indonesia menghitung stok dan menutup buku. Desember ini ada satu hal lagi yang perlu dihitung: apakah usahamu masih bisa memakai PPh Final 0,5% pada 2027. Peraturan Pemerintah Nomor 20 Tahun 2026 (PP 20/2026), yang ditetapkan dan diundangkan pada 22 April 2026, menulis ulang aturan PP 55/2022 — dan kabar baiknya: tarif 0,5% tidak dihapus. Yang berubah adalah siapa yang boleh memakainya. Dengan tahun pajak baru yang dimulai 1 Januari 2027, inilah saatnya memeriksa posisi usahamu, karena asumsi yang salah biasanya baru ketahuan saat tagihan pajak datang."
+      },
+      {
+        "type": "stat",
+        "value": "0,5% · Rp4,8 miliar",
+        "label": "Tarif PPh Final dan batas peredaran bruto setahun — tidak berubah oleh PP 20/2026"
+      },
+      {
+        "type": "paragraph",
+        "text": "Perubahan terbesar menguntungkan usaha paling kecil. PP 20/2026 menghapus Pasal 59 PP 55/2022, pasal yang membatasi berapa tahun fasilitas ini bisa dipakai: tujuh tahun pajak untuk orang pribadi, empat tahun untuk koperasi, CV, dan firma, tiga tahun untuk perseroan terbatas. Wajib pajak orang pribadi dan PT Perorangan kini bisa memakai tarif 0,5% tanpa batas waktu, selama peredaran bruto gabungan tidak melebihi Rp4,8 miliar setahun. Koperasi tetap dibatasi empat tahun pajak sejak terdaftar. Setelah perubahan ini, hanya tiga kelompok yang berhak: orang pribadi, PT Perorangan, dan koperasi."
+      },
+      {
+        "type": "heading",
+        "text": "Dua kelompok kehilangan fasilitas pada 1 Januari 2027"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kelompok pertama adalah PT Perorangan milik tenaga ahli yang menjual jasa sejenis pekerjaan bebas. Contoh dalam penjelasan peraturan itu sendiri adalah konsultan pajak yang menjual jasa konsultasi pajak lewat PT Perorangan — dan daftar pekerjaan bebas kini secara tegas mencakup pembuat konten daring: influencer, selebgram, blogger, dan vlogger. Kelompok kedua adalah wajib pajak orang pribadi yang omzetnya, digabung dengan seluruh PT Perorangan yang didirikannya, melebihi Rp4,8 miliar dalam satu tahun pajak. Kedua kelompok mendapat masa peralihan: bila sebelumnya sudah memakai fasilitas berdasarkan PP 55/2022, mereka boleh tetap memakainya sampai akhir Tahun Pajak 2026 — dan tidak sehari lebih lama. Sekali keluar, mereka tidak bisa kembali ke tarif 0,5%, sekalipun omzetnya kemudian turun lagi di bawah batas."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ketiga, hitung mundur bagi yang lain. CV, firma, PT biasa, dan BUMDes yang sudah memakai fasilitas boleh menghabiskan sisa jatahnya menurut PP 55/2022: empat tahun pajak sejak terdaftar untuk CV dan firma, tiga tahun untuk PT. CV yang terdaftar pada 2023 memakai fasilitas untuk terakhir kalinya pada Tahun Pajak 2026; CV dari 2024 mempertahankannya sampai 2027; PT dari 2024 kehilangannya setelah 2026. CV, firma, atau PT biasa yang terdaftar pada atau setelah 22 April 2026 tidak pernah mendapat fasilitas itu sama sekali — mereka langsung memakai ketentuan umum PPh sejak hari pertama."
+      },
+      {
+        "type": "stat",
+        "value": "Rp500 juta",
+        "label": "Peredaran bruto setahun yang bebas PPh Final bagi orang pribadi — tarif 0,5% hanya berlaku di atasnya"
+      },
+      {
+        "type": "heading",
+        "text": "Kalau harus beralih, apa penggantinya?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bagi orang pribadi, alternatifnya adalah Norma Penghitungan Penghasilan Neto (NPPN) atau pembukuan penuh. NPPN menghitung penghasilan neto sebagai persentase tetap dari omzet, tapi Anda harus memberitahukannya ke Direktorat Jenderal Pajak (DJP) dalam tiga bulan pertama tahun pajak — untuk Tahun Pajak 2027, batasnya 31 Maret 2027 — dan menyelenggarakan pencatatan. Jika tidak, berlaku pembukuan, dengan pajak atas laba fiskal menurut tarif progresif Pasal 17: 5% sampai Rp60 juta, lalu 15%, 25%, 30%, dan 35% pada lapisan di atasnya. Badan yang keluar dari fasilitas wajib menyelenggarakan pembukuan dan membayar tarif badan 22%, meski Pasal 31E memangkasnya menjadi separuh — efektif 11% — atas penghasilan kena pajak dari peredaran bruto sampai Rp4,8 miliar."
+      },
+      {
+        "type": "callout",
+        "text": "Cek dulu omzet 2026 Anda: kelayakan untuk 2027 diuji dari peredaran bruto 2026 — digabung dari seluruh usaha Anda, pasangan Anda bila pajaknya digabung, dan PT Perorangan yang Anda dirikan."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Cek bentuk usaha dan tahun terdaftar Anda pada hitung mundur di atas.** Itu saja sudah menentukan sebagian besar kasus.",
+          "**Totalkan peredaran bruto 2026 sebelum potongan apa pun.** Sertakan penghasilan pekerjaan bebas dan dari luar negeri; batasnya diuji dari omzet bruto.",
+          "**Periksa apakah PT Perorangan Anda menjual jasa profesional.** Bila menjual jasa sejenis pekerjaan bebas pendirinya, fasilitas berakhir bersama 2026.",
+          "**Bila harus beralih, mulailah pembukuan sejak transaksi pertama Januari 2027.** Merekonstruksi satu tahun penuh belakangan jauh lebih menyakitkan daripada mencatat sambil jalan.",
+          "**Bicaralah dengan konsultan pajak sebelum 31 Maret 2027 bila berencana memakai NPPN.** Batas pemberitahuan mudah terlewat — dan bila terlewat, pembukuan berlaku otomatis."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Aturan yang lebih ramah — bagi usaha yang memang kecil"
+      },
+      {
+        "type": "paragraph",
+        "text": "Secara keseluruhan, PP 20/2026 lebih ramah bagi usaha yang memang kecil: tanpa batas waktu bagi orang pribadi dan perusahaan perorangan, pembebasan Rp500 juta tetap ada, dan tarifnya tidak berubah. Tapi aturan ini lebih ketat soal siapa yang dihitung kecil — dan menutup pintu pemakaian bentuk perusahaan kecil untuk menaungi penghasilan profesional. Hasil terburuknya bukanlah membayar pajak lebih besar. Melainkan menemukan di pertengahan 2027 bahwa fasilitas yang Anda andalkan ternyata sudah berakhir, dengan satu tahun pembukuan yang harus dibangun ulang dan angsuran yang harus dikejar."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pemeriksaan satu jam pada Desember ini lebih murah daripada kejutan pada Juli. Tarik omzet 2026 Anda, periksa akta dan tahun terdaftar, lalu catat aturan mana yang berlaku bagi Anda pada 1 Januari. Bila jawabannya belum jelas, tanyakan kepada profesional sekarang, selagi masih ada waktu untuk memilih — bukan pada Maret, saat pilihan itu sudah ditentukan untuk Anda. Artikel ini adalah informasi umum berdasarkan PP 20/2026 dan panduan DJP, bukan nasihat pajak untuk situasi spesifik Anda."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Bisnis"
+    ],
+    "date": "2026-12-06",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#EFE7D8",
+      "#14532D"
+    ],
+    "sources": [
+      "https://www.akuntansimandiri.com/2026/11/pph-final-0-5-persen-2027-pp-20-2026.html",
+      "https://ortax.org/resmi-wp-op-dan-pt-perorangan-kini-bisa-pakai-tarif-0-5-persen-tanpa-batas-waktu",
+      "https://neracia.com/id/pph-final-2027/",
+      "https://zonaku.co.id/blog/pph-final-umkm-pp-20-2026"
+    ]
+  },
+  {
+    "id": "kesenjangan-adopsi-ai-umkm-93-persen",
+    "slug": "kesenjangan-adopsi-ai-umkm-93-persen",
+    "photo": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200",
+    "title": "93% of Indonesian Businesses Believe in AI. Only 26% Actually Use It — Closing the Gap",
+    "titleId": "93% Bisnis Indonesia Yakin AI Bermanfaat. Baru 26% yang Memakai — Begini Menutup Jurangnya",
+    "excerpt": "A 2026 survey puts belief in AI at 93% among Indonesian businesses — and actual daily use at just 26%. The gap is not enthusiasm; it is skills, time, and knowing where to start. Free programs from Telkomsel and Grab are now filling it.",
+    "excerptId": "Survei 2026 mencatat 93% bisnis Indonesia yakin AI bermanfaat — tapi pemakaian harian baru 26%. Jurangnya bukan antusiasme; melainkan keterampilan, waktu, dan kebingungan mulai dari mana. Program gratis dari Telkomsel dan Grab kini mengisinya.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Two numbers sum up Indonesian small business and AI in late 2026. The SEA Mid-Market AI Adoption Index 2026, from Pertama Partners, found 93% of businesses in Indonesia believe AI benefits their business — and only 26% actually use it in daily operations. Belief is nearly universal; use is still a minority habit. The gap between those two numbers, not the technology itself, is now the biggest homework for the country's small-business sector."
+      },
+      {
+        "type": "stat",
+        "value": "93% vs 26%",
+        "label": "Indonesian businesses that believe AI is useful vs those that use it daily (Pertama Partners, SEA Mid-Market AI Adoption Index 2026)"
+      },
+      {
+        "type": "paragraph",
+        "text": "The stakes are national. Small and medium enterprises number over 65 million units, contribute about 61% of GDP, and absorb over 97% of the workforce — one point of productivity there is felt economy-wide. Meanwhile consumers have moved: the Google–Temasek–Bain e-Conomy SEA 2026 report counts 105 million generative-AI users in Indonesia, with digital-economy GMV projected from about US$102 billion in 2025 to US$119 billion in 2026. Customers already talk to AI. Many businesses serving them do not — yet."
+      },
+      {
+        "type": "heading",
+        "text": "The barrier is not enthusiasm, it is skill and time"
+      },
+      {
+        "type": "paragraph",
+        "text": "An IBM study cited in early-December 2026 reporting found 45% of Indonesian organisations call the shortage of digitally skilled workers the main obstacle — and only 63% of small businesses have a clear AI strategy. That rings true for anyone who has run a small shop: the owner is cashier, buyer, and marketer at once, with little time to learn a new tool from theory. Training that works is rarely a seminar about AI. It is someone showing the owner how to use it on the job they already do every day."
+      },
+      {
+        "type": "paragraph",
+        "text": "The government pushes from the other side. The Ministry of Communication and Digital (Komdigi) frames AI sovereignty as part of the Indonesia Digital 2045 vision, and Deputy Minister Nezar Patria warns of vendor lock-in and kill switches limiting Indonesia's control of its digital infrastructure. After the US Bureau of Industry and Security issued an Interim Final Rule on 16 November 2026 tightening AI chip and server exports, Komdigi said it is preparing three responses — cross-ministry coordination, stronger data-centre governance, and dialogue with the US — while noting no official notice had arrived from the manufacturer partner reported to have halted server shipments to four Southeast Asian countries, Indonesia included. Policy is unsettled; the practical question is simpler: what can AI do for my shop this week?"
+      },
+      {
+        "type": "stat",
+        "value": "105 million",
+        "label": "Generative-AI users in Indonesia (Google–Temasek–Bain e-Conomy SEA 2026); digital-economy GMV projected at US$119 billion in 2026"
+      },
+      {
+        "type": "heading",
+        "text": "Free help exists right now"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Telkomsel DCE, sixth edition — “UKM Melesat bareng AI”.** Registration: 3 December 2026–3 January 2027 at tsel.id/Daftar6thDCE. It starts with an AI-based check-up of your business — brand, finance, market — then trains four sectors: food and beverage, fashion, beauty and personal care, and craft. Meet-ups: Surabaya, 10 December; Yogyakarta, 17 December. 24 SMEs pitch; the best 12 get development support. Over six editions: 12,000+ registered, around 1,180 alumni.",
+          "**GrabAcademy with OpenAI — TERAS PERWIRA GO Forward with AI.** Launched 30 November 2026 for 50 selected GrabMerchant culinary partners: practical ChatGPT training on menus, customers, marketing, and reviews, plus free ChatGPT Plus for three months. Grab's Merchant AI Assistant (since 2025) already serves 400,000+ merchants.",
+          "**Start with records, not predictions.** Tidy daily sales records, then connect them to stock — consistent sales data is the fuel every AI tool runs on.",
+          "**Automate one repetitive job.** Captions, review replies, or the week's sales notes. Pick your most repeated task, check the output — especially on money — then move on."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Start from the cashier's desk, not from theory: one small fix a week beats a grand AI strategy that never starts."
+      },
+      {
+        "type": "heading",
+        "text": "Three things to guard"
+      },
+      {
+        "type": "paragraph",
+        "text": "First, store customer data carefully and never share it casually — under PP 33/2026, data obligations take full effect on 16 January 2027, so where chats are kept is now a legal question. Second, AI recommendations still need a human check, especially on financial figures; a confident wrong number is worse than no number at all. Third, use AI for repetitive, time-eating work, not for decisions about taste, quality, and relationships. Those stay human — why customers return to a small business instead of a bigger one."
+      },
+      {
+        "type": "paragraph",
+        "text": "26% is a starting point, not a failure. The businesses pulling ahead are not the fastest technology buyers, but the ones that record neatly and try one small improvement weekly — a faster caption, a same-day review reply, a stock count without guessing. The free programmes above exist precisely for that first step, and the Yogyakarta meet-up on 17 December is close enough to attend."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you run a small business anywhere in Indonesia, the question for December is not whether AI will change your industry, but whether you will spend the next month watching the gap or closing it — one recorded sale, one answered review, one small automation. That is also the kind of practical setup Agats helps small brands build: tools chosen for the job in front of you, not for the hype around them."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Dua angka merangkum posisi usaha kecil Indonesia terhadap kecerdasan buatan pada akhir 2026. SEA Mid-Market AI Adoption Index 2026 dari Pertama Partners mencatat 93% bisnis di Indonesia yakin AI bermanfaat bagi usaha mereka — dan hanya 26% yang benar-benar memakainya dalam kegiatan sehari-hari. Keyakinan hampir merata; pemakaian masih menjadi kebiasaan minoritas. Jurang di antara dua angka itu, bukan teknologinya sendiri, kini menjadi pekerjaan rumah terbesar bagi sektor usaha kecil negeri ini."
+      },
+      {
+        "type": "stat",
+        "value": "93% vs 26%",
+        "label": "Bisnis di Indonesia yang yakin AI bermanfaat vs yang memakainya sehari-hari (Pertama Partners, SEA Mid-Market AI Adoption Index 2026)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Taruhannya bersifat nasional. UMKM berjumlah lebih dari 65 juta unit usaha, menyumbang sekitar 61% produk domestik bruto, dan menyerap lebih dari 97% tenaga kerja Indonesia — satu persen peningkatan produktivitas di sana terasa di seluruh ekonomi. Sementara itu konsumen sudah bergerak duluan: laporan Google–Temasek–Bain e-Conomy SEA 2026 mencatat 105 juta pengguna AI generatif di Indonesia, dengan GMV ekonomi digital diproyeksikan dari sekitar US$102 miliar pada 2025 menjadi US$119 miliar pada 2026. Pelanggan sudah berbicara dengan AI. Banyak bisnis yang melayani mereka belum — untuk saat ini."
+      },
+      {
+        "type": "heading",
+        "text": "Hambatannya bukan antusiasme, melainkan keterampilan dan waktu"
+      },
+      {
+        "type": "paragraph",
+        "text": "Studi IBM yang dikutip dalam pemberitaan awal Desember 2026 menemukan 45% organisasi di Indonesia menyebut kekurangan tenaga kerja berketerampilan digital sebagai penghambat utama transformasi — dan baru 63% usaha kecil yang memiliki strategi AI yang jelas. Itu masuk akal bagi siapa pun yang pernah menjalankan toko kecil: pemiliknya merangkap kasir, bagian pembelian, sekaligus pemasar, dengan sedikit waktu tersisa untuk mempelajari alat baru dari teori. Pelatihan yang berhasil jarang berupa seminar tentang AI. Melainkan seseorang yang menunjukkan kepada pemilik usaha cara memakainya pada pekerjaan yang sudah ia jalani setiap hari."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pemerintah mendorong dari sisi lain. Kementerian Komunikasi dan Digital (Komdigi) menempatkan kedaulatan AI sebagai bagian dari visi Indonesia Digital 2045, dan Wakil Menteri Nezar Patria mengingatkan risiko vendor lock-in dan kill switch yang membatasi kendali Indonesia atas infrastruktur digitalnya sendiri. Setelah Biro Industri dan Keamanan Amerika Serikat (BIS) menerbitkan Interim Final Rule pada 16 November 2026 yang memperketat ekspor chip dan server AI, Komdigi menyatakan menyiapkan tiga respons — koordinasi lintas kementerian, penguatan tata kelola pusat data, dan dialog dengan pemerintah AS — sambil menegaskan belum ada pemberitahuan resmi dari mitra manufaktur yang dilaporkan menghentikan pengiriman server ke empat negara Asia Tenggara, termasuk Indonesia. Kebijakan memang belum menentu; tapi pertanyaan praktisnya lebih sederhana: apa yang bisa dilakukan AI untuk tokoku minggu ini?"
+      },
+      {
+        "type": "stat",
+        "value": "105 juta",
+        "label": "Pengguna AI generatif di Indonesia (Google–Temasek–Bain e-Conomy SEA 2026); GMV ekonomi digital diproyeksikan US$119 miliar pada 2026"
+      },
+      {
+        "type": "heading",
+        "text": "Bantuan gratis sudah ada sekarang"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Telkomsel Digital Creative Entrepreneurs (DCE) edisi keenam — “UKM Melesat bareng AI”.** Pendaftaran: 3 Desember 2026–3 Januari 2027 di tsel.id/Daftar6thDCE. Program ini dimulai dengan pemeriksaan awal usaha berbasis AI — merek, keuangan, pasar — lalu melatih empat sektor: makanan dan minuman, fesyen, kecantikan, serta kriya. Jumpa Lokal: Surabaya, 10 Desember; Yogyakarta, 17 Desember. 24 UKM presentasi; 12 terbaik mendapat dukungan pengembangan usaha. Selama enam edisi: 12.000+ pendaftar, sekitar 1.180 alumni.",
+          "**GrabAcademy bersama OpenAI — TERAS PERWIRA GO Forward with AI.** Diluncurkan 30 November 2026 untuk 50 Mitra GrabMerchant kuliner terpilih: pelatihan praktis ChatGPT soal menu, pelanggan, pemasaran, dan ulasan, ditambah ChatGPT Plus gratis tiga bulan. Merchant AI Assistant Grab (sejak 2025) sudah melayani 400.000+ merchant.",
+          "**Mulai dari pencatatan, bukan dari prediksi.** Rapikan dulu catatan penjualan harian, lalu sambungkan dengan stok — data penjualan yang konsisten adalah bahan bakar semua alat AI.",
+          "**Otomatiskan satu pekerjaan berulang.** Caption, balasan ulasan, atau catatan penjualan mingguan. Pilih tugas yang paling sering diulang, periksa sendiri hasil AI — terutama yang menyangkut uang — baru lanjut."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Mulailah dari meja kasir, bukan dari teori: satu perbaikan kecil tiap minggu mengalahkan strategi AI besar yang tidak pernah dimulai."
+      },
+      {
+        "type": "heading",
+        "text": "Tiga hal yang perlu dijaga"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pertama, simpan data pelanggan dengan hati-hati dan jangan pernah membagikannya sembarangan — berdasarkan PP 33/2026, kewajiban data pribadi berlaku penuh pada 16 Januari 2027, sehingga tempat penyimpanan chat menjadi pertanyaan hukum. Kedua, rekomendasi AI tetap perlu diperiksa manusia, terutama angka keuangan; angka salah yang terdengar yakin lebih buruk daripada tidak ada angka sama sekali. Ketiga, pakailah AI untuk pekerjaan yang berulang dan menyita waktu, bukan untuk keputusan soal rasa, kualitas, dan hubungan dengan pelanggan. Itu tetap urusan manusia — dan itulah alasan pelanggan kembali ke usaha kecil, bukan ke yang lebih besar."
+      },
+      {
+        "type": "paragraph",
+        "text": "Angka 26% adalah titik awal, bukan kegagalan. Bisnis yang melaju bukan yang paling cepat membeli teknologi, melainkan yang mencatat rapi dan mencoba satu perbaikan kecil tiap minggu — caption lebih cepat, ulasan dibalas di hari yang sama, stok tak perlu ditebak. Program gratis di atas memang ada untuk langkah pertama itu, dan Jumpa Lokal Yogyakarta pada 17 Desember cukup dekat untuk dihadiri langsung."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bila Anda menjalankan usaha kecil di mana pun di Indonesia, pertanyaan untuk Desember ini bukanlah apakah AI akan mengubah industri Anda. Melainkan apakah Anda akan menghabiskan bulan depan dengan menonton jurang itu atau menutupnya — satu penjualan tercatat, satu ulasan terjawab, satu otomatisasi kecil setiap kalinya. Itulah juga jenis penyiapan praktis dan membumi yang Agats bantu bangun untuk brand kecil: perangkat yang dipilih untuk pekerjaan di depan Anda, bukan untuk hype di sekitarnya."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "IT"
+    ],
+    "date": "2026-12-06",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#DCE7F5",
+      "#1D4ED8"
+    ],
+    "sources": [
+      "https://www.cmnexus.com/news/ai-umkm-93-yakin-26-pakai-telkomsel-grab-20261204",
+      "https://telset.id/kajian/komdigi-kedaulatan-ai-literasi-umkm-sorotan-moderasi-konten",
+      "https://lensahukum.co.id/telkomsel-dorong-ukm-terapkan-ai"
+    ]
+  },
+  {
+    "id": "harbolnas-12-12-discovery-commerce-umkm",
+    "slug": "harbolnas-12-12-discovery-commerce-umkm",
+    "photo": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
+    "title": "12.12 Is Not a Discount War — It's a Discovery War. How Small Sellers Win Harbolnas",
+    "titleId": "12.12 Bukan Perang Diskon — Ini Perang Penemuan. Cara Penjual Kecil Menang di Harbolnas",
+    "excerpt": "Harbolnas 2025 hit Rp36.4 trillion, and 54% of its shoppers bought through affiliate links. For 12.12 (1–12 December 2026), the sellers winning are not the cheapest — they are the most discoverable. Here is the discovery-commerce playbook.",
+    "excerptId": "Harbolnas 2025 mencatat Rp36,4 triliun, dan 54% pembelinya berbelanja lewat tautan afiliasi. Di 12.12 (1–12 Desember 2026), penjual yang menang bukan yang termurah — melainkan yang paling mudah ditemukan. Ini playbook discovery commerce-nya.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "The Promo Guncang 12.12 campaign runs on Tokopedia and TikTok Shop from 1 to 12 December 2026, closing the year's biggest online-shopping season. Harbolnas 2025 recorded Rp36.4 trillion in transactions, up 17% year on year, with local products contributing Rp16.6 trillion — nearly 46% of the total. But the number that matters most to a small seller is not the size of the pie. It is how shoppers find their slice: about 54% of Harbolnas 2025 shoppers bought through an affiliate link. Shopping no longer starts with a search box. It starts with a video."
+      },
+      {
+        "type": "stat",
+        "value": "54%",
+        "label": "of Harbolnas 2025 shoppers bought through affiliate links — discovery, not search, now starts the purchase (Tokopedia & TikTok Shop, via Kontan)"
+      },
+      {
+        "type": "paragraph",
+        "text": "The industry calls it discovery commerce: short video, LIVE sessions, and creator collaborations connect content, discovery, and checkout in a single flow. The trend is measurable, not just fashionable. From January to November 2026, average daily orders on Tokopedia and TikTok Shop rose 54% year on year, while transaction value through affiliates grew 66%, through short video 60%, and through LIVE sessions 34%. The shopper's journey now runs like this: a creator shows it, a viewer wants it, a link sells it — sometimes within the same minute."
+      },
+      {
+        "type": "heading",
+        "text": "What 11.11 proved"
+      },
+      {
+        "type": "paragraph",
+        "text": "November's 11.11 campaign was the rehearsal. Compared with the 10.10 campaign, transaction value rose 40% on TikTok Shop and 21% on Tokopedia. On the peak day, sellers' transaction value doubled overall; in the first hour it jumped fourfold on TikTok Shop and sixfold on Tokopedia, and TikTok Shop LIVE generated 3.3 times the transaction value of an ordinary day. The pattern is consistent: the sellers who win the big days are the ones who were already visible when the day began — videos posted, affiliates armed, and LIVE schedules announced."
+      },
+      {
+        "type": "stat",
+        "value": "81%",
+        "label": "Growth in local-seller participation in #BeliLokal, January–November 2026 year on year, with transaction value up 24% and daily orders up 45%"
+      },
+      {
+        "type": "heading",
+        "text": "The playbook for a small seller this week"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Post short video every day until 12 December.** Show the product working, not just sitting there — one honest 30-second demo beats ten polished posters.",
+          "**Go LIVE, even briefly.** Answer questions in real time, demonstrate the product, and give shoppers a reason to buy now; LIVE is where hesitant shoppers turn into buyers.",
+          "**Open affiliate.** Let creators sell for a commission you can afford: more than half of Harbolnas shoppers arrive through affiliate links, so a creator's video can be your cheapest salesperson.",
+          "**Prepare for the peak hour.** Stock, packaging, and fast replies ready before the rush — the first hour of a big day can multiply orders several times over.",
+          "**Keep the customer after the discount.** Invite buyers to your WhatsApp or your own website, so a 12.12 bargain hunter becomes a repeat customer you can reach without paying a platform."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Local products have a tailwind. GWI Core data for the first half of 2026 shows 67.3% of Indonesian TikTok users prefer buying from local and independent sellers over large retail chains. The campaign's case studies say the same: Mercon Merah Putih, a local ready-to-eat food brand, doubled sales during Ramadan 2026 compared with ordinary days through content and LIVE; Les Catino, a fashion brand from Depok, grew 155% year on year after joining Tokopedia and TikTok Shop, reaching new audiences through short video, LIVE, and content recommendations. Both sell ordinary products. The difference is that people discovered them."
+      },
+      {
+        "type": "callout",
+        "text": "Discounts get the click; discovery gets the customer. A 10% voucher nobody sees loses to a 30-second video a thousand people watch."
+      },
+      {
+        "type": "heading",
+        "text": "The prizes — and the runway beyond 12.12"
+      },
+      {
+        "type": "paragraph",
+        "text": "The scale of the moment is visible in the prizes: Tokopedia offers Rp2 billion in total prizes, including a 30-gram gold prize, an iPhone 18 Pro Max, and 20 Pokémon TCG packs, while TikTok Shop runs Raining Gift with 99% discounts every 10 minutes from midnight to 1 a.m., plus TikTok Shop Wrapped vouchers of 99% up to Rp1.2 million. But the runway extends beyond Indonesia. Under #LokalMendunia, launched in 2025, 50 local brands were in various stages of Southeast Asian expansion by the third quarter of 2026; 15 had opened stores on TikTok Shop Malaysia, and those 15 grew transaction value 37.9% in November 2026 compared with January."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a small seller, the lesson of 12.12 is not to out-discount the biggest stores — that is a race to the bottom you cannot win. It is to be found: one video a day, one honest demo, one creator who believes in the product, and one LIVE session where shoppers can ask anything. Discovery is the cheapest shelf space in Indonesian e-commerce right now, and for the next six days it is also the busiest."
+      },
+      {
+        "type": "paragraph",
+        "text": "12.12 ends on 12 December. The sellers who keep the customers are the ones who turn a one-time discount into a follow, a chat, and a second order — the relationship, not the voucher, is what survives the campaign. That is the work Agats does for small brands every day: making sure that when shoppers discover you, what they find is worth following."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Promo Guncang 12.12 berlangsung di Tokopedia dan TikTok Shop pada 1–12 Desember 2026, menutup musim belanja online terbesar tahun ini. Harbolnas 2025 mencatat transaksi Rp36,4 triliun, naik 17% dibanding tahun sebelumnya, dengan kontribusi produk lokal Rp16,6 triliun — hampir 46% dari total. Tapi angka yang paling penting bagi penjual kecil bukanlah besarnya kue. Melainkan bagaimana pembeli menemukan potongannya: sekitar 54% pembeli Harbolnas 2025 berbelanja lewat tautan afiliasi. Belanja tidak lagi dimulai dari kotak pencarian. Melainkan dari sebuah video."
+      },
+      {
+        "type": "stat",
+        "value": "54%",
+        "label": "Pembeli Harbolnas 2025 yang berbelanja lewat tautan afiliasi — penemuan, bukan pencarian, kini memulai pembelian (Tokopedia & TikTok Shop, via Kontan)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Industri menyebutnya discovery commerce: video pendek, sesi LIVE, dan kolaborasi kreator menghubungkan konten, penemuan, dan checkout dalam satu alur. Tren ini terukur, bukan sekadar mode. Sepanjang Januari–November 2026, rata-rata pesanan harian di Tokopedia dan TikTok Shop naik 54% dibanding periode yang sama tahun lalu, sementara nilai transaksi lewat afiliasi tumbuh 66%, lewat video pendek 60%, dan lewat sesi LIVE 34%. Perjalanan pembeli kini berjalan begini: kreator menunjukkannya, penonton menginginkannya, tautan menjualnya — kadang dalam satu menit yang sama."
+      },
+      {
+        "type": "heading",
+        "text": "Apa yang dibuktikan 11.11"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kampanye 11.11 pada November lalu adalah gladi resiknya. Dibandingkan kampanye 10.10, nilai transaksi naik 40% di TikTok Shop dan 21% di Tokopedia. Pada hari puncak, nilai transaksi penjual berlipat dua secara keseluruhan; pada satu jam pertama melonjak empat kali lipat di TikTok Shop dan enam kali lipat di Tokopedia, dan TikTok Shop LIVE menghasilkan nilai transaksi 3,3 kali lipat dibanding hari biasa. Polanya konsisten: penjual yang memenangkan hari-hari besar adalah mereka yang sudah terlihat saat hari itu dimulai — video sudah tayang, afiliasi sudah siap, dan jadwal LIVE sudah diumumkan."
+      },
+      {
+        "type": "stat",
+        "value": "81%",
+        "label": "Pertumbuhan partisipasi penjual lokal di #BeliLokal, Januari–November 2026 dibanding tahun lalu, dengan nilai transaksi naik 24% dan pesanan harian naik 45%"
+      },
+      {
+        "type": "heading",
+        "text": "Playbook untuk penjual kecil minggu ini"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Unggah video pendek setiap hari sampai 12 Desember.** Tunjukkan produknya bekerja, bukan cuma diam — satu demo jujur 30 detik mengalahkan sepuluh poster poles.",
+          "**LIVE, walau sebentar.** Jawab pertanyaan secara langsung, demonstrasikan produk, dan beri pembeli alasan untuk membeli sekarang; LIVE adalah tempat pembeli yang ragu berubah menjadi pembeli.",
+          "**Buka afiliasi.** Biarkan kreator menjual dengan komisi yang masih masuk akal: lebih dari separuh pembeli Harbolnas datang lewat tautan afiliasi, sehingga video seorang kreator bisa menjadi sales termurahmu.",
+          "**Siapkan jam puncak.** Stok, kemasan, dan balasan cepat sudah siap sebelum serbuan — satu jam pertama di hari besar bisa melipatgandakan pesanan.",
+          "**Pertahankan pelanggan setelah diskon.** Ajak pembeli ke WhatsApp atau websitemu sendiri, supaya pemburu diskon 12.12 menjadi pelanggan berulang yang bisa kamu jangkau tanpa membayar platform."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Produk lokal mendapat angin belakang. Data GWI Core paruh pertama 2026 menunjukkan 67,3% pengguna TikTok di Indonesia lebih memilih berbelanja dari penjual lokal dan independen dibanding jaringan ritel besar. Studi kasus dari kampanye ini berkata sama: Mercon Merah Putih, brand makanan siap saji lokal, melipatgandakan penjualan selama Ramadan 2026 dibanding hari biasa lewat konten dan LIVE; Les Catino, brand fesyen asal Depok, tumbuh 155% dibanding tahun lalu setelah bergabung di Tokopedia dan TikTok Shop, menjangkau audiens baru lewat video pendek, LIVE, dan rekomendasi konten. Keduanya menjual produk biasa. Bedanya adalah orang-orang menemukan mereka."
+      },
+      {
+        "type": "callout",
+        "text": "Diskon mendapat klik; penemuan mendapat pelanggan. Voucher 10% yang tidak dilihat siapa pun kalah dari video 30 detik yang ditonton seribu orang."
+      },
+      {
+        "type": "heading",
+        "text": "Hadiahnya — dan jalan setelah 12.12"
+      },
+      {
+        "type": "paragraph",
+        "text": "Skala momen ini terlihat dari hadiahnya: Tokopedia menawarkan total hadiah Rp2 miliar, termasuk emas 30 gram, iPhone 18 Pro Max, dan 20 paket Pokémon TCG, sementara TikTok Shop menggelar Raining Gift dengan diskon 99% setiap 10 menit pada pukul 00.00–01.00, plus voucher TikTok Shop Wrapped diskon 99% hingga Rp1,2 juta. Tapi jalannya melampaui Indonesia. Melalui #LokalMendunia, yang diluncurkan pada 2025, 50 brand lokal berada di berbagai tahap ekspansi Asia Tenggara hingga kuartal III 2026; 15 di antaranya telah membuka toko di TikTok Shop Malaysia, dan ke-15 brand itu menumbuhkan nilai transaksi 37,9% pada November 2026 dibanding Januari."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bagi penjual kecil, pelajaran 12.12 bukanlah mengalahkan diskon toko-toko terbesar — itu lomba ke bawah yang tidak bisa Anda menangkan. Melainkan ditemukan: satu video sehari, satu demo jujur, satu kreator yang percaya pada produk, dan satu sesi LIVE tempat pembeli bisa bertanya apa saja. Penemuan adalah ruang pajang termurah di e-commerce Indonesia saat ini, dan selama enam hari ke depan, itu juga yang paling ramai."
+      },
+      {
+        "type": "paragraph",
+        "text": "12.12 berakhir pada 12 Desember. Penjual yang mempertahankan pelanggan adalah mereka yang mengubah satu diskon sekali pakai menjadi follow, chat, dan pesanan kedua — relasinya, bukan vouchernya, yang bertahan setelah kampanye selesai. Itulah pekerjaan yang Agats lakukan untuk brand kecil setiap hari: memastikan bahwa saat pembeli menemukanmu, yang mereka temukan layak untuk diikuti."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Marketing"
+    ],
+    "date": "2026-12-06",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#FDE8E8",
+      "#C2410C"
+    ],
+    "sources": [
+      "https://id.tradingview.com/news/kontan:c8eee8ad487ea:0/"
+    ]
+  },
+  {
     "id": "ai-google-mencuri-klik-seo-lokal",
     "slug": "ai-google-mencuri-klik-seo-lokal",
     "photo": "https://www.amalgame.fr/images/posts/placewithedits.webp",
