@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { usePageTransition } from "@/components/PageTransition";
 import StickerSlapFooter, {
   ScriptText,
   starPath,
@@ -251,8 +252,11 @@ const AGATS_STICKERS: StickerSpec[] = [
 ];
 
 export function SiteFooter() {
+  const { navigateTo } = usePageTransition();
+
   return (
     <StickerSlapFooter
+      onNavigate={navigateTo}
       wordmark="agats."
       wordmarkStyle="agats"
       homeHref="/"

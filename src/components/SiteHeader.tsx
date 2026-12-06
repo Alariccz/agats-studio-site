@@ -29,6 +29,7 @@ export function SiteHeader() {
   const linksWrapRef = useRef<HTMLUListElement | null>(null);
   const openScrollYRef = useRef<number>(0);
   const lastScrollYRef = useRef<number>(0);
+  const instantCloseRef = useRef(false);
 
   // Hide header on scroll-down / inside orange sections, show on scroll-up (0.4s, power2.out)
   useEffect(() => {
@@ -40,6 +41,7 @@ export function SiteHeader() {
         for (const el of els) {
           if (
             el.closest("header") ||
+            el.closest("#fullscreen-navigation") ||
             el.closest("[data-preloader='true']") ||
             el.closest("[aria-hidden='true']")
           ) {
@@ -140,6 +142,14 @@ export function SiteHeader() {
   }, [hidden, menuOpen]);
 
   useEffect(() => {
+    instantCloseRef.current = true;
+    if (overlayRef.current) {
+      gsap.set(overlayRef.current, { opacity: 0, display: "none" });
+    }
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
@@ -154,6 +164,7 @@ export function SiteHeader() {
     const ctx = gsap.context(() => {
       const linkEls = linksWrapRef.current?.querySelectorAll("[data-menu-item]");
       if (menuOpen) {
+        instantCloseRef.current = false;
         gsap.set(overlayRef.current, { display: "flex" });
         gsap.fromTo(
           overlayRef.current,
@@ -173,6 +184,9 @@ export function SiteHeader() {
             }
           );
         }
+      } else if (instantCloseRef.current) {
+        instantCloseRef.current = false;
+        gsap.set(overlayRef.current, { opacity: 0, display: "none" });
       } else {
         gsap.to(overlayRef.current, {
           opacity: 0,
@@ -248,7 +262,11 @@ export function SiteHeader() {
               <TransitionLink
                 href="/"
                 aria-label={SITE_BRAND.name}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  if ((pathname || "/").replace(/\/+$/, "") === "") {
+                    setMenuOpen(false);
+                  }
+                }}
                 className="inline-block transition-opacity hover:opacity-80"
               >
                 <StudioWordmark
@@ -317,7 +335,11 @@ export function SiteHeader() {
                   <div data-menu-item="">
                     <TransitionLink
                       href={item.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        const cur = (pathname || "/").replace(/\/+$/, "") || "/";
+                        const tgt = item.href.replace(/\/+$/, "") || "/";
+                        if (cur === tgt) setMenuOpen(false);
+                      }}
                       onMouseEnter={() => setHoveredHref(item.href)}
                       data-cursor="GO"
                       className={`inline-flex items-baseline gap-4 font-headline text-[44px] leading-[0.94] uppercase transition-all ease-out sm:text-[58px] md:gap-6 md:text-[104px] lg:text-[138px] ${

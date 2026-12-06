@@ -246,6 +246,7 @@ export interface StickerSlapFooterProps {
   accent?: string
   fontSans?: string
   onStickerMove?: (index: number, x: number, y: number) => void
+  onNavigate?: (href: string) => void
   className?: string
 }
 
@@ -597,14 +598,6 @@ function StickerSvg({ kind, text }: { kind: StickerKind; text?: string }) {
 }
 
 const isExternal = (href?: string) => !!href && /^https?:/.test(href)
-const linkProps = (href?: string) => ({
-  href: href || "#",
-  target: isExternal(href) ? "_blank" : undefined,
-  rel: isExternal(href) ? "noopener noreferrer" : undefined,
-  onClick: (e: React.MouseEvent) => {
-    if (!href || href === "#") e.preventDefault()
-  },
-})
 
 type Placed = { x: number; y: number }
 
@@ -638,8 +631,32 @@ export default function StickerSlapFooter({
   accent = "#ff6a2b",
   fontSans = "'DM Sans', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   onStickerMove,
+  onNavigate,
   className = "",
 }: StickerSlapFooterProps) {
+  const linkProps = (href?: string) => ({
+    href: href || "#",
+    target: isExternal(href) ? "_blank" : undefined,
+    rel: isExternal(href) ? "noopener noreferrer" : undefined,
+    onClick: (e: React.MouseEvent) => {
+      if (!href || href === "#") {
+        e.preventDefault()
+        return
+      }
+      if (
+        onNavigate &&
+        !isExternal(href) &&
+        !href.startsWith("#") &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.shiftKey &&
+        !e.altKey
+      ) {
+        e.preventDefault()
+        onNavigate(href)
+      }
+    },
+  })
   const rootRef = React.useRef<HTMLElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const popRef = React.useRef<HTMLDivElement>(null)

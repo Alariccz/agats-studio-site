@@ -20,7 +20,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         )}
         <CustomCursor />
         <SiteHeader />
-        <main>{children}</main>
+        <main data-page-content="true">{children}</main>
         <SiteFooter />
         <CookieConsentBanner />
       </PageTransitionProvider>
