@@ -97,7 +97,7 @@ export function BlogCardsGrid({
                   palette={[post.palette[0], post.palette[1], "#F3F0EA"]}
                   sublabel={categoryLabelEn(post.categories[0])}
                   variant="editorial"
-                  duotoneOverlay
+                  bottomOverlay
                   lightText
                 />
               </div>
