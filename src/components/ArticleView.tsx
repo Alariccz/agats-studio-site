@@ -180,11 +180,7 @@ export function ArticleView({
           <PlaceholderArtwork
             photo={post.photo}
             palette={[post.palette[0], post.palette[1], "#FF9EC4"]}
-            label={categoryLabelEn(post.categories[0]).toUpperCase()}
-            sublabel={post.type}
             variant="editorial"
-            duotoneOverlay
-            lightText
           />
         </div>
 
