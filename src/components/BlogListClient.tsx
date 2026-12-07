@@ -100,7 +100,7 @@ export function BlogListClient({ posts }: { posts: ManagedPost[] }) {
                     .map(categoryLabelEn)
                     .join(" • ")}
                   variant="editorial"
-                  duotoneOverlay
+                  bottomOverlay
                   lightText
                 />
               </div>
