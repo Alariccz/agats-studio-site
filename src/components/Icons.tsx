@@ -265,6 +265,7 @@ export function PlaceholderArtwork({
   sublabel,
   variant = "editorial",
   duotoneOverlay = false,
+  bottomOverlay = false,
   lightText = false,
   className = "size-full",
 }: {
@@ -274,6 +275,7 @@ export function PlaceholderArtwork({
   sublabel?: string;
   variant?: "editorial" | "portrait" | "project" | "culture";
   duotoneOverlay?: boolean;
+  bottomOverlay?: boolean;
   lightText?: boolean;
   className?: string;
 }) {
@@ -291,7 +293,7 @@ export function PlaceholderArtwork({
       />
 
       {photo && (label || sublabel) && (
-        <div className="pointer-events-none absolute inset-0 bg-[#1d2b25]/35" />
+        <div className={bottomOverlay ? "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1d2b25]/50 via-[#1d2b25]/10 to-transparent" : "pointer-events-none absolute inset-0 bg-[#1d2b25]/35"} />
       )}
 
       {duotoneOverlay && (
