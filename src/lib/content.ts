@@ -307,6 +307,935 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "id": "live-shopping-umkm-jualan-lewat-live",
+    "slug": "live-shopping-umkm-jualan-lewat-live",
+    "photo": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80",
+    "title": "Live Shopping Sold 2.6 Billion Times in Indonesia Last Year — How Small Sellers Win Without Burning Their Margin",
+    "titleId": "Live Shopping Laku 2,6 Miliar Transaksi di Indonesia — Cara Toko Kecil Menang Tanpa Membakar Margin",
+    "excerpt": "Video commerce hit 2.6 billion transactions in Indonesia in 2025, and Harbolnas 2026 runs 10–16 December. Live selling works — but platform fees, promo stacking, and host costs can eat the profit. Here is the honest maths before you go live.",
+    "excerptId": "Video commerce mencapai 2,6 miliar transaksi di Indonesia pada 2025, dan Harbolnas 2026 berlangsung 10–16 Desember. Jualan lewat live memang bekerja — tapi biaya platform, promo bertumpuk, dan ongkos host bisa menghabiskan untung. Ini hitungan jujurnya sebelum kamu live.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Harbolnas 2026 runs from 10 to 16 December, and if you sell anything online, your feed is already full of it: countdowns, flash sales, and sellers going live for hours at a time. The noise is not hype. Video commerce — selling through live streams and short videos — recorded 2.6 billion transactions in Indonesia in 2025, up about 90% on the year before, according to the e-Conomy SEA 2025 report by Google, Temasek, and Bain & Company. Indonesia is now Southeast Asia's largest and fastest-growing video-commerce market. The question for a small seller is not whether it works, but whether it works for you — after fees, discounts, and hours."
+      },
+      {
+        "type": "stat",
+        "value": "2.6 billion",
+        "label": "video-commerce transactions in Indonesia in 2025, up about 90% year on year (e-Conomy SEA 2025)"
+      },
+      {
+        "type": "paragraph",
+        "text": "The biggest shopping week of the year shows the scale. Harbolnas 2025 recorded Rp36.4 trillion in transactions, up 17% on 2024, with local products at Rp16.6 trillion (about 45%) and 80% of buyers using a LIVE feature. Harbolnas 2026 runs 10–16 December, and the government has set a target of Rp40 trillion. That is a target, not a result."
+      },
+      {
+        "type": "heading",
+        "text": "Why buyers watch live"
+      },
+      {
+        "type": "paragraph",
+        "text": "A Jakpat survey of 1,714 online shoppers (25 November–3 December 2025) found 92% had watched a live-shopping session and 56% had bought through live in the previous six months. Shopee Live was used by 76% of respondents and TikTok Live by 56%. The reasons are practical: discounts and promos (71%), cheaper prices (66%), and being able to ask the seller directly (65%). Live answers the two questions a photo cannot: is this real, and will it suit me?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Both big platforms have built their live tools around that. On Shopee Live, sellers can run Harga Spesial Live — discounts that exist only during the session — plus live-only vouchers, coin bonuses, and up to three moderators for the cart and comments. Shopee's own strategy page puts the busiest hours at 12.00–14.00 and 19.00–22.00 WIB. TikTok Shop offers LIVE Flash Sale, LIVE Coupons claimable only during the broadcast, and Creator Exclusive Prices. The tools are free to use; the costs sit elsewhere."
+      },
+      {
+        "type": "heading",
+        "text": "The maths before you go live"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the platform's cut. On TikTok Shop, non-Mall stores pay a platform commission of 2.5–10.2% by sub-category, a dynamic commission of 3–8% capped at Rp60,000 per product, a Rp1,250 order-processing fee per shipped order — and the 0.5% Article 22 income tax withheld by the marketplace. The two commissions are charged together, not instead of each other. Rates changed more than once in 2026 — check Seller Center before pricing anything. Micro and small businesses can claim at least a 50% cut on service fees and commissions under Minister Regulation No. 3 of 2026 — but you have to claim it."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then add the promo stack. A live session usually layers a flash-sale price, a live voucher, and free shipping on the same product — and on TikTok Shop, the LIVE Flash Sale price overrides other promos for that product. An analysis of the sector calls the result 'profitless prosperity': busy sessions with thin margins. Cumulative deductions — platform commission, service fees, free shipping, affiliate commission, and the 0.5% tax — can take 10–30% of the selling price, against gross margins of 15–25% for a typical small business. That is an analyst's estimate, not official data — but real cases point the same way: Rojo Bawang, a shallot seller from Kediri, grew monthly turnover from about Rp100 million to about Rp300 million after going all-in on TikTok Live — a media-reported figure, not an audited one — by demonstrating the product transparently every day."
+      },
+      {
+        "type": "callout",
+        "text": "A live session is only a success if the profit per session is positive. Viewers, likes, and even orders are not the score — profit per hour is."
+      },
+      {
+        "type": "heading",
+        "text": "A first live session that does not lose money"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Start with one to three hero products, not your whole catalogue. Price the live deal after all fees, not before.",
+          "Pick a fixed slot — Shopee's busy hours are 12.00–14.00 and 19.00–22.00 WIB — and announce it on every channel you own.",
+          "Run a simple rundown: a 30-second hook, one product demo at a time, questions, then a closing flash sale.",
+          "Record every session's numbers — viewers, clicks, orders, sales, costs, profit — and change one variable at a time.",
+          "Give live traffic a home you own: your website or catalogue with a WhatsApp order button. Viewers who miss the live can still buy, and the customer data stays yours."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Live shopping is Indonesia's fastest-growing way to sell, and Harbolnas week is the cheapest time of the year to learn it — the traffic is already there. But the sellers who last are not the ones with the most viewers. They are the ones who know, to the rupiah, what a live hour costs and what it earns. That clear-eyed setup — pricing, margin, a channel you own — is what our Performance & Growth team helps small brands build."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Harbolnas 2026 berlangsung 10–16 Desember, dan kalau kamu berjualan online, feed-mu sudah penuh: hitung mundur, flash sale, dan penjual yang live berjam-jam. Keramaian itu bukan sekadar hype. Video commerce — jualan lewat live streaming dan video pendek — mencatat 2,6 miliar transaksi di Indonesia pada 2025, naik sekitar 90% dibanding tahun sebelumnya, menurut laporan e-Conomy SEA 2025 dari Google, Temasek, dan Bain & Company. Indonesia kini menjadi pasar video commerce terbesar dan tumbuh paling cepat di Asia Tenggara. Pertanyaan bagi penjual kecil bukan apakah ia bekerja, tapi apakah ia bekerja untukmu — setelah dipotong biaya, diskon, dan jam kerja?"
+      },
+      {
+        "type": "stat",
+        "value": "2,6 miliar",
+        "label": "transaksi video commerce di Indonesia pada 2025, naik sekitar 90% dibanding tahun sebelumnya (e-Conomy SEA 2025)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pekan belanja terbesar tahun ini menunjukkan skalanya. Harbolnas 2025 mencatat transaksi Rp36,4 triliun, naik 17% dari 2024, dengan produk lokal Rp16,6 triliun (sekitar 45%) dan 80% pembeli memakai fitur LIVE. Harbolnas 2026 berlangsung 10–16 Desember, dan pemerintah memasang target Rp40 triliun. Itu target, bukan hasil."
+      },
+      {
+        "type": "heading",
+        "text": "Kenapa pembeli menonton live"
+      },
+      {
+        "type": "paragraph",
+        "text": "Survei Jakpat terhadap 1.714 pembeli online, dilakukan 25 November–3 Desember 2025, menemukan 92% pernah menonton atau mengunjungi sesi live shopping dan 56% pernah membeli lewat live dalam enam bulan terakhir. Shopee Live dipakai 76% responden dan TikTok Live 56%. Alasannya praktis: diskon dan promo (71%), harga lebih murah (66%), dan bisa bertanya langsung ke penjual (65%). Live menjawab dua pertanyaan yang tidak bisa dijawab foto: apakah ini asli, dan apakah ini cocok untuk saya?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kedua platform besar membangun fitur live-nya di sekitar hal itu. Di Shopee Live, penjual bisa menjalankan Harga Spesial Live — diskon yang hanya berlaku selama sesi — ditambah voucher khusus live, bonus koin, dan sampai tiga moderator untuk keranjang dan komentar. Halaman strategi Shopee sendiri menyebut jam tersibuk pukul 12.00–14.00 dan 19.00–22.00 WIB. TikTok Shop menawarkan LIVE Flash Sale, LIVE Coupon yang hanya bisa diklaim selama siaran, dan Creator Exclusive Price. Alatnya gratis dipakai; biayanya ada di tempat lain."
+      },
+      {
+        "type": "heading",
+        "text": "Hitungan sebelum kamu live"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mulai dari potongan platform. Di TikTok Shop, toko non-Mall membayar komisi platform 2,5–10,2% tergantung subkategori, ditambah komisi dinamis 3–8% dengan batas Rp60.000 per produk, ditambah biaya pemrosesan pesanan Rp1.250 per pesanan yang terkirim — dan PPh Pasal 22 sebesar 0,5% yang dipungut marketplace. Kedua komisi itu dipotong bersamaan, bukan salah satu saja. Tarif berubah lebih dari sekali sepanjang 2026 — cek Seller Center sebelum menentukan harga. Usaha mikro dan kecil bisa mengklaim potongan minimal 50% untuk biaya layanan dan komisi berdasarkan Peraturan Menteri UMKM Nomor 3 Tahun 2026 — tapi insentif itu harus diklaim."
+      },
+      {
+        "type": "paragraph",
+        "text": "Lalu tambahkan tumpukan promo. Satu sesi live biasanya menumpuk harga flash sale, voucher live, dan gratis ongkir pada produk yang sama — dan di TikTok Shop, harga LIVE Flash Sale berlaku di atas promo lain untuk produk itu. Sebuah analisis sektor menyebut hasilnya 'profitless prosperity': sesi ramai dengan margin tipis. Potongan kumulatif — komisi platform, biaya layanan, gratis ongkir, komisi afiliasi, dan pajak 0,5% — bisa memakan 10–30% dari harga jual, sementara margin kotor usaha kecil umumnya hanya 15–25%. Itu estimasi analis, bukan data resmi — tapi kasus nyata menunjuk arah yang sama: Rojo Bawang, penjual bawang merah dari Kediri, menaikkan omzet bulanan dari sekitar Rp100 juta menjadi sekitar Rp300 juta setelah fokus di TikTok Live — angka dari liputan media, bukan laporan audit — dengan mendemokan produk secara transparan setiap hari."
+      },
+      {
+        "type": "callout",
+        "text": "Satu sesi live hanya bisa disebut sukses bila untung per sesinya positif. Penonton, like, bahkan jumlah pesanan bukan skornya — untung per jam adalah skornya."
+      },
+      {
+        "type": "heading",
+        "text": "Sesi live pertama yang tidak rugi"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Mulai dengan satu sampai tiga produk andalan, bukan seluruh katalog. Tetapkan harga live setelah semua biaya dihitung, bukan sebelumnya.",
+          "Pilih jam tetap — jam ramai Shopee adalah 12.00–14.00 dan 19.00–22.00 WIB — dan umumkan di semua kanal yang kamu miliki.",
+          "Jalankan rundown sederhana: hook 30 detik, demo satu produk demi satu, tanya jawab, lalu flash sale penutup.",
+          "Catat angka setiap sesi — penonton, klik, pesanan, penjualan, biaya, untung — dan ubah satu variabel dalam satu waktu.",
+          "Beri trafik live rumah yang kamu miliki sendiri: website atau katalog dengan tombol order WhatsApp. Penonton yang ketinggalan live tetap bisa membeli, dan data pelanggan tetap milikmu."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Live shopping adalah cara jualan yang tumbuh paling cepat di Indonesia, dan pekan Harbolnas adalah waktu termurah sepanjang tahun untuk mempelajarinya — trafiknya sudah ada di sana. Tapi penjual yang bertahan bukan yang penontonnya paling banyak. Mereka adalah penjual yang tahu, sampai ke rupiah, berapa biaya satu jam live dan berapa hasilnya. Penyiapan yang jernih seperti itu — harga, margin, kanal yang kamu miliki — adalah hal yang dibantu tim Performance & Growth kami untuk brand kecil."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Marketing"
+    ],
+    "date": "2026-12-08",
+    "readTime": "5 menit baca",
+    "readingMinutes": 4,
+    "author": "Ibrahim",
+    "palette": [
+      "#FF6B4A",
+      "#14213D"
+    ],
+    "sources": [
+      "https://www.marketing-interactive.com/indonesia-s-digital-economy-closes-in-on-us-100b-as-video-commerce-ai-adoption-surge",
+      "https://age.ai.id/en/wawasan/why-indonesians-buy-on-live-shopping-harbolnas-2026",
+      "https://www.winzdigital.id/blog/video-commerce-live-shopping-umkm",
+      "https://rekapin.finance/blog/shopee-live-strategi-voucher-dan-biaya-live-xtra",
+      "https://blog.tiksmart.ai/live-tiktok-shop/",
+      "https://founderplus.id/blog/rojo-bawang-tiktok-live-resign-bank-jadi-juragan/",
+      "https://mahasiswaindonesia.id/jebakan-profitless-prosperity-menyelamatkan-umkm-dari-himpitan-fiskal-dan-komisi-platform/"
+    ]
+  },
+  {
+    "id": "coretax-umkm-siap-lapor-pajak-2027",
+    "slug": "coretax-umkm-siap-lapor-pajak-2027",
+    "photo": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80",
+    "title": "Coretax Is Now the Only Way to File Your Taxes — The Small-Business Checklist Before March 2027",
+    "titleId": "Coretax Kini Satu-satunya Cara Lapor Pajak — Checklist Usaha Kecil Sebelum Maret 2027",
+    "excerpt": "Since January 2026 every annual tax return in Indonesia goes through Coretax — and the first all-Coretax filing season closes 31 March 2027 for individuals. Activation, e-Faktur, and the fines for getting it wrong, in one checklist.",
+    "excerptId": "Sejak Januari 2026 semua SPT Tahunan di Indonesia wajib lewat Coretax — dan musim lapor pertama yang sepenuhnya lewat Coretax tutup 31 Maret 2027 untuk orang pribadi. Aktivasi, e-Faktur, dan denda bila salah, dalam satu checklist.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you run a small business in Indonesia, your tax life changed twice in two years — and the second change is the one that bites in 2027. Coretax, the tax authority's new core system, launched on 1 January 2025, replacing DJP Online, e-Faktur, e-Bupot, e-Nofa, and e-Filing. Since 1 January 2026, every taxpayer files the annual return through Coretax, and in July 2026 the Director General of Taxes confirmed it was the core system in full. The first filing season that runs entirely on Coretax closes on 31 March 2027 for individuals and 30 April 2027 for companies. The work to be ready starts now, not in March."
+      },
+      {
+        "type": "stat",
+        "value": "31 Mar 2027",
+        "label": "individual annual returns, tax year 2026 — 30 April 2027 for companies (UU KUP Art. 3(3))"
+      },
+      {
+        "type": "paragraph",
+        "text": "The most urgent job is the simplest: activate your Coretax account. The tax office's guide lists five steps; the account is free. Open coretaxdjp.pajak.go.id and choose 'Aktivasi Akun Wajib Pajak'. Enter your 16-digit tax number — your national ID number (NIK) for resident individuals, or the old 15-digit number with a '0' in front for companies. Fill in the email and phone number registered with the tax office, verify your identity — individuals take a selfie — and wait for the @pajak.go.id email with your temporary password. Log in, change the password, create a passphrase, then create your Authorisation Code / Electronic Certificate under Portal Saya. That certificate is your electronic signature: without it, you cannot sign a return or an invoice."
+      },
+      {
+        "type": "heading",
+        "text": "What actually moved into Coretax"
+      },
+      {
+        "type": "paragraph",
+        "text": "Almost everything: registration, e-Faktur invoices, withholding slips (e-Bupot), billing codes, monthly and annual returns — even audits, objections, and appeals — now run on one platform. The invoice number (NSFP) is now 17 digits and generated automatically when an invoice is submitted and signed. One rule matters if you issue invoices: an e-Faktur must be approved by the tax office by the 20th of the following month, and an unapproved invoice is not a tax invoice at all (PER-11/PJ/2025, Article 44). A business must register as a VAT collector (PKP) once gross turnover passes Rp4.8 billion (PMK 164/2023 Art. 17)."
+      },
+      {
+        "type": "paragraph",
+        "text": "The rules for correcting a return also changed. Since 1 October 2026, under PER-12/PJ/2026, a corrected return replaces the previous one entirely — the 'replace' scheme — instead of reporting only the difference, as the old 'delta' scheme did. The change applies to corrections filed from 1 October 2026 for tax periods from 2025 onwards. The practical point is simple: check a return before submitting it, because fixing it now means redoing the whole document."
+      },
+      {
+        "type": "heading",
+        "text": "The fines, and the problems the system still has"
+      },
+      {
+        "type": "paragraph",
+        "text": "Late filing is fined under the General Tax Provisions Law (Art. 7(1)), confirmed in PMK 81/2024 (Art. 179): Rp100,000 for an individual's annual return, Rp1,000,000 for a company's, Rp500,000 for a monthly VAT return, Rp100,000 for other monthly returns — plus interest on underpaid tax. The fines are small; the disruption is not. Since launch, the tax office has identified at least 22 reported problems: NIK and tax numbers out of sync, 'Save Invalid' errors on empty required fields or forbidden passphrase characters, and servers slowing near deadlines. On 30 November 2026, approved invoices were reported flipping to 'Saved Invalid'. Coretax was also shut for 12 hours of maintenance on 5–6 December 2026, announced three days earlier (PENG-67/PJ.09/2026)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not count on a waiver. For tax year 2025, fines were waived for individual returns filed by 30 April 2026 and company returns by 31 May 2026, and sanctions are waived in full if an underpaid return is filed by 31 December 2026. Those windows are closed or closing. For tax year 2026, no similar relaxation has been announced — and the first fully-Coretax season is the wrong one to test the normal schedule."
+      },
+      {
+        "type": "callout",
+        "text": "Activate the account this month, while there is no deadline pressure. March is for filing, not for discovering your NIK does not match."
+      },
+      {
+        "type": "heading",
+        "text": "A small-business checklist for December"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Activate your Coretax account and create the Authorisation Code — do it now, not in March.",
+          "Check that your NIK matches your tax number, and your email and phone number match the tax office's records.",
+          "If you issue invoices, confirm your e-Faktur flow and the 20th-of-next-month approval deadline.",
+          "If you still use the 0.5% final income tax, check whether you still qualify for 2027 — our earlier article on PP 20/2026 explains the countdown.",
+          "File early: individual returns are due 31 March 2027, company returns 30 April 2027, and a two-month extension is possible only if you notify the tax office before the deadline."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Coretax is not going away, and it will not get simpler by waiting. The system had a rough first year — errors, downtime, 22 reported problems — but it is now the only door into the tax system. Walk through it in December, when a mistake costs an afternoon, rather than in March, when it costs a fine. That kind of unglamorous preparation — accounts, certificates, and deadlines handled before they hurt — is exactly the work our IT team helps small businesses with."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Kalau kamu menjalankan usaha kecil di Indonesia, kehidupan pajakmu berubah dua kali dalam dua tahun — dan perubahan kedua adalah yang terasa di 2027. Coretax, sistem inti baru Direktorat Jenderal Pajak, diluncurkan pada 1 Januari 2025, menggantikan DJP Online, e-Faktur, e-Bupot, e-Nofa, dan e-Filing. Sejak 1 Januari 2026, semua wajib pajak menyampaikan SPT Tahunan lewat Coretax, dan pada Juli 2026 Direktur Jenderal Pajak mengonfirmasi sistem ini sudah menjadi sistem inti sepenuhnya. Musim lapor pertama yang sepenuhnya berjalan di Coretax tutup pada 31 Maret 2027 untuk orang pribadi dan 30 April 2027 untuk badan. Pekerjaan untuk siap dimulai sekarang, bukan pada bulan Maret."
+      },
+      {
+        "type": "stat",
+        "value": "31 Mar 2027",
+        "label": "SPT Tahunan orang pribadi tahun pajak 2026 — 30 April 2027 untuk badan (UU KUP Pasal 3 ayat 3)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pekerjaan paling mendesak juga yang paling sederhana: aktivasi akun Coretax. Panduan resmi DJP mencantumkan lima langkah; akunnya gratis. Buka coretaxdjp.pajak.go.id dan pilih 'Aktivasi Akun Wajib Pajak'. Masukkan nomor pajak 16 digit — NIK KTP bagi orang pribadi penduduk, atau nomor 15 digit lama dengan tambahan angka '0' di depan bagi badan. Isi email dan nomor HP yang terdaftar di DJP, verifikasi identitas — orang pribadi berswafoto — dan tunggu email @pajak.go.id berisi kata sandi sementara. Masuk, ganti kata sandi, buat passphrase, lalu buat Kode Otorisasi/Sertifikat Elektronik lewat menu Portal Saya. Sertifikat itu adalah tanda tangan elektronikmu: tanpanya, kamu tidak bisa menandatangani SPT atau faktur."
+      },
+      {
+        "type": "heading",
+        "text": "Apa saja yang sebenarnya pindah ke Coretax"
+      },
+      {
+        "type": "paragraph",
+        "text": "Hampir semuanya: pendaftaran, faktur pajak (e-Faktur), bukti potong (e-Bupot), kode billing, SPT Masa dan Tahunan — bahkan pemeriksaan, keberatan, dan banding — kini berjalan di satu platform. Nomor Seri Faktur Pajak (NSFP) kini 17 digit dan dibuat otomatis saat faktur disubmit dan ditandatangani. Satu aturan penting bagi yang menerbitkan faktur: e-Faktur wajib disetujui DJP paling lambat tanggal 20 bulan berikutnya, dan faktur yang tidak disetujui bukan merupakan Faktur Pajak (PER-11/PJ/2025 Pasal 44). Pengusaha wajib lapor untuk dikukuhkan sebagai PKP begitu peredaran bruto melewati Rp4,8 miliar (PMK 164/2023 Pasal 17)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Aturan pembetulan SPT juga berubah. Sejak 1 Oktober 2026, berdasarkan PER-12/PJ/2026, SPT pembetulan menggantikan SPT sebelumnya secara keseluruhan — skema 'replace' — bukan lagi hanya melaporkan selisih seperti skema 'delta' yang lama. Perubahan ini berlaku untuk pembetulan yang disampaikan sejak 1 Oktober 2026 untuk masa pajak 2025 ke atas. Poin praktisnya sederhana: periksa SPT sebelum disubmit, karena memperbaikinya kini berarti mengulang seluruh dokumen."
+      },
+      {
+        "type": "heading",
+        "text": "Denda, dan masalah yang masih ada di sistem"
+      },
+      {
+        "type": "paragraph",
+        "text": "Telat lapor dikenai denda berdasarkan UU KUP (Pasal 7 ayat 1), ditegaskan dalam PMK 81/2024 (Pasal 179): Rp100.000 untuk SPT Tahunan orang pribadi, Rp1.000.000 untuk badan, Rp500.000 untuk SPT Masa PPN, Rp100.000 untuk SPT Masa lainnya — ditambah bunga atas pajak yang kurang dibayar. Dendanya kecil; gangguannya tidak. Sejak peluncuran, DJP mengidentifikasi setidaknya 22 permasalahan yang dilaporkan: NIK dan NPWP tidak sinkron, error 'Save Invalid' saat kolom wajib kosong atau passphrase mengandung karakter terlarang, dan server melambat menjelang tenggat. Pada 30 November 2026, faktur yang sudah berstatus Approved dilaporkan berubah menjadi 'Saved Invalid'. Coretax juga ditutup selama 12 jam untuk pemeliharaan pada 5–6 Desember 2026, yang diumumkan tiga hari sebelumnya (PENG-67/PJ.09/2026)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jangan mengandalkan penghapusan denda. Untuk tahun pajak 2025, denda dihapus bagi SPT orang pribadi yang dilaporkan sampai 30 April 2026 dan SPT badan sampai 31 Mei 2026, dan sanksi dihapus sepenuhnya bila SPT Tahunan kurang bayar disampaikan sampai 31 Desember 2026. Jendela itu sudah tertutup atau segera tertutup. Untuk tahun pajak 2026, belum ada pengumuman relaksasi serupa — dan musim pertama yang sepenuhnya lewat Coretax adalah musim yang salah untuk menguji jadwal normal."
+      },
+      {
+        "type": "callout",
+        "text": "Aktifkan akun bulan ini, selagi tidak ada tekanan tenggat. Bulan Maret untuk melapor, bukan untuk menemukan bahwa NIK-mu tidak cocok."
+      },
+      {
+        "type": "heading",
+        "text": "Checklist usaha kecil untuk Desember"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Aktifkan akun Coretax dan buat Kode Otorisasi — lakukan sekarang, bukan pada bulan Maret.",
+          "Periksa bahwa NIK cocok dengan nomor pajakmu, dan email serta nomor HP cocok dengan data DJP.",
+          "Kalau kamu menerbitkan faktur, pastikan alur e-Fakturmu dan tenggat persetujuan tanggal 20 bulan berikutnya.",
+          "Kalau kamu masih memakai PPh Final 0,5%, cek apakah kamu masih berhak untuk 2027 — artikel kami sebelumnya tentang PP 20/2026 menjelaskan hitung mundurnya.",
+          "Lapor lebih awal: SPT orang pribadi jatuh tempo 31 Maret 2027, SPT badan 30 April 2027, dan perpanjangan dua bulan hanya mungkin bila kamu memberitahu DJP sebelum tenggat."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Coretax tidak akan hilang, dan tidak akan jadi lebih sederhana dengan menunggu. Sistem ini melewati tahun pertama yang berat — error, downtime, 22 masalah yang dilaporkan — tapi kini ia adalah satu-satunya pintu ke sistem pajak. Lewati pintu itu pada bulan Desember, saat kesalahan hanya menghabiskan waktu satu sore, bukan pada bulan Maret, saat ia menghabiskan denda. Persiapan yang tidak glamor seperti itu — akun, sertifikat, dan tenggat yang dibereskan sebelum merugikan — adalah pekerjaan yang dibantu tim IT kami untuk usaha kecil."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Bisnis"
+    ],
+    "date": "2026-12-08",
+    "readTime": "5 menit baca",
+    "readingMinutes": 4,
+    "author": "Ibrahim",
+    "palette": [
+      "#166534",
+      "#D9F99D"
+    ],
+    "sources": [
+      "http://www.pajak.go.id/id/siaran-pers/segera-buat-kode-otorisasi-dan-aktivasi-akun-coretax-siap-lapor-spt-tahunan-tanpa",
+      "https://mediakeuangan.id/detail/345333/coretax-jadi-sistem-wajib-mulai-2026-aktivasi-akun-wajib-pajak-dipercepat",
+      "https://neracia.com/id/faq-pajak-umkm/",
+      "https://iaijakarta.or.id/goodbye-skema-delta-coretax-kini-terapkan-skema-replace-mulai-1-oktober-2026-per-12-pj-2026-2/",
+      "https://www.planetbiz.org/2026/11/persiapan-spt-tahunan-coretax/",
+      "https://www.pajakonline.com/djp-umumkan-coretax-downtime-12-jam-pada-5-6-desember-2026-wajib-pajak-diminta-antisipasi",
+      "https://legalmp.id/artikel/pajak/denda-telat-lapor-spt-besaran-untuk-op-dan-badan/"
+    ]
+  },
+  {
+    "id": "google-business-profile-umkm-ditemukan-di-maps",
+    "slug": "google-business-profile-umkm-ditemukan-di-maps",
+    "photo": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80",
+    "title": "Your Customers Google You Before They Visit — The Free Profile That Puts Your Shop on the Map",
+    "titleId": "Pelangganmu Mencari di Google Sebelum Datang — Profil Gratis yang Menaruh Tokomu di Peta",
+    "excerpt": "84% of consumers searched for a local business online in the last three months, and most decide within 30 minutes. Google Business Profile is free — but an unverified, half-empty profile is nearly invisible. Here is how to set it up properly.",
+    "excerptId": "84% konsumen mencari bisnis lokal secara online dalam tiga bulan terakhir, dan sebagian besar memutuskan dalam 30 menit. Google Business Profile gratis — tapi profil yang belum terverifikasi dan setengah kosong hampir tak terlihat. Ini cara mengaturnya dengan benar.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Before a customer visits your shop, they search for it. In a 2026 BrightLocal survey of 1,227 consumers, 84% searched for a local business online in the previous three months; 75% decided within 30 minutes, 72% considered three businesses or fewer. That search starts on Google for 61% — 52% on Google Search, 9% on Google Maps. The free tool deciding whether your business appears is Google Business Profile — yet only about 35% of small and medium businesses have one."
+      },
+      {
+        "type": "stat",
+        "value": "84%",
+        "label": "searched for a local business online in the last three months; 75% decided within 30 minutes (BrightLocal, 2026)"
+      },
+      {
+        "type": "paragraph",
+        "text": "The behaviour behind the numbers is old and stable. In a 2016 Google study, 76% of nearby smartphone searchers visited the business within a day, and 28% of those searches led to a purchase. Google has also said 46% of all its searches carry local intent — first shared in 2018, still the latest official figure. The numbers are old; the behaviour is not. A business absent from that search does not exist in that moment."
+      },
+      {
+        "type": "heading",
+        "text": "What Google actually ranks"
+      },
+      {
+        "type": "paragraph",
+        "text": "Google lists three factors for local ranking: relevance, distance, and prominence (how well known the business is — links from other sites plus review count). Google states there is no way to request or pay for a better local ranking. What a business controls is the profile: one primary category plus up to nine more, accurate hours, real photos, steady reviews. A 2026 Whitespark survey of 47 local-search experts ranked the primary category the top map-pack factor, with profile signals worth about 32% of ranking weight and reviews about 20%. That is expert opinion, not an experiment — but it matches Google's guidance."
+      },
+      {
+        "type": "paragraph",
+        "text": "Reviews are the part small businesses neglect most and customers weigh most. BrightLocal's 2026 review survey (1,002 adults, 11 February 2026): 97% read local-business reviews; 47% shun businesses with fewer than 20 reviews; 68% require at least four stars; 74% only heed reviews from the last three months. Owners can answer: 89% expect a reply, and 80% favour businesses that reply to all reviews. Photos help too: Google's internal data shows businesses with photos get 42% more direction requests and 35% more website clicks — a historic figure, but the mechanism has not changed — and complete profiles earn seven times more clicks."
+      },
+      {
+        "type": "heading",
+        "text": "Set it up properly — and know what disappeared"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with verification: an unverified profile cannot reply to reviews, and its posts are held back. Google chooses the method: a live phone video — one take, at least 30 seconds, showing the location, signboard, and proof you run the place — a phone or SMS code, email, a live video call, or a postcard (code within 14 days, expires after 30). Review takes up to five working days. Then fill in everything: the real name as on your signboard, address or service area, phone, website, hours, categories, attributes such as parking or Wi-Fi. Photos: JPG or PNG, 10 KB–5 MB, ideally 720×720 pixels; videos up to 30 seconds; posts (Updates, Offers, Events) are archived after six months."
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not plan around features that no longer exist: chat and call history ended 31 July 2024; the public Q&A box left Google Maps at the end of 2025, replaced by an AI 'Ask' button; the free Business Profile website closed in 2024. What is new is AI on both sides: ChatGPT and generative AI for local recommendations jumped from 6% (2025) to 45% (2026), and 82% read AI-generated review summaries. The Local 3-Pack still dominates 'near me' searches (94.6%, BrightEdge, October 2026) — but AI Overviews are appearing too: one Semrush study found them replacing the map pack in 79 of 80 searches in its final round. Treat that as a rollout in progress, not a settled fact."
+      },
+      {
+        "type": "callout",
+        "text": "Your Google profile is your shop window for strangers. A free, complete, verified profile beats a paid ad pointing to a business Google cannot find."
+      },
+      {
+        "type": "heading",
+        "text": "A one-afternoon setup"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Claim or create the profile at business.google.com and verify it — video is Google's recommended method.",
+          "Use your real business name, exactly as on the signboard. Keywords in the name or a virtual-office address can get the profile suspended.",
+          "Add one primary category plus up to nine more, real photos, and correct hours including holidays.",
+          "Ask happy customers for a review, and reply to every review, good or bad, within days. Never buy reviews: against Google's rules, and illegal under a 2024 US Federal Trade Commission rule.",
+          "Post an update or offer monthly, and re-check hours and photos quarterly."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "One honest note: these numbers come from American surveys — BrightLocal, Whitespark, BrightEdge — no comparable Indonesian study was available. The behaviour matches what Indonesian shop owners see daily: customers searching on their phones before they walk in. The profile is free, setup takes an afternoon, and the cost of not having one is invisible — customers who chose the shop that showed up. That practical visibility — being findable at the exact moment a customer decides — is what our Digital Presence team builds for small brands."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Sebelum pelanggan mengunjungi tokomu, mereka mencarinya dulu. Dalam survei BrightLocal 2026 terhadap 1.227 konsumen, 84% mencari bisnis lokal secara online dalam tiga bulan terakhir; 75% memutuskan dalam 30 menit, 72% hanya mempertimbangkan tiga bisnis atau kurang. Google adalah tempat pencarian itu dimulai bagi 61% dari mereka — 52% di Google Search, 9% di Google Maps. Alat gratis yang menentukan apakah bisnismu muncul adalah Google Business Profile — tapi hanya sekitar 35% usaha kecil dan menengah yang memilikinya."
+      },
+      {
+        "type": "stat",
+        "value": "84%",
+        "label": "mencari bisnis lokal secara online dalam tiga bulan terakhir; 75% memutuskan dalam 30 menit (BrightLocal, 2026)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Perilaku di balik angka itu sudah lama dan stabil. Dalam studi Google tahun 2016, 76% pencari smartphone di sekitar lokasi mengunjungi bisnis terkait dalam sehari, dan 28% dari pencarian itu berujung pembelian. Google juga menyebut 46% dari semua pencariannya membawa niat lokal — pertama kali dibagikan pada 2018, masih yang terbaru dari sumber resmi. Angkanya sudah lama; perilakunya tidak. Bisnis yang tidak muncul dalam pencarian itu, pada momen itu, tidak ada."
+      },
+      {
+        "type": "heading",
+        "text": "Apa yang sebenarnya dinilai Google"
+      },
+      {
+        "type": "paragraph",
+        "text": "Google mencantumkan tiga faktor peringkat lokal: relevansi, jarak, dan prominence (seberapa dikenal bisnis itu — tautan dari website lain ditambah jumlah ulasan). Google menyatakan tidak ada cara meminta atau membayar peringkat lokal yang lebih baik. Yang bisa dikendalikan bisnis adalah profilnya: satu kategori utama ditambah sampai sembilan kategori lain, jam buka yang akurat, foto asli, dan aliran ulasan yang berkelanjutan. Survei Whitespark 2026 terhadap 47 pakar SEO lokal menempatkan kategori utama sebagai faktor map-pack terpenting, dengan sinyal profil bernilai sekitar 32% bobot peringkat dan sinyal ulasan sekitar 20%. Itu pendapat pakar, bukan eksperimen — tapi sejalan dengan panduan Google sendiri."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ulasan adalah bagian yang paling sering diabaikan usaha kecil, dan bagian yang paling dipertimbangkan pelanggan. Survei ulasan BrightLocal 2026 (1.002 responden dewasa, 11 Februari 2026): 97% membaca ulasan bisnis lokal; 47% menolak bisnis dengan ulasan kurang dari 20; 68% mensyaratkan minimal empat bintang; 74% hanya memperhatikan ulasan tiga bulan terakhir. Pemilik bisa membalas: 89% berharap ada balasan, dan 80% lebih mungkin memakai bisnis yang membalas semua ulasannya. Foto juga membantu: data internal Google menunjukkan bisnis dengan foto menerima 42% lebih banyak permintaan rute dan 35% lebih banyak klik ke website — angka historis, tapi mekanismenya tidak berubah — dan profil yang lengkap mendapat tujuh kali lebih banyak klik."
+      },
+      {
+        "type": "heading",
+        "text": "Atur dengan benar — dan ketahui apa yang sudah hilang"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mulai dari verifikasi: profil yang belum terverifikasi tidak bisa membalas ulasan, dan postingnya ditahan. Google yang menentukan metodenya: rekaman video live dari HP — satu take, minimal 30 detik, menunjukkan lokasi, papan nama, dan bukti kamu mengelola tempat itu — kode telepon atau SMS, email, panggilan video live, atau kartu pos (kode tiba dalam 14 hari, kedaluwarsa setelah 30 hari). Peninjauan memakan waktu sampai lima hari kerja. Lalu isi semuanya: nama asli seperti di papan nama, alamat atau area layanan, telepon, website, jam buka, kategori, atribut seperti parkir atau Wi-Fi. Foto: JPG atau PNG, 10 KB–5 MB, idealnya 720×720 piksel; video maksimal 30 detik; postingan (Update, Penawaran, Acara) diarsipkan setelah enam bulan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jangan membangun rencana di atas fitur yang sudah tidak ada: chat dan riwayat panggilan berakhir 31 Juli 2024; kotak Q&A publik dihapus dari Google Maps pada akhir 2025, digantikan tombol 'Ask' berbasis AI; website gratis Business Profile ditutup pada 2024. Yang baru adalah AI di kedua sisi: penggunaan ChatGPT dan AI generatif untuk rekomendasi bisnis lokal melonjak dari 6% (2025) menjadi 45% (2026), dan 82% membaca ringkasan ulasan berbasis AI. Local 3-Pack masih mendominasi pencarian 'dekat saya' (94,6%, BrightEdge, Oktober 2026) — tapi AI Overviews juga mulai muncul: satu studi Semrush menemukan AI Overviews menggantikan map pack pada 79 dari 80 pencarian di putaran terakhirnya. Perlakukan itu sebagai rollout yang sedang berjalan, bukan fakta yang sudah final."
+      },
+      {
+        "type": "callout",
+        "text": "Profil Googlemu adalah etalase tokomu bagi orang yang belum pernah melihat tokomu. Profil gratis yang lengkap dan terverifikasi mengalahkan iklan berbayar menuju bisnis yang tidak bisa ditemukan Google."
+      },
+      {
+        "type": "heading",
+        "text": "Pengaturan satu sore"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Klaim atau buat profil di business.google.com dan verifikasi — video adalah metode yang direkomendasikan Google.",
+          "Pakai nama bisnis aslimu, persis seperti di papan nama. Kata kunci di nama atau alamat virtual office bisa membuat profil ditangguhkan.",
+          "Tambahkan satu kategori utama ditambah sampai sembilan kategori lain, foto asli, dan jam buka yang benar termasuk hari libur.",
+          "Minta ulasan dari pelanggan yang puas, dan balas setiap ulasan, baik maupun buruk, dalam hitungan hari. Jangan pernah membeli ulasan: melanggar aturan Google, dan ilegal berdasarkan aturan Federal Trade Commission AS tahun 2024.",
+          "Posting update atau penawaran sebulan sekali, dan periksa lagi jam buka serta fotomu setiap tiga bulan."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Satu catatan jujur: angka-angka ini berasal dari survei Amerika — BrightLocal, Whitespark, BrightEdge — tidak ada studi Indonesia yang sebanding. Perilakunya sama dengan yang dilihat pemilik toko Indonesia setiap hari: pelanggan mencari lewat HP sebelum mereka datang. Profilnya gratis, pengaturannya butuh satu sore, dan biaya karena tidak memilikinya tidak terlihat — pelanggan yang memilih toko yang memang muncul. Visibilitas praktis seperti itu — bisa ditemukan tepat pada momen pelanggan memutuskan — adalah hal yang dibangun tim Digital Presence kami untuk brand kecil."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "IT"
+    ],
+    "date": "2026-12-08",
+    "readTime": "5 menit baca",
+    "readingMinutes": 4,
+    "author": "Ibrahim",
+    "palette": [
+      "#DBEAFE",
+      "#1D4ED8"
+    ],
+    "sources": [
+      "https://www.brightlocal.com/research/consumer-search-behavior-speed/",
+      "https://www.brightlocal.com/research/local-consumer-review-survey/",
+      "https://support.google.com/business/answer/7091",
+      "https://www.brightedge.com/node/3317?page=1",
+      "https://eyetoad.com/blog/google-business-profile-changes-2026/",
+      "https://tolodora.com/blog/local-seo-statistics"
+    ]
+  },
+  {
+    "id": "koperasi-desa-merah-putih-umkm",
+    "slug": "koperasi-desa-merah-putih-umkm",
+    "photo": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200&q=80",
+    "title": "80,000 Village Cooperatives Just Opened Near Your Customers — Opportunity or Threat for Small Shops?",
+    "titleId": "80.000 Koperasi Desa Dibangun, Baru 7.000 yang Jalan — Peluang atau Ancaman buat UMKM?",
+    "excerpt": "The government has set up 80,000 Merah Putih village cooperatives with loans of up to Rp3 billion each. Here is what they actually sell, who they help, and what small shops should do before one opens next door.",
+    "excerptId": "Pemerintah membangun 80.000 Koperasi Desa Merah Putih dengan pinjaman sampai Rp3 miliar per koperasi. Ini yang sebenarnya mereka jual, siapa yang dibantu, dan apa yang harus dilakukan toko kecil sebelum satu buka di sebelahmu.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "On 21 July 2025, President Prabowo Subianto launched 80,000 Merah Putih village cooperatives in Klaten, Central Java — one for nearly every village and urban ward in Indonesia. Backed by Presidential Instruction No. 9 of 2025, it is one of the government's flagship economic policies. If you run a small shop, a warung, or a supply business outside the big cities, a new neighbour is moving in — with state-backed funding behind it. The question is whether that neighbour becomes your best customer or your toughest competitor."
+      },
+      {
+        "type": "stat",
+        "value": "7,000 of 30,000",
+        "label": "village cooperatives built vs actually operating, 4 December 2026 (Ministry of Cooperatives)"
+      },
+      {
+        "type": "paragraph",
+        "text": "So what does a Kopdes actually do? Each cooperative is built around seven mandatory outlets: a sembako (daily goods) store, a village pharmacy, a village clinic, a cooperative office, a savings-and-loans unit, a cold storage facility, and a logistics outlet. Villages can add more — LPG 3 kg agents, fertiliser agents, warehouses, bill-payment services. In short, a one-stop village trading hub."
+      },
+      {
+        "type": "heading",
+        "text": "Not a grant: a Rp3 billion loan"
+      },
+      {
+        "type": "paragraph",
+        "text": "The money is not a handout. Under Finance Minister Regulation (PMK) No. 49 of 2025, each cooperative can borrow up to Rp3 billion at 6% a year, for up to 72 months, with a six-to-eight-month grace period. At most Rp500 million may be spent on operations; the rest is for capital goods. The funds come from the state budget surplus placed in state-owned Himbara banks, with village funds and regional transfers as the guarantee — if a cooperative fails to repay, the money can be intercepted from those transfers. That matters: every cooperative starts life with debt that must be repaid, which shapes how aggressively it trades."
+      },
+      {
+        "type": "paragraph",
+        "text": "The rollout is big but uneven. By early December 2026, 83,359 cooperatives had legal-entity status and 62,024 held a business identification number (NIB). As of 1 December 2026, 5,611 were officially distributing subsidised LPG 3 kg cylinders, with around 431,375 delivered. Simkopdes transactions reached Rp56.57 billion by 9 July 2026 — already five months old, so treat it as an early snapshot, not today's total. The gap between buildings and business is the real story: roughly 30,000 units have been built, but only about 7,000 are operating."
+      },
+      {
+        "type": "heading",
+        "text": "The opportunity: a new buyer and a shorter supply chain"
+      },
+      {
+        "type": "paragraph",
+        "text": "For small producers, the cooperative can be a genuine opportunity. The Finance Ministry calls the programme an “accelerator, consolidator, and aggregator” for MSMEs, meant to shorten supply chains and cut out middlemen. The Cooperatives Minister has also pushed cooperatives to market local products. If you grow, make, or distribute something your village needs, the cooperative is a bulk buyer with money to spend — under political pressure to stock local goods. Offering to supply it, with clear prices and reliable delivery, is the most direct way to turn the programme into income."
+      },
+      {
+        "type": "heading",
+        "text": "The warning: when the cooperative becomes your competitor"
+      },
+      {
+        "type": "paragraph",
+        "text": "The risk is equally real. In July 2026, House Commission VI member Darmadi Durianto warned a Kopdes could “kill” neighbourhood warungs if it acts as a direct retailer; in his view, it should be a wholesaler or semi-wholesaler distributing goods to small traders. But the implementing rules do not yet clearly say whether a cooperative is a retailer or a wholesaler. The competition authority is already watching: on 30 November–1 December 2026, the KPPU inspected cooperatives in Surabaya and Jember and found four problems — managers and administrators working separately, state-owned operator Agrinas not coordinating with cooperative management, no coordination with local government on training, and residents worried the cooperative sells the same goods as nearby small businesses."
+      },
+      {
+        "type": "callout",
+        "text": "The honest picture: the programme's own rules say the cooperative should strengthen small traders, not replace them — but they do not yet define whether a Kopdes is a retailer or a wholesaler. Until they do, the risk is real."
+      },
+      {
+        "type": "heading",
+        "text": "What a small business should do this month"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Find out whether a Kopdes operates in your village or ward, and what it sells — ask at the village office or the cooperative itself.",
+          "If you produce local goods, offer to supply the cooperative. It needs local products and is being pushed to market them.",
+          "Do not panic on prices: only about 7,000 of the 30,000 built units are operating, and the target of 10,000 by end-2026 is a plan, not a result.",
+          "Keep your edge — flexible credit, delivery, personal service, and products the cooperative does not stock.",
+          "If a cooperative starts selling exactly what you sell at prices you cannot match, document it and raise it through your local business association — the KPPU is already examining this programme."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The Merah Putih cooperative is neither a guaranteed goldmine nor a certain disaster. It is a Rp3-billion-per-village bet, decided by how each unit is run — as a buyer and distributor that lifts local traders, or as a subsidised retailer that undercuts them. Small businesses that prepare for both, treating the cooperative as a potential customer as well as a potential competitor, will be ready either way. That kind of positioning is exactly what our Creative Solutions and Digital Presence teams help brands with."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Pada 21 Juli 2025, Presiden Prabowo Subianto meluncurkan 80.000 Koperasi Desa/Kelurahan Merah Putih di Klaten, Jawa Tengah — satu untuk hampir setiap desa dan kelurahan di Indonesia. Program ini, yang berpayung Instruksi Presiden Nomor 9 Tahun 2025, adalah salah satu kebijakan ekonomi utama pemerintah. Kalau kamu menjalankan toko kecil, warung, atau usaha distribusi di luar kota besar, tetangga baru sedang pindah ke dekatmu — dengan dana yang didukung negara di belakangnya. Pertanyaannya: apakah tetangga itu menjadi pelanggan terbaikmu atau pesaing terberatmu?"
+      },
+      {
+        "type": "stat",
+        "value": "7.000 dari 30.000",
+        "label": "koperasi desa yang dibangun vs yang benar-benar beroperasi, per 4 Desember 2026 (Kementerian Koperasi)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Jadi, apa sebenarnya yang dilakukan Kopdes? Setiap koperasi dirancang dengan tujuh gerai wajib: gerai sembako, apotek desa, klinik desa, kantor koperasi, unit usaha simpan pinjam, gerai cold storage, dan gerai logistik. Desa bisa menambah gerai sesuai potensi setempat — antara lain agen LPG 3 kg, agen pupuk, gudang, dan layanan pembayaran tagihan. Dengan kata lain, koperasi ini dimaksudkan menjadi pusat perdagangan desa serba ada."
+      },
+      {
+        "type": "heading",
+        "text": "Bukan hibah: pinjaman Rp3 miliar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Dananya bukan bantuan cuma-cuma. Berdasarkan Peraturan Menteri Keuangan (PMK) Nomor 49 Tahun 2025, setiap koperasi bisa meminjam sampai Rp3 miliar dengan bunga 6% per tahun, tenor maksimal 72 bulan, dan masa tenggang enam sampai delapan bulan. Maksimal Rp500 juta dari plafon boleh dipakai untuk belanja operasional; sisanya untuk barang modal. Dana berasal dari Saldo Anggaran Lebih (SAL) APBN yang ditempatkan di bank-bank Himbara, dan Dana Desa serta transfer daerah menjadi jaminan — bila koperasi gagal membayar, dananya bisa dipotong dari transfer tersebut. Struktur ini penting: setiap koperasi memulai hidupnya dengan utang yang wajib dicicil, dan itu menentukan seberapa agresif ia akan berdagang."
+      },
+      {
+        "type": "paragraph",
+        "text": "Penyebarannya besar tapi tidak merata. Per awal Desember 2026, sebanyak 83.359 koperasi sudah berbadan hukum dan 62.024 sudah memiliki Nomor Induk Berusaha (NIB). Per 1 Desember 2026, sebanyak 5.611 koperasi resmi menjadi penyalur LPG 3 kg bersubsidi, dengan realisasi distribusi sekitar 431.375 tabung. Transaksi yang tercatat di sistem Simkopdes Kementerian Koperasi mencapai Rp56,57 miliar per 9 Juli 2026 — angka yang sudah berumur lima bulan, jadi perlakukan sebagai gambaran awal, bukan total hari ini. Kesenjangan antara bangunan dan usaha adalah cerita sebenarnya: sekitar 30.000 unit sudah dibangun secara fisik, tapi baru sekitar 7.000 yang beroperasi."
+      },
+      {
+        "type": "heading",
+        "text": "Peluangnya: pembeli baru dan rantai pasok yang lebih pendek"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bagi produsen kecil, koperasi bisa menjadi peluang nyata. Kementerian Keuangan mencantumkan program ini sebagai “akselerator, konsolidator, dan agregator” UMKM, dan janji resminya adalah memotong rantai pasok serta menekan tengkulak. Menteri Koperasi juga mendorong koperasi menjadi jalur pemasaran produk lokal. Kalau kamu menanam, membuat, atau mendistribusikan sesuatu yang dibutuhkan desamu, koperasi adalah pembeli grosir yang punya uang untuk dibelanjakan — dan ia sedang ditekan secara politik untuk memasarkan produk lokal. Menawarkan pasokan dengan harga jelas dan pengiriman yang bisa diandalkan adalah cara paling langsung mengubah program ini menjadi penghasilan."
+      },
+      {
+        "type": "heading",
+        "text": "Peringatannya: saat koperasi menjadi pesaingmu"
+      },
+      {
+        "type": "paragraph",
+        "text": "Risikonya sama nyata. Pada Juli 2026, anggota Komisi VI DPR Darmadi Durianto memperingatkan Kopdes bisa “membunuh” warung kelontong bila berfungsi sebagai pengecer langsung ke masyarakat; menurutnya koperasi semestinya menjadi pedagang besar atau semi-grosir yang mendistribusikan barang ke pelaku kecil. Masalahnya, aturan turunan saat ini belum tegas mengatur apakah koperasi itu pengecer atau pedagang besar. Otoritas persaingan usaha sudah mengawasi: pada 30 November–1 Desember 2026, KPPU meninjau koperasi di Surabaya dan Jember dan menemukan empat masalah — manajer dan pengurus berjalan sendiri-sendiri, operator BUMN Agrinas belum berkoordinasi dengan pengurus koperasi, belum ada koordinasi dengan pemda soal pelatihan, dan kegelisahan warga karena gerai menjual barang yang sama dengan usaha kecil di sekitarnya."
+      },
+      {
+        "type": "callout",
+        "text": "Gambaran jujurnya: aturan program sendiri menyebut koperasi harus memperkuat pedagang kecil, bukan menggantikannya — tapi aturan itu belum tegas mendefinisikan apakah Kopdes adalah pengecer atau pedagang besar. Sampai ada kejelasan, risikonya nyata, dan toko kecil berhak mengawasinya dengan saksama."
+      },
+      {
+        "type": "heading",
+        "text": "Yang harus dilakukan usaha kecil bulan ini"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cari tahu apakah Kopdes sudah beroperasi di desa atau kelurahanmu, dan apa yang dijualnya — tanyakan ke kantor desa atau ke koperasi itu sendiri.",
+          "Kalau kamu memproduksi barang lokal, tawarkan pasokan ke koperasi. Ia membutuhkan produk lokal dan sedang didorong untuk memasarkannya.",
+          "Jangan panik soal harga: baru sekitar 7.000 dari 30.000 unit yang dibangun yang beroperasi, dan target 10.000 beroperasi pada akhir 2026 adalah rencana, bukan hasil.",
+          "Pertahankan keunggulanmu — kredit yang fleksibel, layanan antar, pelayanan personal, dan produk yang tidak dijual koperasi.",
+          "Bila koperasi mulai menjual persis barang yang kamu jual dengan harga yang tidak bisa kamu imbangi, dokumentasikan dan sampaikan lewat asosiasi usaha setempat. KPPU sudah memeriksa program ini."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Koperasi Merah Putih bukan tambang emas yang pasti, juga bukan bencana yang pasti. Ia adalah taruhan Rp3 miliar per desa yang hasilnya ditentukan oleh cara setiap unit dijalankan — sebagai pembeli dan distributor yang mengangkat pedagang lokal, atau sebagai pengecer bersubsidi yang menekan mereka. Usaha kecil yang bersiap untuk kedua versi itu, dan memperlakukan koperasi sebagai calon pelanggan sekaligus calon pesaing, akan siap apa pun yang terjadi. Penentuan posisi seperti itu — tahu di mana posisimu berdiri sebelum pasar bergerak — adalah hal yang dibantu tim Creative Solutions dan Digital Presence kami untuk brand."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Bisnis"
+    ],
+    "date": "2026-12-07",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#F2C14E",
+      "#9B2226"
+    ],
+    "sources": [
+      "https://djpb.kemenkeu.go.id/kppn/tanjungredeb/id/data-publikasi/artikel/3250-dukungan-apbn-untuk-koperasi-desa-merah-putih.html",
+      "https://apgtimes.com/30000-kopdes-merah-putih-dibangun-7000-beroperasi/",
+      "https://majalahnurani.com/2026/12/05/kppu-tinjau-kopdes-merah-putih-temukan-4-masalah/",
+      "https://emedia.dpr.go.id/en/news/2026/07/14/darmadi-koperasi-merah-putih-berpotensi-bunuh-warung-bila-salah-fungsi",
+      "https://lazismukalteng.id/5-661-kopdes-merah-putih-sudah-jual-lpg-3-kg/"
+    ]
+  },
+  {
+    "id": "payment-gateway-qris-umkm",
+    "slug": "payment-gateway-qris-umkm",
+    "photo": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80",
+    "title": "QRIS Costs 0% on Small Payments — So Why Are Small Shops Still Overpaying to Get Paid?",
+    "titleId": "QRIS 0% untuk Transaksi Kecil — Kenapa Toko Kecil Masih Bayar Mahal untuk Dibayar?",
+    "excerpt": "Bank Indonesia charges 0% MDR on small QRIS payments, yet many small shops pay 0.7% plus hidden fees through a gateway. Here is when to use QRIS directly, when a gateway is worth it, and the fees to check before you sign up.",
+    "excerptId": "Bank Indonesia mengenakan MDR 0% untuk pembayaran QRIS kecil, tapi banyak toko kecil membayar 0,7% plus biaya tersembunyi lewat payment gateway. Ini kapan QRIS langsung cukup, kapan gateway sepadan, dan biaya yang harus dicek sebelum daftar.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Walk into almost any small shop in Indonesia today and you will see the same black-and-white square by the till: a QRIS code. By the first half of 2026, QRIS had 44.86 million merchants — 96.68% of them MSMEs. Digital payment is no longer a big-city habit; it is how small business gets paid. But many small shops pay more than they need to, because the cheapest way to accept QRIS and the most convenient way are not the same thing."
+      },
+      {
+        "type": "stat",
+        "value": "0%",
+        "label": "MDR on QRIS payments up to Rp500,000 for micro businesses — up to Rp100,000 for larger businesses since 1 October 2026 (Bank Indonesia)"
+      },
+      {
+        "type": "paragraph",
+        "text": "QRIS is Bank Indonesia's national QR payment standard: one code payable from any bank app or e-wallet. Launched on 17 August 2019, it caps a single transaction at Rp10 million. The merchant discount rate (MDR) is paid by the merchant, and the law forbids passing it to the customer (Bank Indonesia Regulation No. 23/6/PBI/2021). For micro businesses, payments up to Rp500,000 cost nothing; above that, 0.3%. For small, medium, and large businesses, payments up to Rp100,000 have been free since 1 October 2026; above that, 0.7%."
+      },
+      {
+        "type": "heading",
+        "text": "When direct QRIS is enough"
+      },
+      {
+        "type": "paragraph",
+        "text": "For a shop that sells face to face, direct QRIS is usually all you need. Register through a licensed payment service provider — your bank's app or an e-wallet — not through Bank Indonesia itself. Registration is free; you generally need an ID card, business details, and a bank account in your own name. Choose a static code (one printed code for all payments) or a dynamic code (unique per transaction). For a micro offline shop, this is the cheapest way to accept digital money: 0% on the small payments filling most of a warung's day."
+      },
+      {
+        "type": "paragraph",
+        "text": "The scale shows why this matters. In the first half of 2026, QRIS processed 12.55 billion transactions worth Rp600.69 trillion — roughly double a year earlier. January 2026 alone: 1.83 billion transactions, 59.98 million users, 43.06 million merchants. Your customers already pay this way; the only question is how much of each sale you keep."
+      },
+      {
+        "type": "heading",
+        "text": "When a payment gateway earns its fee"
+      },
+      {
+        "type": "paragraph",
+        "text": "A payment gateway — Midtrans, DOKU, Duitku, Xendit — bundles many payment methods into one integration for your website or app: virtual accounts, e-wallets, cards, retail outlets, plus a dashboard and settlement. Their published rates, checked on 7 December 2026, look similar at a glance: QRIS 0.7% everywhere; virtual accounts around Rp4,000 at Midtrans and DOKU, Rp1,500–Rp5,000 at Duitku depending on the bank; credit cards 2.8–2.9% plus about Rp2,000. None charges a setup or monthly fee for the basic service — you pay per successful transaction."
+      },
+      {
+        "type": "paragraph",
+        "text": "The trap is in the fees missing from the headline rate. Since 1 October 2026, Xendit adds a Rp4,000 processing fee to every transaction attempt — including failed ones and refunds. A Rp50,000 QRIS payment through Xendit therefore costs Rp4,350, or 8.7% of the sale, not the Rp350 the 0.7% suggests. Xendit also charges USD 25 per card chargeback and USD 15 for local methods, whatever the outcome, plus a USD 50 monthly minimum. These are real, published terms — and they punish the small-ticket sales a small shop lives on."
+      },
+      {
+        "type": "heading",
+        "text": "Check before you sign up"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Is there a fixed fee on top of the percentage? Xendit's Rp4,000 turns small tickets expensive.",
+          "Are prices quoted before or after VAT? Midtrans and DOKU quote before VAT (except QRIS, GoPay, ShopeePay); Duitku's already include VAT.",
+          "How fast is settlement? DOKU settles the next day, Duitku in under an hour in working hours, Midtrans funds in around three working days, per its help documentation.",
+          "What happens on refunds and chargebacks — and who pays? Duitku does not handle refunds; the merchant arranges them.",
+          "Is registration even open? Tripay has closed new registrations since 1 November 2026, so do not build plans around it."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Rule of thumb: for sales under Rp500,000, direct QRIS through your bank app is almost always cheapest. A gateway pays off when you sell online and need virtual accounts, e-wallets, and cards in one place — and only after you have done the maths on your average order."
+      },
+      {
+        "type": "heading",
+        "text": "A simple setup for a small shop"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep it simple. First, get direct QRIS from your bank or e-wallet for offline sales — free to register, free on small payments. Second, if you sell online, add one gateway and compare providers on your real average order, not their headline rate. Third, re-check fees every quarter: they move. Bank Indonesia changed the MDR tiers on 1 October 2026, and Xendit changed its pricing the same day."
+      },
+      {
+        "type": "paragraph",
+        "text": "Digital payment is no longer optional — 12.55 billion QRIS transactions in half a year says your customers have already decided. The choice left is not whether to accept it, but how much you pay to accept it. Getting that right is worth a few hundred thousand rupiah a month for a small shop — margin worth keeping. It is the kind of practical setup our Performance & Growth team helps small brands with: payment flows that do not quietly eat the profit."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Masuk ke hampir semua toko kecil di Indonesia hari ini, dan kamu akan melihat kotak hitam-putih yang sama di dekat kasir: kode QRIS. Per semester pertama 2026, QRIS sudah punya 44,86 juta merchant — dan 96,68% di antaranya adalah UMKM. Pembayaran digital bukan lagi kebiasaan kota besar; inilah cara usaha kecil dibayar. Tapi banyak toko kecil membayar lebih dari yang seharusnya, karena cara termurah menerima QRIS dan cara paling praktis ternyata bukan hal yang sama."
+      },
+      {
+        "type": "stat",
+        "value": "0%",
+        "label": "MDR untuk pembayaran QRIS sampai Rp500.000 bagi usaha mikro — dan sampai Rp100.000 bagi usaha kecil, menengah, dan besar sejak 1 Oktober 2026 (Bank Indonesia)"
+      },
+      {
+        "type": "paragraph",
+        "text": "QRIS adalah standar kode QR pembayaran nasional dari Bank Indonesia: satu kode yang bisa dibayar dari aplikasi bank atau e-wallet apa pun. QRIS diluncurkan pada 17 Agustus 2019, dan satu transaksi dibatasi maksimal Rp10 juta. Merchant discount rate (MDR) — biaya yang dipotong dari setiap pembayaran — ditanggung merchant, dan hukum melarang membebankannya ke konsumen (Peraturan Bank Indonesia No. 23/6/PBI/2021). Bagi usaha mikro, pembayaran sampai Rp500.000 tidak dikenakan biaya; di atas itu tarifnya 0,3%. Bagi usaha kecil, menengah, dan besar, pembayaran sampai Rp100.000 gratis sejak 1 Oktober 2026, dan di atas itu tarifnya 0,7%."
+      },
+      {
+        "type": "heading",
+        "text": "Kapan QRIS langsung sudah cukup"
+      },
+      {
+        "type": "paragraph",
+        "text": "Untuk toko yang berjualan tatap muka, QRIS langsung biasanya sudah cukup. Kamu mendaftar lewat penyedia jasa pembayaran berizin — aplikasi bankmu atau e-wallet — bukan lewat Bank Indonesia langsung. Pendaftaran gratis; umumnya kamu butuh KTP, data usaha, dan rekening bank atas nama sendiri. Kamu bisa memilih kode statis (satu kode cetak untuk semua pembayaran) atau kode dinamis (kode unik per transaksi). Bagi toko offline mikro, inilah cara termurah menerima uang digital: 0% untuk pembayaran kecil yang mengisi sebagian besar hari sebuah warung."
+      },
+      {
+        "type": "paragraph",
+        "text": "Skalanya menjelaskan kenapa hal ini penting. Pada semester pertama 2026, QRIS memproses 12,55 miliar transaksi senilai Rp600,69 triliun — kira-kira dua kali lipat periode yang sama tahun sebelumnya. Pada Januari 2026 saja ada 1,83 miliar transaksi, 59,98 juta pengguna, dan 43,06 juta merchant. Pelangganmu sudah membayar dengan cara ini; satu-satunya pertanyaan adalah berapa banyak dari setiap penjualan yang kamu simpan."
+      },
+      {
+        "type": "heading",
+        "text": "Kapan payment gateway sepadan dengan biayanya"
+      },
+      {
+        "type": "paragraph",
+        "text": "Payment gateway — Midtrans, DOKU, Duitku, Xendit — menggabungkan banyak metode pembayaran dalam satu integrasi untuk website atau aplikasimu: virtual account, e-wallet, kartu, dan gerai retail, plus dasbor dan pencairan dana. Tarif resmi mereka, dicek pada 7 Desember 2026, sekilas terlihat mirip: QRIS 0,7% di semua tempat; virtual account sekitar Rp4.000 per transaksi di Midtrans dan DOKU, Rp1.500–Rp5.000 di Duitku tergantung bank; kartu kredit 2,8–2,9% plus sekitar Rp2.000. Tidak ada yang mengenakan biaya setup atau bulanan untuk layanan dasar — kamu membayar per transaksi yang berhasil."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jebakannya ada pada biaya yang tidak tertulis di tarif utama. Sejak 1 Oktober 2026, Xendit menambahkan biaya pemrosesan Rp4.000 untuk setiap percobaan transaksi — termasuk yang gagal dan refund. Pembayaran QRIS Rp50.000 lewat Xendit karena itu biayanya Rp4.350, atau 8,7% dari penjualan, bukan Rp350 seperti yang disarankan angka 0,7%. Xendit juga mengenakan USD 25 per sengketa kartu dan USD 15 untuk metode pembayaran lokal, apa pun hasilnya, serta minimum bulanan USD 50. Ini ketentuan resmi yang dipublikasikan — dan mereka menghukum tepat penjualan bertiket kecil yang menjadi nafkah toko kecil."
+      },
+      {
+        "type": "heading",
+        "text": "Cek sebelum mendaftar"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Apakah ada biaya tetap di atas persentase? Biaya Rp4.000 Xendit membuat tiket kecil jadi mahal.",
+          "Apakah harga dikutip sebelum atau sesudah PPN? Midtrans dan DOKU mengutip sebelum PPN (kecuali QRIS, GoPay, dan ShopeePay); harga Duitku sudah termasuk PPN.",
+          "Seberapa cepat pencairan dana? DOKU mencairkan keesokan harinya, Duitku kurang dari satu jam pada jam kerja, sementara dana Midtrans butuh sekitar tiga hari kerja untuk ditarik, menurut dokumentasi bantuannya.",
+          "Bagaimana soal refund dan chargeback — dan siapa yang membayar? Duitku, misalnya, tidak menyediakan refund; merchant yang mengurusnya sendiri.",
+          "Apakah pendaftaran masih dibuka? Tripay menutup pendaftaran pengguna baru sejak 1 November 2026, jadi jangan membangun rencana di atasnya."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Patokan sederhana: untuk penjualan di bawah Rp500.000, QRIS langsung lewat aplikasi bank hampir selalu paling murah. Gateway sepadan saat kamu berjualan online dan butuh virtual account, e-wallet, dan kartu dalam satu tempat — dan hanya setelah kamu menghitungnya berdasarkan nilai rata-rata pesananmu."
+      },
+      {
+        "type": "heading",
+        "text": "Susunan sederhana untuk toko kecil"
+      },
+      {
+        "type": "paragraph",
+        "text": "Buat sesederhana mungkin. Pertama, ambil QRIS langsung dari bank atau e-wallet untuk penjualan offline — pendaftarannya gratis dan tidak ada biaya untuk pembayaran kecil. Kedua, kalau kamu berjualan online, tambahkan satu gateway ke websitemu dan bandingkan penyedia berdasarkan nilai rata-rata pesananmu yang sebenarnya, bukan tarif utama mereka. Ketiga, periksa lagi biayanya setiap tiga bulan: tarif berubah. Bank Indonesia mengubah jenjang MDR pada 1 Oktober 2026, dan Xendit mengubah harganya pada hari yang sama."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pembayaran digital bukan lagi pilihan — 12,55 miliar transaksi QRIS dalam setengah tahun menunjukkan pelangganmu sudah memutuskan. Pilihan yang tersisa bukan apakah menerimanya, tapi berapa biaya yang kamu bayar untuk menerimanya. Memilih dengan benar bernilai beberapa ratus ribu rupiah per bulan bagi toko kecil — dan itu margin yang layak dipertahankan. Ini juga jenis pengaturan praktis yang dibantu tim Performance & Growth kami untuk brand kecil: alur pembayaran yang tidak diam-diam menggerus keuntungan."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "IT"
+    ],
+    "date": "2026-12-07",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#D6E9FF",
+      "#1B4F72"
+    ],
+    "sources": [
+      "https://www.bi.go.id/id/publikasi/ruang-media/cerita-bi/Pages/mdr-qris.aspx",
+      "https://midtrans.com/pricing",
+      "https://www.doku.com/en-us/blog/pahami-peluang-pertumbuhan-bisnis-dengan-doku-payment-gateway",
+      "https://duitku.com/harga",
+      "https://periskop.id/ekonomi/20260806/semester-i-2026-volume-transaksi-qris-tembus-1255-miliar-dekati-target-2026"
+    ]
+  },
+  {
+    "id": "website-lambat-pelanggan-kabur",
+    "slug": "website-lambat-pelanggan-kabur",
+    "photo": "https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=1600&q=80",
+    "title": "Your Website Has 3 Seconds Before Customers Leave — The Speed Test Every Small Business Should Run Today",
+    "titleId": "Website Lambat = Pelanggan Kabur: Tes Kecepatan 3 Detik yang Wajib Dicoba Setiap UMKM",
+    "excerpt": "In a country where 98.7% of internet users go online by phone, a slow website is a closed shop. Here is what the data really says, how to test your site free, and the cheapest fixes first.",
+    "excerptId": "Di negara tempat 98,7% pengguna internet online lewat HP, website lambat sama dengan toko tutup. Ini kata data sebenarnya, cara mengetes situsmu gratis, dan perbaikan termurah yang harus didahulukan.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Indonesia had 230 million internet users at the end of 2025, and 98.7% of them go online by phone — the highest mobile share in the world. That means your business website is almost always opened on a phone, often on a slow connection, by someone who has never visited you before. If that page does not appear quickly, there is no second chance: the visitor is gone before your photos, prices, or WhatsApp button ever load."
+      },
+      {
+        "type": "stat",
+        "value": "53%",
+        "label": "of mobile visits abandoned when a page takes more than 3 seconds to load (Google, 2016 — a decade old, but the pattern has only sharpened since)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Google's own research makes the cost concrete. The probability of a visitor leaving rises 32% when load time goes from one second to three, 90% at five seconds, and 123% at ten (Google/SOASTA, 2017). A 2022 Portent study of more than 100 million page views found e-commerce sites converting at 3.05% when pages loaded in one second — falling to 1.68% at two seconds and 1.12% at three. Every second is not an abstract delay; it is orders that never happen."
+      },
+      {
+        "type": "heading",
+        "text": "What “fast” actually means in 2026"
+      },
+      {
+        "type": "paragraph",
+        "text": "Google's standard is the Core Web Vitals: Largest Contentful Paint (how fast the main content appears) within 2.5 seconds, Interaction to Next Paint (how fast the page responds to a tap) within 200 milliseconds, and Cumulative Layout Shift (how much the page jumps around while loading) under 0.1. A page passes only if it meets all three for 75% of real visits, measured separately on mobile and desktop. As of July 2025, only 48% of websites passed all three on mobile (HTTP Archive). If your site is among the other half, you are not unusual — but you are losing visitors to the half that is faster."
+      },
+      {
+        "type": "paragraph",
+        "text": "The upside is just as measurable. Deloitte's “Milliseconds Make Millions” study (2020, for Google) found that shaving 0.1 seconds off load time was associated with 8.4% higher retail conversion and 9.2% higher average order value. Be careful with that number: it is an observational study of 37 large brands, not a promise for any single small shop. Treat it as direction, not a guarantee — but the direction is clear and it points the same way in every study."
+      },
+      {
+        "type": "heading",
+        "text": "Why small-business sites are slow"
+      },
+      {
+        "type": "paragraph",
+        "text": "The median mobile homepage weighs 2.56 MB, and images are the biggest slice at 911 KB, followed by JavaScript at 632 KB (HTTP Archive Web Almanac 2025, July 2025 data). That is the usual story of a small-business site: a hero photo uploaded straight from a phone camera, a slider, a chat widget, a map, an Instagram feed, and three plugins nobody remembers installing — each one adding weight. The cheapest fix is also the most effective: Google's own data shows WebP images are 25–34% smaller than JPEG at the same visual quality, and simply compressing images before upload can cut a page's weight in half."
+      },
+      {
+        "type": "heading",
+        "text": "Five fixes, cheapest first"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Compress images before uploading, and use WebP — the single biggest win for most small sites.",
+          "Delete plugins, widgets, and chat pop-ups you do not use. Each one adds JavaScript.",
+          "Turn on caching, and use a CDN if your host offers one.",
+          "Check your hosting: slow server response is a top cause of bad LCP, and cheap shared hosting is often the bottleneck.",
+          "Kill autoplay video on the homepage and link to it instead."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Testing costs nothing. Google's PageSpeed Insights is free: scores of 90–100 are good, 50–89 need work, and 0–49 are poor, and it shows both real-user data and lab results. Test your homepage and your most-visited service page, on mobile first — that is where your customers are."
+      },
+      {
+        "type": "callout",
+        "text": "Design for your slowest visitor, not your fastest. Indonesia's median mobile speed was 30.5 Mbps in the second quarter of 2025 (Ookla) — but the slowest 10% of users got just 5.69 Mbps. If your site only works on fast wifi in Jakarta, it is effectively closed to a tenth of the country."
+      },
+      {
+        "type": "paragraph",
+        "text": "Speed is not a technical vanity metric; it is the front door of your shop. A three-second test costs nothing and tells you whether customers can even get in. Fix the images first, then the plugins, then the hosting — in that order — and re-test. It is the kind of practical performance work our Performance & Growth team does for small brands: making sure the door opens fast, on the cheapest phone, on the slowest connection."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Indonesia punya 230 juta pengguna internet pada akhir 2025, dan 98,7% di antaranya online lewat HP — pangsa mobile tertinggi di dunia. Artinya website bisnismu hampir selalu dibuka dari ponsel, sering dengan koneksi lambat, oleh seseorang yang belum pernah mengunjungimu. Kalau halaman itu tidak muncul dengan cepat, tidak ada kesempatan kedua: pengunjung pergi sebelum foto, harga, atau tombol WhatsApp-mu sempat tampil."
+      },
+      {
+        "type": "stat",
+        "value": "53%",
+        "label": "kunjungan mobile ditinggalkan saat halaman butuh lebih dari 3 detik untuk dimuat (Google, 2016 — sudah satu dekade, tapi polanya makin tajam sejak itu)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Riset Google sendiri membuat biayanya konkret. Peluang pengunjung pergi naik 32% saat waktu muat bertambah dari satu detik menjadi tiga detik, 90% pada lima detik, dan 123% pada sepuluh detik (Google/SOASTA, 2017). Studi Portent tahun 2022 terhadap lebih dari 100 juta tampilan halaman menemukan situs e-commerce berkonversi 3,05% saat halaman dimuat dalam satu detik — turun menjadi 1,68% pada dua detik dan 1,12% pada tiga detik. Setiap detik bukan penundaan abstrak; itu pesanan yang tidak pernah terjadi."
+      },
+      {
+        "type": "heading",
+        "text": "Apa arti “cepat” di tahun 2026"
+      },
+      {
+        "type": "paragraph",
+        "text": "Standar Google adalah Core Web Vitals: Largest Contentful Paint (seberapa cepat konten utama muncul) dalam 2,5 detik, Interaction to Next Paint (seberapa cepat halaman merespons sentuhan) dalam 200 milidetik, dan Cumulative Layout Shift (seberapa banyak halaman bergeser saat dimuat) di bawah 0,1. Sebuah halaman lulus hanya bila memenuhi ketiganya pada 75% kunjungan nyata, diukur terpisah untuk mobile dan desktop. Per Juli 2025, hanya 48% website yang lulus ketiganya di mobile (HTTP Archive). Kalau situsmu termasuk separuh lainnya, kamu tidak aneh — tapi kamu kehilangan pengunjung ke separuh yang lebih cepat."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keuntungannya sama terukurnya. Studi Deloitte “Milliseconds Make Millions” (2020, untuk Google) menemukan memangkas 0,1 detik waktu muat berkaitan dengan konversi ritel 8,4% lebih tinggi dan nilai pesanan rata-rata 9,2% lebih tinggi. Hati-hati dengan angka itu: ini studi observasional terhadap 37 brand besar, bukan janji untuk satu toko kecil mana pun. Perlakukan sebagai arah, bukan garansi — tapi arahnya jelas dan menunjuk ke tempat yang sama di setiap studi."
+      },
+      {
+        "type": "heading",
+        "text": "Kenapa website usaha kecil lambat"
+      },
+      {
+        "type": "paragraph",
+        "text": "Median homepage mobile beratnya 2,56 MB, dan gambar adalah potongan terbesar, 911 KB, diikuti JavaScript 632 KB (HTTP Archive Web Almanac 2025, data Juli 2025). Itulah cerita umum website usaha kecil: foto hero yang diunggah langsung dari kamera HP, slider, widget chat, peta, feed Instagram, dan tiga plugin yang tidak ada yang ingat memasangnya — masing-masing menambah beban. Perbaikan termurah juga yang paling efektif: data Google sendiri menunjukkan gambar WebP 25–34% lebih kecil dari JPEG pada kualitas visual yang sama, dan sekadar mengompres gambar sebelum diunggah bisa memangkas separuh berat halaman."
+      },
+      {
+        "type": "heading",
+        "text": "Lima perbaikan, termurah dulu"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Kompres gambar sebelum diunggah, dan pakai WebP — kemenangan terbesar untuk sebagian besar situs kecil.",
+          "Hapus plugin, widget, dan pop-up chat yang tidak kamu pakai. Masing-masing menambah JavaScript.",
+          "Aktifkan caching, dan pakai CDN bila host-mu menyediakannya.",
+          "Periksa hosting-mu: respons server yang lambat adalah penyebab utama LCP buruk, dan hosting shared yang murah sering menjadi penghambatnya.",
+          "Matikan video autoplay di homepage dan ganti dengan tautan ke video itu."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Mengetes tidak butuh biaya. PageSpeed Insights dari Google gratis: skor 90–100 bagus, 50–89 perlu perbaikan, dan 0–49 buruk, dan alat ini menampilkan data pengguna nyata sekaligus hasil lab. Tes homepage dan halaman layananmu yang paling sering dikunjungi, di mobile dulu — di sanalah pelangganmu berada."
+      },
+      {
+        "type": "callout",
+        "text": "Rancang untuk pengunjungmu yang paling lambat, bukan yang paling cepat. Kecepatan mobile median Indonesia adalah 30,5 Mbps pada kuartal kedua 2025 (Ookla) — tapi 10% pengguna paling lambat hanya mendapat 5,69 Mbps. Kalau situsmu hanya bekerja di wifi cepat di Jakarta, situs itu praktis tertutup bagi sepersepuluh penduduk negeri."
+      },
+      {
+        "type": "paragraph",
+        "text": "Kecepatan bukan metrik teknis untuk pamer; ia adalah pintu depan tokomu. Tes tiga detik tidak butuh biaya dan memberi tahu apakah pelanggan bisa masuk. Perbaiki gambar dulu, lalu plugin, lalu hosting — dengan urutan itu — dan tes lagi. Ini jenis pekerjaan performa praktis yang dilakukan tim Performance & Growth kami untuk brand kecil: memastikan pintu terbuka dengan cepat, di HP termurah, dengan koneksi paling lambat."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Marketing"
+    ],
+    "date": "2026-12-07",
+    "readTime": "5 menit baca",
+    "readingMinutes": 5,
+    "author": "Ibrahim",
+    "palette": [
+      "#FFE8A3",
+      "#14213D"
+    ],
+    "sources": [
+      "https://www.thinkwithgoogle.com/_qs/documents/2340/bc22e_The_Need_for_Mobile_Speed_-_FINAL_1.pdf",
+      "https://web.dev/articles/vitals",
+      "https://almanac.httparchive.org/en/2025/page-weight",
+      "https://datareportal.com/reports/digital-2026-indonesia",
+      "https://www.deloitte.com/content/dam/assets-zone2/ie/en/docs/services/consulting/2023/Milliseconds_Make_Millions_report.pdf"
+    ]
+  },
+  {
     "id": "pph-final-umkm-2027-pp-20-2026",
     "slug": "pph-final-umkm-2027-pp-20-2026",
     "photo": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200",
