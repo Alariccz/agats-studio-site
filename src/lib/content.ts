@@ -307,6 +307,446 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "id": "sertifikasi-halal-umk-sudah-wajib",
+    "slug": "sertifikasi-halal-umk-sudah-wajib",
+    "photo": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80",
+    "title": "Halal Certification Is Now Mandatory for Small Food Businesses — The Free Route Most Owners Miss",
+    "titleId": "Sertifikasi Halal Kini Wajib untuk Usaha Makanan Kecil — Jalur Gratis yang Sering Dilewatkan Pemilik",
+    "excerpt": "The grace period ended on 17 October 2026: micro and small food and drink businesses must now hold halal certification, with administrative sanctions behind it. The good news is a free self-declare route exists — if your product qualifies.",
+    "excerptId": "Masa penahapan berakhir 17 Oktober 2026: usaha mikro dan kecil makanan-minuman kini wajib bersertifikat halal, dengan sanksi administratif di belakangnya. Kabar baiknya, ada jalur gratis self declare — bila produkmu memenuhi syarat.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you sell food or drink in Indonesia — home-made cakes, packaged coffee, a small eatery, a meatball cart — a deadline you may have treated as distant has already passed. Under Article 160 of Government Regulation No. 42 of 2024 on Halal Product Assurance, the phased deadline for micro and small enterprises fell on 17 October 2026. Medium and large businesses had to comply earlier, by 17 October 2024. For small food and drink sellers, plus slaughter products and slaughtering services, halal certification is no longer a plan. It is a current obligation."
+      },
+      {
+        "type": "stat",
+        "value": "17 Oct 2026",
+        "label": "halal certification deadline for micro and small food, drink, and slaughter businesses (PP 42/2024, Article 160)"
+      },
+      {
+        "type": "paragraph",
+        "text": "The obligation sits with the business that owns the product, not with the buyer, the marketplace, or your ingredient supplier. A shop that only resells already-certified products does not need to certify them again. But if your name is on the packaging, or the food comes out of your kitchen, the certificate is yours to arrange. That distinction matters for small brands selling through marketplaces and social media: the platform will not do this paperwork for you."
+      },
+      {
+        "type": "heading",
+        "text": "What happens if you have not certified yet"
+      },
+      {
+        "type": "paragraph",
+        "text": "The sanctions are administrative, and they are now spelled out. BPJPH Regulation No. 2 of 2026 gives the Halal Product Assurance Agency (BPJPH) authority to impose, on business actors, written warnings, administrative fines, revocation of a halal certificate, and withdrawal of goods from circulation. Sanctions can be graduated or cumulative depending on the severity of the violation. One honest caveat: the fine mechanism still depends on separate rules being harmonised with the Ministry of Finance, so in practice it cannot yet be implemented. Do not read that as safety — a warning followed by product withdrawal is already a serious commercial hit."
+      },
+      {
+        "type": "paragraph",
+        "text": "A business that receives a sanction can file an objection with the head of BPJPH within five days, reviewed by an appeal team. Meanwhile the scale of certification shows how normal this has become: BPJPH data reported by Databoks Katadata counted about 4.44 million halal certificates issued from 2021 to 13 October 2026. Buyers, distributors, and shop managers increasingly expect the halal logo. Being uncertified is becoming the exception customers notice."
+      },
+      {
+        "type": "heading",
+        "text": "Self-declare or regular: pick the right route"
+      },
+      {
+        "type": "paragraph",
+        "text": "There are two routes. The regular route involves an audit by a Halal Inspection Agency (LPH) and suits products with complex ingredients or processes. The self-declare route is the business owner's own halal statement for low-risk products with simple production, no hazardous ingredients, and animal-based ingredients that meet the requirements, under BPJPH Regulation No. 5 of 2025. Self-declare does not mean unchecked: your statement is verified and validated by a Halal Product Process assistant (Pendamping PPH). BPJPH reported 328 assistance institutions with 103,675 assistants as of October 2025, so help should be reachable in many regions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cost is where many owners stall unnecessarily. The free SEHATI programme for 2026 was reported with a quota of 1.35 million certificates, with conditions including a micro or small business identification number (NIB), annual turnover of at most Rp15 billion, and at most one production facility and one outlet. That figure is a quota, not a result — places are limited and conditions apply. Small eateries such as warteg have their own free route under BPJPH Head Decree No. 146 of 2025, using self-declare with assistance. Check the current quota and terms on official BPJPH channels before assuming you qualify."
+      },
+      {
+        "type": "callout",
+        "text": "A business number (NIB) is not a halal certificate. The NIB identifies your business; the certificate recognises your product. You usually need the first to apply for the second."
+      },
+      {
+        "type": "heading",
+        "text": "A practical order of work"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Make sure your NIB is active and its business classification actually covers your production activity.",
+          "List every ingredient and production step, and flag anything whose halal status needs confirming.",
+          "Choose the route honestly: self-declare for simple, low-risk products; regular audit for complex ones.",
+          "Apply through the official BPJPH system with a Pendamping PPH or an LPH, then follow verification through to issuance.",
+          "Once certified, use the halal logo as the rules require — on packaging, your marketplace listings, and your website."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The deadline has passed, but the door is not closed. The free route exists precisely for businesses your size, and the most common delays are mundane: ingredient names in documents that do not match the kitchen, or an NIB that does not cover production. Fix those first, apply through the official channel, and turn a compliance worry into a trust signal on every pack and product page. That practical readiness — paperwork, packaging, and a storefront that shows it — is what our team helps small brands put in order."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Kalau kamu menjual makanan atau minuman di Indonesia — kue rumahan, kopi kemasan, warung makan, bakso keliling — tenggat yang mungkin selama ini terasa jauh ternyata sudah lewat. Berdasarkan Pasal 160 Peraturan Pemerintah Nomor 42 Tahun 2024 tentang Penyelenggaraan Jaminan Produk Halal, batas akhir penahapan bagi usaha mikro dan kecil jatuh pada 17 Oktober 2026. Usaha menengah dan besar wajib lebih dulu, yaitu 17 Oktober 2024. Bagi penjual makanan dan minuman kecil, ditambah hasil sembelihan dan jasa penyembelihan, sertifikasi halal bukan lagi rencana. Ia kewajiban yang sudah berlaku."
+      },
+      {
+        "type": "stat",
+        "value": "17 Okt 2026",
+        "label": "tenggat sertifikasi halal usaha mikro dan kecil makanan, minuman, dan sembelihan (PP 42/2024 Pasal 160)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kewajiban itu melekat pada pelaku usaha pemilik produk, bukan pada pembeli, marketplace, atau pemasok bahanmu. Toko yang hanya menjual ulang produk yang sudah bersertifikat tidak perlu mengurus ulang sertifikatnya. Tapi kalau namamu ada di kemasan, atau makanan itu keluar dari dapurmu, sertifikatnya adalah urusanmu. Perbedaan ini penting bagi brand kecil yang berjualan lewat marketplace dan media sosial: platform tidak akan mengurus dokumen ini untukmu."
+      },
+      {
+        "type": "heading",
+        "text": "Apa yang terjadi kalau belum bersertifikat"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sanksinya administratif, dan kini sudah dirinci. Peraturan BPJPH Nomor 2 Tahun 2026 memberi kewenangan kepada Badan Penyelenggara Jaminan Produk Halal (BPJPH) untuk menjatuhkan, kepada pelaku usaha, peringatan tertulis, denda administratif, pencabutan sertifikat halal, dan penarikan barang dari peredaran. Sanksi dapat diterapkan berjenjang atau kumulatif tergantung beratnya pelanggaran. Satu catatan jujur: mekanisme denda masih bergantung pada peraturan tersendiri yang sedang diharmonisasi di Kementerian Keuangan, sehingga secara praktik belum dapat diimplementasikan. Jangan baca itu sebagai aman — peringatan yang berlanjut ke penarikan produk sudah pukulan dagang yang serius."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pelaku usaha yang menerima sanksi dapat mengajukan keberatan kepada Kepala BPJPH dalam waktu paling lama lima hari, untuk dikaji tim banding. Sementara itu, skala sertifikasi menunjukkan betapa normalnya hal ini: data BPJPH yang dilaporkan Databoks Katadata mencatat sekitar 4,44 juta sertifikat halal diterbitkan dari 2021 sampai 13 Oktober 2026. Pembeli, distributor, dan pengelola gerai makin terbiasa menanyakan logo halal. Belum bersertifikat makin menjadi pengecualian yang disadari pelanggan."
+      },
+      {
+        "type": "heading",
+        "text": "Self declare atau reguler: pilih jalur yang benar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ada dua jalur. Jalur reguler melibatkan audit oleh Lembaga Pemeriksa Halal (LPH) dan cocok untuk produk dengan bahan atau proses yang kompleks. Jalur self declare adalah pernyataan halal pelaku usaha sendiri untuk produk berisiko rendah dengan produksi sederhana, tanpa bahan berbahaya, dan bahan hewani yang memenuhi ketentuan, berdasarkan Peraturan BPJPH Nomor 5 Tahun 2025. Self declare bukan berarti tanpa pemeriksaan: pernyataanmu tetap diverifikasi dan divalidasi oleh Pendamping Proses Produk Halal (Pendamping PPH). BPJPH mencatat 328 lembaga pendamping dengan 103.675 Pendamping PPH per Oktober 2025, jadi pendampingan seharusnya bisa dijangkau di banyak daerah."
+      },
+      {
+        "type": "paragraph",
+        "text": "Soal biaya, banyak pemilik berhenti padahal tidak perlu. Program gratis SEHATI 2026 dilaporkan berkuota 1,35 juta sertifikat, dengan syarat antara lain Nomor Induk Berusaha (NIB) skala mikro atau kecil, omzet tahunan maksimal Rp15 miliar, serta maksimal satu fasilitas produksi dan satu outlet. Angka itu kuota, bukan realisasi — tempatnya terbatas dan ada syaratnya. Usaha makan kecil seperti warteg punya jalur gratis sendiri melalui Keputusan Kepala BPJPH Nomor 146 Tahun 2025, dengan skema self declare dan pendampingan. Cek kuota dan ketentuan terkini di kanal resmi BPJPH sebelum menganggap dirimu memenuhi syarat."
+      },
+      {
+        "type": "callout",
+        "text": "NIB bukan sertifikat halal. NIB adalah identitas usahamu; sertifikat adalah pengakuan atas produkmu. Biasanya kamu butuh yang pertama untuk mengajukan yang kedua."
+      },
+      {
+        "type": "heading",
+        "text": "Urutan kerja yang praktis"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Pastikan NIB aktif dan klasifikasi usahanya benar-benar mencakup kegiatan produksimu.",
+          "Daftar semua bahan baku dan langkah produksi, lalu tandai apa pun yang titik kehalalannya perlu dipastikan.",
+          "Pilih jalur dengan jujur: self declare untuk produk sederhana berisiko rendah; audit reguler untuk yang kompleks.",
+          "Ajukan lewat sistem resmi BPJPH dengan Pendamping PPH atau LPH, lalu tindak lanjuti verifikasi sampai sertifikat terbit.",
+          "Setelah bersertifikat, pakai logo halal sesuai ketentuan — di kemasan, etalase marketplace, dan websitemu."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Tenggatnya sudah lewat, tapi pintunya belum tertutup. Jalur gratis ada justru untuk usaha seukuranmu, dan penyebab tersendat yang paling sering itu sepele: nama bahan di dokumen tidak sama dengan yang ada di dapur, atau NIB belum mencakup kegiatan produksi. Rapikan dua hal itu dulu, ajukan lewat kanal resmi, dan ubah kekhawatiran kepatuhan menjadi sinyal kepercayaan di setiap kemasan dan halaman produk. Kesiapan praktis seperti itu — dokumen, kemasan, dan etalase yang menunjukkannya — adalah hal yang dibantu tim kami untuk brand kecil."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Bisnis"
+    ],
+    "date": "2026-12-09",
+    "readTime": "5 menit baca",
+    "readingMinutes": 4,
+    "author": "Agats Studio",
+    "palette": [
+      "#166534",
+      "#F59E0B"
+    ],
+    "sources": [
+      "https://www.easybiz.id/ancaman-sanksi-pelanggaran-kewajiban-halal",
+      "https://riksa.co.id/sertifikat-halal-wajib-untuk-umkm-siapa-yang-harus-mengurus-dan-apa-sanksinya/"
+    ]
+  },
+  {
+    "id": "pph-22-marketplace-05-persen-seller",
+    "slug": "pph-22-marketplace-05-persen-seller",
+    "photo": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+    "title": "Marketplaces Now Withhold 0.5% of Your Sales — Why It Is Not a New Tax, and When You Owe Nothing",
+    "titleId": "Marketplace Kini Memungut 0,5% dari Penjualanmu — Kenapa Ini Bukan Pajak Baru, dan Kapan Kamu Tidak Dipungut",
+    "excerpt": "Since 1 October 2026, Shopee, Tokopedia, Lazada, and Blibli withhold 0.5% Article 22 income tax from sellers. It is not a new tax — but the Rp500 million exemption only works if you file the right statement.",
+    "excerptId": "Sejak 1 Oktober 2026, Shopee, Tokopedia, Lazada, dan Blibli memungut PPh Pasal 22 sebesar 0,5% dari seller. Ini bukan pajak baru — tapi pengecualian Rp500 juta hanya bekerja bila surat pernyataanmu benar.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Since 1 October 2026, four marketplaces in Indonesia have been doing something new with your money. PT Shopee International Indonesia, PT Global Digital Niaga Tbk (Blibli), PT Tokopedia, and PT Ecart Webportal Indonesia (Lazada) — appointed by the Directorate General of Taxes (DJP) on 24 September 2026 — now withhold Article 22 income tax (PPh Pasal 22) from domestic sellers at the moment of transaction, under Minister of Finance Regulation No. 37 of 2025. If your settlement report has a new line you do not recognise, this is probably it."
+      },
+      {
+        "type": "stat",
+        "value": "0.5%",
+        "label": "Article 22 income tax withheld by appointed marketplaces from gross turnover, excluding VAT and luxury tax (PMK 37/2025)"
+      },
+      {
+        "type": "paragraph",
+        "text": "The first misunderstanding to clear up: this is not a new tax. DJP states it plainly — the policy regulates the collection mechanism for a tax obligation that already exists. What changed is who collects it and when. Part of the income tax a seller previously paid themselves is now withheld by the marketplace during the transaction, then deposited and reported by the platform. The amount withheld can be counted as a tax credit in the current year or as part of settling final income tax, depending on the seller's tax regime."
+      },
+      {
+        "type": "heading",
+        "text": "How the withholding actually works"
+      },
+      {
+        "type": "paragraph",
+        "text": "The rate is 0.5% of gross turnover — the sales value in the billing document, excluding value-added tax (PPN) and luxury-goods tax (PPnBM). Note what that base is not: it is not your profit, and not necessarily the net cash you receive after platform fees and vouchers. If a product sells for Rp500,000 and you receive Rp440,000 after costs, the withholding is not automatically calculated from Rp440,000. Your finance records have to read the sales value, discounts, consumption-tax components, and fees as they actually are."
+      },
+      {
+        "type": "paragraph",
+        "text": "Some transactions are excluded from withholding: sales by individual taxpayers with gross turnover up to Rp500 million a year who have submitted the required statement, sales by parties who provide a tax-exemption certificate, phone credit and starter packs, certain gold categories, certain land and building transactions, and delivery services by individual partners in regulated circumstances. The exclusions are not self-declared by guesswork — the required evidence and information must be submitted to the marketplace, because a platform cannot see your offline turnover or your other shops from one account."
+      },
+      {
+        "type": "heading",
+        "text": "The Rp500 million line — and the statement that protects it"
+      },
+      {
+        "type": "paragraph",
+        "text": "For small individual sellers, the key protection is this: an individual taxpayer with turnover up to Rp500 million in one tax year is not subject to marketplace withholding, provided they have submitted a statement in line with the rules. Two details decide whether that protection works. First, it applies to individuals, not to every seller regardless of legal form. Second, the Rp500 million is not per account or per app — DJP explains that gross turnover covers all online and offline shops combined. A seller with Rp180 million on one marketplace, Rp140 million on another, Rp90 million in a physical shop, and Rp110 million from direct orders is at Rp520 million, not safely under the line four times."
+      },
+      {
+        "type": "paragraph",
+        "text": "When turnover crosses the threshold, the information must be updated: the statement that turnover has exceeded Rp500 million is submitted by the end of the month in which the limit was passed, and withholding applies from the following period. That means you need your own combined dashboard across channels — the marketplace indicator alone will not warn you in time. The same discipline applies to identity: the account owner, the tax number submitted, the payout account, and the party that actually books the sales should be the same person or entity, or the withholding evidence becomes hard to use."
+      },
+      {
+        "type": "callout",
+        "text": "Automatic withholding does not finish your tax obligations. It changes how part of the tax is collected — combining turnover, checking status, and filing a correct return remain yours."
+      },
+      {
+        "type": "heading",
+        "text": "What to check this month"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Confirm the tax identity on every marketplace account matches the owner of the turnover.",
+          "If you are an individual under Rp500 million across all channels, make sure your stamped statement is submitted to each marketplace.",
+          "Track combined online and offline turnover monthly, so crossing Rp500 million never surprises you.",
+          "Download and keep order reports, billing documents, withholding reports, fee reports, refunds, and settlements — transaction by transaction, not just monthly totals.",
+          "Book gross sales, platform fees, cash received, and the 0.5% withholding as separate items, never as one net sales figure."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The four appointed marketplaces are the easy part to remember. The part that decides whether this system helps or hurts you sits behind the scenes: whether your platform data, physical shop, bank account, billing documents, and books all describe the same seller. Sellers who reconcile monthly will barely feel the change. Sellers who treat the settlement payout as their sales figure will meet the difference at tax-return time. That kind of tidy back office — channels, records, and numbers that agree — is exactly what our team helps small businesses set up."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Sejak 1 Oktober 2026, empat marketplace di Indonesia melakukan hal baru terhadap uangmu. PT Shopee International Indonesia, PT Global Digital Niaga Tbk (Blibli), PT Tokopedia, dan PT Ecart Webportal Indonesia (Lazada) — ditunjuk Direktorat Jenderal Pajak (DJP) pada 24 September 2026 — kini memungut Pajak Penghasilan Pasal 22 dari pedagang dalam negeri pada saat transaksi berlangsung, berdasarkan Peraturan Menteri Keuangan Nomor 37 Tahun 2025. Kalau laporan pencairanmu punya baris baru yang tidak kamu kenali, kemungkinan besar inilah penyebabnya."
+      },
+      {
+        "type": "stat",
+        "value": "0,5%",
+        "label": "PPh Pasal 22 yang dipungut marketplace yang ditunjuk dari peredaran bruto, di luar PPN dan PPnBM (PMK 37/2025)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kesalahpahaman pertama yang perlu diluruskan: ini bukan pajak baru. DJP menyatakannya dengan jelas — kebijakan ini mengatur mekanisme pemungutan atas kewajiban pajak yang sudah ada. Yang berubah adalah siapa yang memungut dan kapan. Sebagian PPh yang sebelumnya disetor sendiri oleh pedagang kini dipungut marketplace saat transaksi, lalu disetor dan dilaporkan oleh platform. Jumlah yang dipungut dapat diperhitungkan sebagai kredit pajak dalam tahun berjalan atau menjadi bagian dari pelunasan PPh final, tergantung rezim pajak pedagangnya."
+      },
+      {
+        "type": "heading",
+        "text": "Bagaimana pemungutannya bekerja"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tarifnya 0,5% dari peredaran bruto — nilai penjualan dalam dokumen tagihan, tidak termasuk Pajak Pertambahan Nilai (PPN) dan Pajak Penjualan atas Barang Mewah (PPnBM). Perhatikan apa yang bukan dasar hitungnya: bukan laba, dan belum tentu kas bersih yang kamu terima setelah biaya platform dan voucher. Jika sebuah produk terjual Rp500.000 dan kamu menerima Rp440.000 setelah biaya, pungutannya tidak otomatis dihitung dari Rp440.000. Catatan keuanganmu harus membaca nilai penjualan, diskon, komponen pajak konsumsi, dan biaya sesuai fakta transaksinya."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sebagian transaksi dikecualikan dari pemungutan: penjualan oleh Wajib Pajak orang pribadi dengan peredaran bruto sampai Rp500 juta setahun yang telah menyampaikan surat pernyataan sesuai ketentuan, penjualan oleh pihak yang menyampaikan Surat Keterangan Bebas, pulsa dan kartu perdana, kategori emas tertentu, transaksi tanah atau bangunan tertentu, serta jasa pengiriman oleh mitra orang pribadi dalam keadaan yang diatur. Pengecualian itu tidak berlaku berdasarkan tebakan seller — bukti dan informasi yang disyaratkan harus disampaikan kepada marketplace, karena platform tidak dapat melihat omzet offline atau toko lainmu hanya dari satu akun."
+      },
+      {
+        "type": "heading",
+        "text": "Batas Rp500 juta — dan surat pernyataan yang melindunginya"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bagi seller orang pribadi kecil, perlindungan kuncinya begini: Wajib Pajak orang pribadi dengan omzet sampai Rp500 juta dalam satu tahun pajak tidak dikenai pemungutan oleh marketplace, sepanjang telah menyampaikan surat pernyataan sesuai ketentuan. Dua detail menentukan apakah perlindungan itu bekerja. Pertama, ia berlaku untuk orang pribadi, bukan semua seller tanpa melihat bentuk hukumnya. Kedua, angka Rp500 juta bukan batas per akun atau per aplikasi — DJP menjelaskan peredaran bruto mencakup keseluruhan toko online dan offline. Seller dengan Rp180 juta di satu marketplace, Rp140 juta di marketplace lain, Rp90 juta di toko fisik, dan Rp110 juta dari pesanan langsung berada di Rp520 juta, bukan aman di bawah batas empat kali."
+      },
+      {
+        "type": "paragraph",
+        "text": "Saat omzet melampaui batas, informasinya harus diperbarui: surat pernyataan bahwa omzet telah melebihi Rp500 juta disampaikan paling lambat akhir bulan ketika batas terlampaui, dan pemungutan berjalan pada masa berikutnya. Artinya kamu membutuhkan dashboard gabunganmu sendiri lintas kanal — indikator marketplace saja tidak akan memperingatkanmu tepat waktu. Disiplin yang sama berlaku untuk identitas: pemilik akun, nomor pajak yang disampaikan, rekening pencairan, dan pihak yang sesungguhnya membukukan penjualan harus orang atau badan yang sama, atau bukti pungutnya sulit digunakan."
+      },
+      {
+        "type": "callout",
+        "text": "Pemungutan otomatis tidak menyelesaikan kewajiban pajakmu. Ia mengubah cara sebagian pajak dipungut — menggabungkan omzet, memeriksa status, dan menyampaikan SPT yang benar tetap urusanmu."
+      },
+      {
+        "type": "heading",
+        "text": "Yang perlu dicek bulan ini"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Pastikan identitas pajak di semua akun marketplace sama dengan pemilik omzetnya.",
+          "Jika kamu orang pribadi di bawah Rp500 juta dari semua kanal, pastikan surat pernyataan bermeterai sudah disampaikan ke setiap marketplace.",
+          "Catat omzet gabungan online dan offline setiap bulan, agar melewati Rp500 juta tidak pernah mengejutkanmu.",
+          "Unduh dan simpan laporan pesanan, dokumen tagihan, laporan pungutan, laporan biaya, refund, dan settlement — sampai tingkat transaksi, bukan hanya total bulanan.",
+          "Bukukan penjualan bruto, biaya platform, kas yang diterima, dan pungutan 0,5% sebagai pos terpisah, jangan pernah sebagai satu angka penjualan bersih."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Empat nama marketplace adalah bagian yang paling mudah diingat. Bagian yang menentukan apakah sistem ini membantumu atau menyulitkanmu ada di belakang layar: apakah data platform, toko fisik, rekening, dokumen tagihan, dan pembukuanmu berbicara tentang pedagang yang sama. Seller yang merekonsiliasi setiap bulan hampir tidak akan merasakan perubahan ini. Seller yang memperlakukan pencairan sebagai angka penjualannya akan bertemu selisihnya saat musim SPT. Back office yang rapi seperti itu — kanal, catatan, dan angka yang saling cocok — adalah hal yang dibantu tim kami untuk usaha kecil."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Bisnis"
+    ],
+    "date": "2026-12-09",
+    "readTime": "5 menit baca",
+    "readingMinutes": 4,
+    "author": "Agats Studio",
+    "palette": [
+      "#1E3A5F",
+      "#0D9488"
+    ],
+    "sources": [
+      "http://pajak.go.id/id/siaran-pers/pemungutan-pph-pasal-22-melalui-marketplace-mulai-dilaksanakan-1-oktober-2026",
+      "https://epajak.or.id/tokopedia-shopee-lazada-dan-blibli-jadi-pemungut-pph-apa-artinya-buat-pedagang-dalam-negeri/"
+    ]
+  },
+  {
+    "id": "search-console-klik-ai-overviews",
+    "slug": "search-console-klik-ai-overviews",
+    "photo": "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=1200&q=80",
+    "title": "Google Finally Shows the Clicks Its AI Answers Send You — What to Check in Search Console This Week",
+    "titleId": "Google Akhirnya Menunjukkan Klik dari Jawaban AI-nya — Yang Perlu Dicek di Search Console Pekan Ini",
+    "excerpt": "On 1 December 2026 Google added clicks and CTR to its generative AI reports in Search Console, plus query groups with impression share. For the first time, small sites can measure what AI Overviews actually send them.",
+    "excerptId": "Pada 1 Desember 2026 Google menambahkan klik dan CTR ke laporan AI generatif di Search Console, plus grup kueri dengan impression share. Untuk pertama kalinya, situs kecil bisa mengukur apa yang benar-benar dikirim AI Overviews.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "For a year, small website owners have argued about AI search with half the data. Google's generative AI performance reports in Search Console showed impressions — how often your links appeared in AI Overviews, AI Mode, and Discover — but not whether anyone clicked. That changed on 1 December 2026. Google announced four Search Console updates, and the one that matters most for a small business is simple: the generative AI reports now show clicks and average click-through rate (CTR) alongside impressions."
+      },
+      {
+        "type": "stat",
+        "value": "1 Dec 2026",
+        "label": "Google added clicks and average CTR to the generative AI performance reports in Search Console"
+      },
+      {
+        "type": "paragraph",
+        "text": "The mechanics will feel familiar. Just like the main Performance report, you can toggle total clicks, total impressions, and average CTR above the chart and slice the data across dimensions. The report covers generative AI features in Search results — AI Overviews and AI Mode — and a parallel report covers Discover. Until now, a business could know it was being quoted by Google's AI without knowing whether that visibility produced a single visit. Now the visit, or its absence, is a number you can track week to week."
+      },
+      {
+        "type": "heading",
+        "text": "Query groups: what people actually asked"
+      },
+      {
+        "type": "paragraph",
+        "text": "The second update answers the next question: what were people searching when your site appeared? AI-driven searches tend to be longer, more conversational, and unique to each person, and Google says it cannot expose individual queries while meeting its privacy standards. Instead, the Queries leading to your site section of the Insights report now has a Generative AI features card that groups semantically similar queries into top, trending up, and trending down groups."
+      },
+      {
+        "type": "paragraph",
+        "text": "For each group you see impressions and impression share: the percentage of generative AI responses for that query group that included at least one link to your property. Impression share is shown as a five-segment range — 0–20%, 20–40%, 40–60%, 60–80%, 80–100% — for query groups with more than 100 impressions. Read it as a visibility band, not a precise score. A group where you sit in the 0–20% band is a topic where Google's AI mostly answers without you; a trending-up group is demand you could write for before competitors notice."
+      },
+      {
+        "type": "heading",
+        "text": "Your social content counts now, too"
+      },
+      {
+        "type": "paragraph",
+        "text": "The third and fourth updates widen the lens. Generative AI reporting now extends to platform properties — your YouTube, Instagram, TikTok, and X content — so verified owners can see clicks, impressions, and CTR for social and video content appearing in AI features, with query groups arriving as the Insights update rolls out. And property groups give a unified overview: total Google Search performance and generative AI performance across your website and social channels in one place, with a per-property contribution breakdown. For a small brand that posts more than it publishes, this is the first time both halves of its presence sit in one report."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the limits in view. This report measures Google only — it says nothing about ChatGPT or other AI assistants. Impression share is a range, query groups are themes rather than exact questions, and parts of the rollout are gradual, so a missing card may mean 'not yet' rather than 'never'. None of that makes the data useless. It makes it a baseline: record this week's AI clicks, CTR, and top query groups now, while the numbers are new, so next quarter's comparison means something."
+      },
+      {
+        "type": "callout",
+        "text": "Being quoted by AI is visibility. Clicks are customers. Since 1 December, Search Console finally lets a small site tell the difference."
+      },
+      {
+        "type": "heading",
+        "text": "A 20-minute check this week"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Open Search Console, find the generative AI performance report, and note clicks, impressions, and average CTR for the last 28 days.",
+          "Compare AI CTR with your overall Search CTR — are AI answers sending curious visitors or satisfying them on the spot?",
+          "Open the Insights report's Generative AI features card and list your top and trending-up query groups.",
+          "Pick one query group where your impression share is low and write or improve one page that answers it directly.",
+          "If you post on Instagram, TikTok, or YouTube, verify those platform properties so their AI performance is counted too."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "None of this requires a bigger marketing budget. It requires looking at a report that did not exist last month and acting on what it says: which questions bring people to you through AI answers, which topics Google answers without you, and whether visibility turns into visits. Small businesses that build that monthly habit now will understand AI search from their own data instead of other people's headlines. Setting up that measurement — and the content that improves it — is what our Performance & Growth team does for small brands."
+      }
+    ],
+    "bodyId": [
+      {
+        "type": "paragraph",
+        "text": "Selama setahun, pemilik website kecil berdebat soal pencarian AI dengan separuh data. Laporan performa AI generatif Google di Search Console menunjukkan impresi — seberapa sering tautanmu muncul di AI Overviews, AI Mode, dan Discover — tapi tidak apakah ada yang mengklik. Itu berubah pada 1 Desember 2026. Google mengumumkan empat pembaruan Search Console, dan yang paling penting bagi usaha kecil itu sederhana: laporan AI generatif kini menunjukkan klik dan rata-rata click-through rate (CTR) di samping impresi."
+      },
+      {
+        "type": "stat",
+        "value": "1 Des 2026",
+        "label": "Google menambahkan klik dan rata-rata CTR ke laporan performa AI generatif di Search Console"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cara pakainya terasa familier. Seperti laporan Performance utama, kamu bisa mengaktifkan total klik, total impresi, dan rata-rata CTR di atas grafik lalu memecah datanya menurut berbagai dimensi. Laporan ini mencakup fitur AI generatif di hasil Search — AI Overviews dan AI Mode — dan laporan paralelnya mencakup Discover. Sampai sekarang, sebuah bisnis bisa tahu dirinya dikutip AI Google tanpa tahu apakah visibilitas itu menghasilkan satu kunjungan pun. Kini kunjungan itu, atau ketiadaannya, adalah angka yang bisa kamu lacak dari pekan ke pekan."
+      },
+      {
+        "type": "heading",
+        "text": "Grup kueri: apa yang sebenarnya ditanyakan orang"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pembaruan kedua menjawab pertanyaan berikutnya: orang sedang mencari apa ketika situsmu muncul? Pencarian berbasis AI cenderung lebih panjang, lebih percakapan, dan unik bagi tiap orang, dan Google menyatakan tidak bisa menampilkan kueri individual sambil memenuhi standar privasinya. Sebagai gantinya, bagian Queries leading to your site di laporan Insights kini punya kartu Generative AI features yang mengelompokkan kueri yang mirip secara semantik menjadi grup teratas, sedang naik, dan sedang turun."
+      },
+      {
+        "type": "paragraph",
+        "text": "Untuk tiap grup kamu melihat impresi dan impression share: persentase respons AI generatif untuk grup kueri itu yang menyertakan minimal satu tautan ke propertimu. Impression share ditampilkan sebagai rentang lima segmen — 0–20%, 20–40%, 40–60%, 60–80%, 80–100% — untuk grup kueri dengan lebih dari 100 impresi. Bacalah sebagai pita visibilitas, bukan skor presisi. Grup di mana kamu berada di pita 0–20% adalah topik di mana AI Google kebanyakan menjawab tanpa kamu; grup yang sedang naik adalah permintaan yang bisa kamu tulisi sebelum pesaing menyadarinya."
+      },
+      {
+        "type": "heading",
+        "text": "Konten media sosialmu kini ikut terhitung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pembaruan ketiga dan keempat memperlebar lensa. Pelaporan AI generatif kini menjangkau platform properties — konten YouTube, Instagram, TikTok, dan X milikmu — sehingga pemilik terverifikasi bisa melihat klik, impresi, dan CTR konten sosial dan video yang muncul di fitur AI, dengan grup kueri menyusul seiring rollout pembaruan Insights. Lalu property groups memberi ringkasan terpadu: performa total Google Search dan performa AI generatif lintas website dan kanal sosialmu di satu tempat, dengan rincian kontribusi per properti. Bagi brand kecil yang lebih sering posting daripada menerbitkan artikel, ini pertama kalinya kedua separuh kehadirannya duduk dalam satu laporan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tetap ingat batasnya. Laporan ini hanya mengukur Google — ia tidak mengatakan apa pun soal ChatGPT atau asisten AI lain. Impression share adalah rentang, grup kueri adalah tema bukan pertanyaan persis, dan sebagian rollout berjalan bertahap, jadi kartu yang belum muncul bisa berarti 'belum' bukan 'tidak akan pernah'. Semua itu tidak membuat datanya tak berguna. Ia membuatnya jadi garis dasar: catat klik AI, CTR, dan grup kueri teratas pekan ini sekarang, selagi angkanya baru, agar perbandingan kuartal depan berarti sesuatu."
+      },
+      {
+        "type": "callout",
+        "text": "Dikutip AI adalah visibilitas. Klik adalah pelanggan. Sejak 1 Desember, Search Console akhirnya membiarkan situs kecil membedakan keduanya."
+      },
+      {
+        "type": "heading",
+        "text": "Pemeriksaan 20 menit pekan ini"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Buka Search Console, temukan laporan performa AI generatif, dan catat klik, impresi, serta rata-rata CTR 28 hari terakhir.",
+          "Bandingkan CTR AI dengan CTR Search keseluruhanmu — apakah jawaban AI mengirim pengunjung yang penasaran atau memuaskan mereka di tempat?",
+          "Buka kartu Generative AI features di laporan Insights dan daftar grup kueri teratas serta yang sedang naik.",
+          "Pilih satu grup kueri dengan impression share rendah, lalu tulis atau perbaiki satu halaman yang menjawabnya secara langsung.",
+          "Jika kamu posting di Instagram, TikTok, atau YouTube, verifikasi platform properties itu agar performa AI-nya ikut terhitung."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Semua ini tidak butuh anggaran pemasaran yang lebih besar. Ia butuh melihat laporan yang bulan lalu belum ada dan bertindak berdasarkan isinya: pertanyaan apa yang membawa orang kepadamu lewat jawaban AI, topik apa yang dijawab Google tanpa kamu, dan apakah visibilitas berubah menjadi kunjungan. Usaha kecil yang membangun kebiasaan bulanan itu sekarang akan memahami pencarian AI dari datanya sendiri, bukan dari judul berita orang lain. Menyiapkan pengukuran itu — dan konten yang memperbaikinya — adalah pekerjaan tim Performance & Growth kami untuk brand kecil."
+      }
+    ],
+    "type": "Journal",
+    "categories": [
+      "Marketing"
+    ],
+    "date": "2026-12-09",
+    "readTime": "5 menit baca",
+    "readingMinutes": 4,
+    "author": "Agats Studio",
+    "palette": [
+      "#7C3AED",
+      "#00D9FF"
+    ],
+    "sources": [
+      "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+    ]
+  },
+  {
     "id": "live-shopping-umkm-jualan-lewat-live",
     "slug": "live-shopping-umkm-jualan-lewat-live",
     "photo": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80",
