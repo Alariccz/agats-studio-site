@@ -35,6 +35,8 @@ export async function PATCH(
 
     revalidatePath("/");
     revalidatePath("/work");
+    revalidatePath("/work/[slug]", "page");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ project: updated });
   } catch (error) {
     console.error("PATCH /api/admin/projects/[id] error:", error);
@@ -66,6 +68,8 @@ export async function DELETE(
 
     revalidatePath("/");
     revalidatePath("/work");
+    revalidatePath("/work/[slug]", "page");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("DELETE /api/admin/projects/[id] error:", error);

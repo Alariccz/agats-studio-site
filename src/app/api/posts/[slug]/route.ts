@@ -14,7 +14,14 @@ export async function GET(
         { status: 404 }
       );
     }
-    return NextResponse.json({ post });
+    return NextResponse.json(
+      { post },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
+        },
+      }
+    );
   } catch (error) {
     console.error("GET /api/posts/[slug] error:", error);
     return NextResponse.json(

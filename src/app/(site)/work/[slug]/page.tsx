@@ -1,4 +1,4 @@
-import React from "react";
+import React, { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -7,7 +7,12 @@ import {
 } from "@/lib/projects-repository";
 import { ProjectDetailView } from "@/components/ProjectDetailView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+const getCachedProject = cache(async (slug: string) =>
+  getProjectBySlug(slug, false)
+);
 
 function resolveImageUrl(photo: string): string {
   if (/^https?:\/\//i.test(photo) || photo.startsWith("/") || photo.startsWith("data:")) {
@@ -22,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug, false);
+  const project = await getCachedProject(slug);
   if (!project) return { title: "Case study not found" };
 
   return {
@@ -43,7 +48,7 @@ export default async function WorkDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug, false);
+  const project = await getCachedProject(slug);
   if (!project) notFound();
 
   const allProjects = await getActiveProjects();

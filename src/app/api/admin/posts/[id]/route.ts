@@ -60,6 +60,7 @@ export async function PATCH(
       );
     }
 
+    const existing = await getPostById(id);
     const updated = await updatePost(id, parsed.data);
     if (!updated) {
       return NextResponse.json(
@@ -71,6 +72,10 @@ export async function PATCH(
     revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${updated.slug}`);
+    if (existing && existing.slug !== updated.slug) {
+      revalidatePath(`/blog/${existing.slug}`);
+    }
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ post: updated });
   } catch (error) {
@@ -113,6 +118,7 @@ export async function DELETE(
     revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${existing.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ ok: true });
   } catch (error) {

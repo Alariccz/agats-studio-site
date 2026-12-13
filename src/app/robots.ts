@@ -12,6 +12,14 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/admin/", "/api/"],
       },
+      {
+        userAgent: "meta-webindexer",
+        disallow: ["/blog/"],
+      },
+      {
+        userAgent: "HatchFeed",
+        disallow: ["/blog/"],
+      },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };

@@ -45,6 +45,8 @@ export async function POST(request: Request) {
     const created = await createProject(parsed.data);
     revalidatePath("/");
     revalidatePath("/work");
+    revalidatePath("/work/[slug]", "page");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ project: created }, { status: 201 });
   } catch (error) {

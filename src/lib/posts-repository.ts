@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, ne } from "drizzle-orm";
 import { getDb, hasDatabase } from "@/db";
 import {
   posts,
@@ -50,6 +50,29 @@ function defaultSeedPosts(): ManagedPost[] {
   }));
 }
 
+const POST_SUMMARY_COLUMNS = {
+  id: posts.id,
+  slug: posts.slug,
+  contentType: posts.contentType,
+  status: posts.status,
+  featured: posts.featured,
+  title: posts.title,
+  excerpt: posts.excerpt,
+  titleId: posts.titleId,
+  excerptId: posts.excerptId,
+  type: posts.type,
+  categories: posts.categories,
+  date: posts.date,
+  readingMinutes: posts.readingMinutes,
+  author: posts.author,
+  palette: posts.palette,
+  photo: posts.photo,
+  createdAt: posts.createdAt,
+  updatedAt: posts.updatedAt,
+} as const;
+
+type PostSummaryRow = Omit<PostRow, "body" | "bodyId" | "sources">;
+
 function rowToManagedPost(row: PostRow): ManagedPost {
   return {
     id: row.id,
@@ -74,6 +97,42 @@ function rowToManagedPost(row: PostRow): ManagedPost {
     sources: row.sources,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+function summaryRowToManagedPost(row: PostSummaryRow): ManagedPost {
+  return {
+    id: row.id,
+    slug: row.slug,
+    contentType: row.contentType,
+    status: row.status,
+    featured: row.featured,
+    title: row.title,
+    excerpt: row.excerpt,
+    body: [],
+    titleId: row.titleId,
+    excerptId: row.excerptId,
+    bodyId: [],
+    type: row.type,
+    categories: row.categories,
+    date: row.date,
+    readTime: `${row.readingMinutes} menit baca`,
+    readingMinutes: row.readingMinutes,
+    author: row.author,
+    palette: row.palette,
+    photo: row.photo ?? undefined,
+    sources: [],
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+function stripPostBodies(post: ManagedPost): ManagedPost {
+  return {
+    ...post,
+    body: [],
+    bodyId: [],
+    sources: [],
   };
 }
 
@@ -164,6 +223,107 @@ export async function getPublishedPosts(
   filter?: Omit<ListPostsFilter, "status">
 ): Promise<ManagedPost[]> {
   return listPosts({ ...filter, status: "published" });
+}
+
+export async function listPostSummaries(
+  filter?: ListPostsFilter & { limit?: number }
+): Promise<ManagedPost[]> {
+  const hasJsOnlyFilter =
+    Boolean(filter?.category && filter.category !== "Semua") ||
+    Boolean(filter?.search?.trim());
+
+  if (hasDatabase()) {
+    const db = getDb();
+    const conditions = [];
+    if (filter?.contentType && filter.contentType !== "all") {
+      conditions.push(eq(posts.contentType, filter.contentType));
+    }
+    if (filter?.status && filter.status !== "all") {
+      conditions.push(eq(posts.status, filter.status));
+    }
+
+    const baseQuery =
+      conditions.length > 0
+        ? db
+            .select(POST_SUMMARY_COLUMNS)
+            .from(posts)
+            .where(and(...conditions))
+            .orderBy(desc(posts.featured), desc(posts.date), desc(posts.createdAt))
+        : db
+            .select(POST_SUMMARY_COLUMNS)
+            .from(posts)
+            .orderBy(desc(posts.featured), desc(posts.date), desc(posts.createdAt));
+
+    const rows =
+      filter?.limit && !hasJsOnlyFilter
+        ? await baseQuery.limit(filter.limit)
+        : await baseQuery;
+
+    const mapped = applyFilters(rows.map(summaryRowToManagedPost), filter);
+    return filter?.limit ? mapped.slice(0, filter.limit) : mapped;
+  }
+
+  const items = await readLocalPosts();
+  const filtered = applyFilters(items, filter).map(stripPostBodies);
+  return filter?.limit ? filtered.slice(0, filter.limit) : filtered;
+}
+
+export async function getPublishedPostSummaries(
+  filter?: Omit<ListPostsFilter, "status"> & { limit?: number }
+): Promise<ManagedPost[]> {
+  return listPostSummaries({ ...filter, status: "published" });
+}
+
+export async function getRelatedPublishedPosts(
+  excludeSlug: string,
+  limit = 3
+): Promise<ManagedPost[]> {
+  if (hasDatabase()) {
+    const db = getDb();
+    const rows = await db
+      .select(POST_SUMMARY_COLUMNS)
+      .from(posts)
+      .where(and(eq(posts.status, "published"), ne(posts.slug, excludeSlug)))
+      .orderBy(desc(posts.featured), desc(posts.date), desc(posts.createdAt))
+      .limit(limit);
+    return rows.map(summaryRowToManagedPost);
+  }
+
+  const items = await readLocalPosts();
+  return sortPosts(
+    items.filter((p) => p.status === "published" && p.slug !== excludeSlug)
+  )
+    .slice(0, limit)
+    .map(stripPostBodies);
+}
+
+export async function getPublishedPostSlugs(): Promise<
+  { slug: string; date: string; updatedAt: string }[]
+> {
+  if (hasDatabase()) {
+    const db = getDb();
+    const rows = await db
+      .select({
+        slug: posts.slug,
+        date: posts.date,
+        updatedAt: posts.updatedAt,
+      })
+      .from(posts)
+      .where(eq(posts.status, "published"))
+      .orderBy(desc(posts.featured), desc(posts.date), desc(posts.createdAt));
+    return rows.map((row) => ({
+      slug: row.slug,
+      date: row.date,
+      updatedAt: row.updatedAt.toISOString(),
+    }));
+  }
+
+  const items = await readLocalPosts();
+  return sortPosts(items.filter((p) => p.status === "published")).map((p) => ({
+    slug: p.slug,
+    date: p.date,
+    updatedAt: p.updatedAt,
+  }));
 }
 
 export async function getPostBySlug(

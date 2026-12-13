@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getActiveProjects } from "@/lib/projects-repository";
 import { WorkPageClient } from "@/components/WorkPageClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Selected Work",

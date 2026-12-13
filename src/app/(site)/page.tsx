@@ -1,20 +1,20 @@
 import React from "react";
-import { getPublishedPosts } from "@/lib/posts-repository";
+import { getPublishedPostSummaries } from "@/lib/posts-repository";
 import { getActiveClients } from "@/lib/clients-repository";
 import { getActiveProjects } from "@/lib/projects-repository";
 import { HomePageClient } from "@/components/HomePageClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const [posts, clients, projects] = await Promise.all([
-    getPublishedPosts(),
+    getPublishedPostSummaries({ limit: 3 }),
     getActiveClients(),
     getActiveProjects(),
   ]);
   return (
     <HomePageClient
-      latestPosts={posts.slice(0, 3)}
+      latestPosts={posts}
       clients={clients}
       projects={projects}
     />

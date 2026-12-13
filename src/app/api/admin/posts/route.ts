@@ -59,6 +59,7 @@ export async function POST(request: Request) {
     revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${created.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ post: created }, { status: 201 });
   } catch (error) {
