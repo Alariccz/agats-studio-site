@@ -21,6 +21,7 @@ export function getDb(): Database {
     const isBuild = process.env.NEXT_PHASE === "phase-production-build";
     const client = postgres(process.env.DATABASE_URL!, {
       max: isBuild ? 1 : 3,
+      max_pipeline: 1,
       idle_timeout: 20,
       connect_timeout: 15,
       prepare: false,
