@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getPostBySlug,
-  getPublishedPostSlugs,
   getRelatedPublishedPosts,
 } from "@/lib/posts-repository";
 import { ArticleView } from "@/components/ArticleView";
@@ -12,15 +11,6 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 
 const getCachedPost = cache(async (slug: string) => getPostBySlug(slug, false));
-
-export async function generateStaticParams() {
-  try {
-    const slugs = await getPublishedPostSlugs();
-    return slugs.map((item) => ({ slug: item.slug }));
-  } catch {
-    return [];
-  }
-}
 
 export async function generateMetadata({
   params,

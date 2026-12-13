@@ -18,8 +18,11 @@ export function getDb(): Database {
     throw new Error("DATABASE_URL is not configured.");
   }
   if (!globalForDb.__agatsDb) {
+    const isBuild = process.env.NEXT_PHASE === "phase-production-build";
     const client = postgres(process.env.DATABASE_URL!, {
-      max: 5,
+      max: isBuild ? 1 : 3,
+      idle_timeout: 20,
+      connect_timeout: 15,
       prepare: false,
     });
     globalForDb.__agatsSql = client;
