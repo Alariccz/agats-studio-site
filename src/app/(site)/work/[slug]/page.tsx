@@ -10,6 +10,10 @@ import { ProjectDetailView } from "@/components/ProjectDetailView";
 export const revalidate = 3600;
 export const dynamicParams = true;
 
+export function generateStaticParams() {
+  return [];
+}
+
 const getCachedProject = cache(async (slug: string) =>
   getProjectBySlug(slug, false)
 );

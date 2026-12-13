@@ -10,6 +10,10 @@ import { ArticleView } from "@/components/ArticleView";
 export const revalidate = 3600;
 export const dynamicParams = true;
 
+export function generateStaticParams() {
+  return [];
+}
+
 const getCachedPost = cache(async (slug: string) => getPostBySlug(slug, false));
 
 export async function generateMetadata({
