@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { inquiryCreateSchema } from "@/lib/validation";
 import { createInquiry } from "@/lib/inquiries-repository";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 async function sendOptionalEmailNotification(payload: {
   name: string;
@@ -41,7 +45,31 @@ async function sendOptionalEmailNotification(payload: {
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const ip = getClientIp(request);
+    const rl = checkRateLimit(`contact:${ip}`, {
+      limit: CONTACT_RATE_LIMIT,
+      windowMs: CONTACT_WINDOW_MS,
+    });
+
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: "Terlalu banyak pesan dikirim. Silakan coba lagi nanti.",
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec) },
+        }
+      );
+    }
+
+    const body = (await request.json()) as Record<string, unknown>;
+
+    // Silent honeypot drop for automated spam bots
+    if (typeof body?.website === "string" && body.website.trim().length > 0) {
+      return NextResponse.json({ ok: true }, { status: 200 });
+    }
+
     const parsed = inquiryCreateSchema.safeParse(body);
 
     if (!parsed.success) {

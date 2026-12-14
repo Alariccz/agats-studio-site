@@ -2,9 +2,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { asc, eq } from "drizzle-orm";
-import { getDb, hasDatabase } from "@/db";
+import { assertLocalStoreAllowed, getDb, hasDatabase } from "@/db";
 import { projects, type ProjectRow } from "@/db/schema";
-import { PROJECTS, type ProjectItem } from "@/lib/content";
+import type { ProjectItem } from "@/lib/content";
+import { isPlaceholderProject } from "@/lib/placeholders";
 import { slugify, type ProjectInput, type ProjectUpdateInput } from "@/lib/validation";
 
 export interface ManagedProject extends ProjectItem {
@@ -17,18 +18,6 @@ export interface ManagedProject extends ProjectItem {
 
 const LOCAL_DATA_DIR = path.join(process.cwd(), ".local-data");
 const LOCAL_PROJECTS_FILE = path.join(LOCAL_DATA_DIR, "projects.json");
-
-function defaultSeedProjects(): ManagedProject[] {
-  const now = new Date().toISOString();
-  return PROJECTS.map((p, idx) => ({
-    ...p,
-    featured: idx === 1,
-    active: true,
-    sortOrder: idx,
-    createdAt: now,
-    updatedAt: now,
-  }));
-}
 
 function rowToProject(row: ProjectRow): ManagedProject {
   return {
@@ -56,24 +45,21 @@ function rowToProject(row: ProjectRow): ManagedProject {
 }
 
 async function readLocalProjects(): Promise<ManagedProject[]> {
+  const mode = assertLocalStoreAllowed("projects", "read");
+  if (mode === "build-prerender") return [];
+
   try {
     const raw = await fs.readFile(LOCAL_PROJECTS_FILE, "utf8");
     const parsed = JSON.parse(raw) as ManagedProject[];
     if (Array.isArray(parsed)) return parsed;
   } catch {
-    // First run
+    // First run: start empty (no placeholder seeding)
   }
-  const seeded = defaultSeedProjects();
-  try {
-    await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
-    await fs.writeFile(LOCAL_PROJECTS_FILE, JSON.stringify(seeded, null, 2), "utf8");
-  } catch {
-    // Ignore read-only fs
-  }
-  return seeded;
+  return [];
 }
 
 async function writeLocalProjects(items: ManagedProject[]): Promise<void> {
+  assertLocalStoreAllowed("projects", "write");
   await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
   await fs.writeFile(LOCAL_PROJECTS_FILE, JSON.stringify(items, null, 2), "utf8");
 }
@@ -111,14 +97,17 @@ export function getProjectSlug(project: Pick<ProjectItem, "id" | "name">): strin
 }
 
 export async function getActiveProjects(): Promise<ManagedProject[]> {
-  return listProjects(true);
+  const active = await listProjects(true);
+  return active.filter((p) => !isPlaceholderProject(p));
 }
 
 export async function getProjectBySlug(
   slug: string,
   includeInactive = false
 ): Promise<ManagedProject | null> {
-  const all = await listProjects(!includeInactive);
+  const all = includeInactive
+    ? await listProjects(false)
+    : await getActiveProjects();
   const normalized = slug.toLowerCase();
   return (
     all.find(
@@ -167,6 +156,7 @@ export async function createProject(input: ProjectInput): Promise<ManagedProject
     return rowToProject(inserted);
   }
 
+  assertLocalStoreAllowed("projects", "write");
   const items = await readLocalProjects();
   const now = new Date().toISOString();
   const base = input.featured
@@ -242,6 +232,7 @@ export async function updateProject(
     return updated ? rowToProject(updated) : null;
   }
 
+  assertLocalStoreAllowed("projects", "write");
   const items = await readLocalProjects();
   const idx = items.findIndex((p) => p.id === id);
   if (idx === -1) return null;
@@ -297,6 +288,7 @@ export async function deleteProject(id: string): Promise<boolean> {
     return deleted.length > 0;
   }
 
+  assertLocalStoreAllowed("projects", "write");
   const items = await readLocalProjects();
   const next = items.filter((p) => p.id !== id);
   if (next.length === items.length) return false;

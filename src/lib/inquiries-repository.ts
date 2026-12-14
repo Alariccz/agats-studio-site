@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { desc, eq } from "drizzle-orm";
-import { getDb, hasDatabase } from "@/db";
+import { assertLocalStoreAllowed, getDb, hasDatabase } from "@/db";
 import { inquiries, type InquiryRow, type InquiryStatus } from "@/db/schema";
 import type { InquiryCreateInput } from "@/lib/validation";
 
@@ -34,6 +34,9 @@ function rowToInquiry(row: InquiryRow): ManagedInquiry {
 }
 
 async function readLocalInquiries(): Promise<ManagedInquiry[]> {
+  const mode = assertLocalStoreAllowed("inquiries", "read");
+  if (mode === "build-prerender") return [];
+
   try {
     const raw = await fs.readFile(LOCAL_INQUIRIES_FILE, "utf8");
     const parsed = JSON.parse(raw) as ManagedInquiry[];
@@ -45,6 +48,7 @@ async function readLocalInquiries(): Promise<ManagedInquiry[]> {
 }
 
 async function writeLocalInquiries(items: ManagedInquiry[]): Promise<void> {
+  assertLocalStoreAllowed("inquiries", "write");
   await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
   await fs.writeFile(LOCAL_INQUIRIES_FILE, JSON.stringify(items, null, 2), "utf8");
 }
@@ -93,6 +97,7 @@ export async function createInquiry(
     return rowToInquiry(inserted);
   }
 
+  assertLocalStoreAllowed("inquiries", "write");
   const items = await readLocalInquiries();
   const now = new Date().toISOString();
   const created: ManagedInquiry = {
@@ -123,6 +128,7 @@ export async function updateInquiryStatus(
     return updated ? rowToInquiry(updated) : null;
   }
 
+  assertLocalStoreAllowed("inquiries", "write");
   const items = await readLocalInquiries();
   const idx = items.findIndex((i) => i.id === id);
   if (idx === -1) return null;
@@ -146,6 +152,7 @@ export async function deleteInquiry(id: string): Promise<boolean> {
     return deleted.length > 0;
   }
 
+  assertLocalStoreAllowed("inquiries", "write");
   const items = await readLocalInquiries();
   const next = items.filter((i) => i.id !== id);
   if (next.length === items.length) return false;

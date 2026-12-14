@@ -2,9 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { asc, eq } from "drizzle-orm";
-import { getDb, hasDatabase } from "@/db";
+import { assertLocalStoreAllowed, getDb, hasDatabase } from "@/db";
 import { clients, type ClientLogoStyle, type ClientRow } from "@/db/schema";
-import { CLIENT_LOGOS } from "@/lib/content";
+import { isPlaceholderClient } from "@/lib/placeholders";
 import type { ClientInput, ClientUpdateInput } from "@/lib/validation";
 
 export interface ManagedClient {
@@ -23,22 +23,6 @@ export interface ManagedClient {
 const LOCAL_DATA_DIR = path.join(process.cwd(), ".local-data");
 const LOCAL_CLIENTS_FILE = path.join(LOCAL_DATA_DIR, "clients.json");
 
-function defaultSeedClients(): ManagedClient[] {
-  const now = new Date().toISOString();
-  return CLIENT_LOGOS.map((c, idx) => ({
-    id: `seed-client-${idx + 1}`,
-    name: c.name,
-    style: c.style,
-    logoUrl: undefined,
-    websiteUrl: undefined,
-    industry: "",
-    active: true,
-    sortOrder: idx,
-    createdAt: now,
-    updatedAt: now,
-  }));
-}
-
 function rowToClient(row: ClientRow): ManagedClient {
   return {
     id: row.id,
@@ -55,24 +39,21 @@ function rowToClient(row: ClientRow): ManagedClient {
 }
 
 async function readLocalClients(): Promise<ManagedClient[]> {
+  const mode = assertLocalStoreAllowed("clients", "read");
+  if (mode === "build-prerender") return [];
+
   try {
     const raw = await fs.readFile(LOCAL_CLIENTS_FILE, "utf8");
     const parsed = JSON.parse(raw) as ManagedClient[];
     if (Array.isArray(parsed)) return parsed;
   } catch {
-    // First run
+    // First run: start empty (no placeholder seeding)
   }
-  const seeded = defaultSeedClients();
-  try {
-    await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
-    await fs.writeFile(LOCAL_CLIENTS_FILE, JSON.stringify(seeded, null, 2), "utf8");
-  } catch {
-    // Ignore read-only fs
-  }
-  return seeded;
+  return [];
 }
 
 async function writeLocalClients(items: ManagedClient[]): Promise<void> {
+  assertLocalStoreAllowed("clients", "write");
   await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
   await fs.writeFile(LOCAL_CLIENTS_FILE, JSON.stringify(items, null, 2), "utf8");
 }
@@ -106,7 +87,8 @@ export async function listClients(onlyActive = false): Promise<ManagedClient[]> 
 }
 
 export async function getActiveClients(): Promise<ManagedClient[]> {
-  return listClients(true);
+  const active = await listClients(true);
+  return active.filter((c) => !isPlaceholderClient(c));
 }
 
 export async function createClient(input: ClientInput): Promise<ManagedClient> {
@@ -131,6 +113,7 @@ export async function createClient(input: ClientInput): Promise<ManagedClient> {
     return rowToClient(inserted);
   }
 
+  assertLocalStoreAllowed("clients", "write");
   const items = await readLocalClients();
   const now = new Date().toISOString();
   const created: ManagedClient = {
@@ -175,6 +158,7 @@ export async function updateClient(
     return updated ? rowToClient(updated) : null;
   }
 
+  assertLocalStoreAllowed("clients", "write");
   const items = await readLocalClients();
   const idx = items.findIndex((c) => c.id === id);
   if (idx === -1) return null;
@@ -211,6 +195,7 @@ export async function deleteClient(id: string): Promise<boolean> {
     return deleted.length > 0;
   }
 
+  assertLocalStoreAllowed("clients", "write");
   const items = await readLocalClients();
   const next = items.filter((c) => c.id !== id);
   if (next.length === items.length) return false;

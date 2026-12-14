@@ -395,7 +395,7 @@ export function ProjectsManagerClient({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Contoh: CLIENT ONE atau REBRANDING KOPI NUSANTARA"
+              placeholder="Contoh: REBRANDING KOPI NUSANTARA"
               className="w-full rounded-xl border border-[#1d2b25]/15 bg-[#f3f0ea]/30 px-3 py-2 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
             />
           </div>

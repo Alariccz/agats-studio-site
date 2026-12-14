@@ -173,7 +173,7 @@ export function HomePageClient({
       {/* SECTION 4: Featured Work List + Floating Cursor Preview */}
       <FeaturedWorkSection projects={projects} />
 
-      {/* SECTION 5: Clients Monumental Spring-Coil + 9.6 Badge + Marquee */}
+      {/* SECTION 5: Clients Partner Grid */}
       <ClientsSection showTestimonials={false} clients={clients} />
 
       {/* SECTION 6: Deep Forest Arch Studio Ethos Showcase */}

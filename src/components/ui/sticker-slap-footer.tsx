@@ -230,6 +230,9 @@ export interface StickerSlapFooterProps {
   stickers?: StickerSpec[]
   /** `[]` hides the credits pill. */
   credits?: Credit[]
+  /** Optional secondary pill next to credits (e.g. "privacy"). */
+  legalLabel?: string
+  legalHref?: string
   /** Minimum height. Any definite CSS length. */
   height?: string
   /** Caps the wordmark's height so short words don't get enormous. */
@@ -388,7 +391,7 @@ const CSS =
   ".ssf-st-btn:hover .ssf-sheen{transform:translateX(130%);transition:transform .9s cubic-bezier(.4,0,.2,1)}" +
   ".ssf-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--ssf-cream);opacity:0;pointer-events:none}" +
   // credits
-  ".ssf-credits{position:absolute;z-index:6;right:clamp(10px,1.2cqw,16px);bottom:clamp(10px,1.2cqw,16px)}" +
+  ".ssf-credits{position:absolute;z-index:6;right:clamp(10px,1.2cqw,16px);bottom:clamp(10px,1.2cqw,16px);display:flex;align-items:center;gap:8px}" +
   ".ssf-pill{display:block;padding:.3em .8em .34em;border-radius:999px;background:var(--ssf-ink);color:var(--ssf-paper);font-size:clamp(12px,1cqw,14px);font-weight:600;transition:transform .4s cubic-bezier(.2,1.6,.3,1),background .2s}" +
   ".ssf-pill:hover{transform:rotate(-5deg) scale(1.06)}" +
   ".ssf-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,80cqw);padding:14px 16px;border-radius:16px;background:var(--ssf-paper);color:var(--ssf-ink);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(10,16,60,.35);transform-origin:90% 100%;animation:ssf-popin .45s cubic-bezier(.2,1.5,.3,1)}" +
@@ -622,6 +625,8 @@ export default function StickerSlapFooter({
   socials = DEFAULT_SOCIALS,
   stickers = DEFAULT_STICKERS,
   credits = DEFAULT_CREDITS,
+  legalLabel,
+  legalHref,
   height = "100svh",
   wordmarkMaxHeight = "50svh",
   paper = "#f1ece4",
@@ -1145,9 +1150,9 @@ export default function StickerSlapFooter({
           </div>
         </div>
 
-        {credits.length > 0 && (
+        {(credits.length > 0 || (legalLabel && legalHref)) && (
           <div className="ssf-credits" ref={popRef}>
-            {open && (
+            {open && credits.length > 0 && (
               <ul className="ssf-pop">
                 {credits.map((c, i) => (
                   <li key={i}>
@@ -1157,15 +1162,26 @@ export default function StickerSlapFooter({
                 ))}
               </ul>
             )}
-            <button
-              type="button"
-              className="ssf-pill"
-              aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
-              style={{ "--end": round(endAt) + "s" } as React.CSSProperties}
-            >
-              credits
-            </button>
+            {legalLabel && legalHref && (
+              <a
+                className="ssf-pill"
+                {...linkProps(legalHref)}
+                style={{ "--end": round(endAt) + "s" } as React.CSSProperties}
+              >
+                {legalLabel}
+              </a>
+            )}
+            {credits.length > 0 && (
+              <button
+                type="button"
+                className="ssf-pill"
+                aria-expanded={open}
+                onClick={() => setOpen((o) => !o)}
+                style={{ "--end": round(endAt) + "s" } as React.CSSProperties}
+              >
+                credits
+              </button>
+            )}
           </div>
         )}
       </div>

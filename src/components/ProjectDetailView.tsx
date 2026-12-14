@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { ProjectItem } from "@/lib/content";
 import { slugify } from "@/lib/validation";
 import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
@@ -14,10 +13,97 @@ import {
 import { TransitionLink } from "@/components/PageTransition";
 import { ArticleProgressBar } from "@/components/ArticleProgressBar";
 
-gsap.registerPlugin(ScrollTrigger);
-
 function projectHref(project: Pick<ProjectItem, "id" | "name">): string {
   return `/work/${slugify(project.name) || project.id}/`;
+}
+
+function displayDomain(url: string | undefined, slug: string): string {
+  if (!url) return `agats.studio/work/${slug}`;
+  const cleaned = url.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+  return cleaned || `agats.studio/work/${slug}`;
+}
+
+function ScaledIframeViewport({
+  url,
+  title,
+  virtualWidth,
+  reloadKey,
+}: {
+  url: string;
+  title: string;
+  virtualWidth: number;
+  reloadKey: number;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+    const fallbackId = window.setTimeout(() => {
+      setLoaded(true);
+    }, 4000);
+    return () => window.clearTimeout(fallbackId);
+  }, [url, reloadKey]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setSize({ w: rect.width, h: rect.height });
+      }
+    };
+
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const scale = size.w > 0 ? size.w / virtualWidth : 1;
+  const scaledHeight =
+    size.h > 0 && scale > 0
+      ? Math.ceil(size.h / scale)
+      : Math.ceil((virtualWidth * 10) / 16);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative size-full overflow-hidden bg-[#f3f0ea]"
+    >
+      <iframe
+        key={`${url}-${reloadKey}`}
+        src={url}
+        title={title}
+        onLoad={() => setLoaded(true)}
+        loading="lazy"
+        style={{
+          width: `${virtualWidth}px`,
+          height: `${scaledHeight}px`,
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+        className="block border-0 bg-white"
+      />
+
+      <div
+        aria-hidden={loaded}
+        className={`absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#f3f0ea] text-[#1d2b25] transition-opacity duration-300 ${
+          loaded ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+      >
+        <AsteriskIcon className="spin-asterisk size-8 text-[#0f7a55]" />
+        <span className="text-[11px] font-semibold tracking-[0.16em] text-[#1d2b25]/70 uppercase">
+          LOADING LIVE SITE...
+        </span>
+      </div>
+    </div>
+  );
 }
 
 export function ProjectDetailView({
@@ -28,8 +114,40 @@ export function ProjectDetailView({
   related: ProjectItem[];
 }) {
   const articleRef = useRef<HTMLElement | null>(null);
-  const heroFrameRef = useRef<HTMLDivElement | null>(null);
-  const heroMediaRef = useRef<HTMLDivElement | null>(null);
+  const hasLiveUrl = Boolean(project.liveUrl);
+
+  const [layoutMode, setLayoutMode] = useState<"dual" | "desktop" | "mobile">(
+    "dual"
+  );
+  const [stageMode, setStageMode] = useState<"live" | "screens">(
+    hasLiveUrl ? "live" : "screens"
+  );
+  const [reloadKey, setReloadKey] = useState(0);
+  const [activeScreenIdx, setActiveScreenIdx] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  const projectSlug = slugify(project.name) || project.id;
+
+  const allScreens = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    const candidates = [project.photo, ...(project.gallery ?? [])];
+    for (const item of candidates) {
+      if (item && !seen.has(item)) {
+        seen.add(item);
+        list.push(item);
+      }
+    }
+    return list;
+  }, [project.photo, project.gallery]);
+
+  useEffect(() => {
+    setActiveScreenIdx(0);
+    setLayoutMode("dual");
+    setStageMode(project.liveUrl ? "live" : "screens");
+    setReloadKey(0);
+    setLightboxIdx(null);
+  }, [project.id, project.liveUrl]);
 
   useEffect(() => {
     if (!articleRef.current || prefersReducedMotion()) return;
@@ -51,32 +169,153 @@ export function ProjectDetailView({
           }
         );
       }
-
-      if (heroFrameRef.current && heroMediaRef.current) {
-        gsap.fromTo(
-          heroMediaRef.current,
-          { scale: 1.06 },
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroFrameRef.current,
-              start: "top 90%",
-              end: "bottom 20%",
-              scrub: true,
-            },
-          }
-        );
-      }
     }, articleRef);
 
     return () => ctx.revert();
   }, [project.id]);
 
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxIdx(null);
+      } else if (e.key === "ArrowRight" && allScreens.length > 1) {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev + 1) % allScreens.length
+        );
+      } else if (e.key === "ArrowLeft" && allScreens.length > 1) {
+        setLightboxIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + allScreens.length) % allScreens.length
+        );
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxIdx, allScreens.length]);
+
+  const currentScreen = allScreens[activeScreenIdx] ?? allScreens[0];
+  const domainText = displayDomain(project.liveUrl, projectSlug);
   const featuredNext = related[0];
   const secondaryRelated = related.slice(1);
   const hasNarrative = Boolean(
     project.challenge || project.solution || project.outcome
+  );
+
+  const renderDesktopFrame = (heightClass: string) => (
+    <div className="w-full overflow-hidden rounded-[18px] border border-[#f3f0ea]/20 bg-[#1d2b25] shadow-[0_32px_80px_rgba(29,43,37,0.38)] md:rounded-[22px]">
+      <div className="flex h-10 items-center justify-between border-b border-[#1d2b25]/12 bg-[#f3f0ea] px-4 md:h-11">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-[#ff9ec4]" />
+          <span className="size-2.5 rounded-full bg-[#0f7a55]" />
+          <span className="size-2.5 rounded-full bg-[#1d2b25]/25" />
+        </div>
+
+        <div className="flex max-w-[210px] items-center gap-2 truncate rounded-full bg-[#1d2b25]/6 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#1d2b25]/80 sm:max-w-[380px]">
+          {stageMode === "live" && project.liveUrl && (
+            <span
+              className="inline-block size-2 shrink-0 animate-pulse rounded-full bg-[#0f7a55]"
+              aria-hidden="true"
+            />
+          )}
+          <span className="truncate">{domainText}</span>
+        </div>
+
+        <div className="flex min-w-[60px] justify-end">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-semibold tracking-wider text-[#0f7a55] uppercase transition-colors hover:text-[#1d2b25]"
+            >
+              OPEN ↗
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div
+        className={`relative w-full overflow-hidden bg-[#f3f0ea] ${heightClass}`}
+      >
+        {stageMode === "live" && project.liveUrl ? (
+          <ScaledIframeViewport
+            url={project.liveUrl}
+            title={`${project.name} desktop live preview`}
+            virtualWidth={1440}
+            reloadKey={reloadKey}
+          />
+        ) : currentScreen ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={unsplashUrl(currentScreen, 1800)}
+            alt={`${project.name} desktop view ${activeScreenIdx + 1}`}
+            onClick={() => setLightboxIdx(activeScreenIdx)}
+            data-cursor="ZOOM"
+            className="size-full cursor-zoom-in object-cover object-top transition-transform duration-500 hover:scale-[1.015]"
+          />
+        ) : (
+          <PlaceholderArtwork
+            photo={project.photo}
+            palette={project.palette}
+            label={project.name}
+            sublabel={project.accentLabel}
+            variant="project"
+          />
+        )}
+      </div>
+    </div>
+  );
+
+  const renderMobileFrame = (wrapperClass: string, heightClass: string) => (
+    <div
+      className={`overflow-hidden rounded-[36px] border-[8px] border-[#1d2b25] bg-[#1d2b25] shadow-[0_32px_80px_rgba(29,43,37,0.42)] ${wrapperClass}`}
+    >
+      <div
+        className="flex h-7 items-center justify-center bg-[#1d2b25]"
+        aria-hidden="true"
+      >
+        <span className="h-1.5 w-16 rounded-full bg-[#f3f0ea]/20" />
+      </div>
+
+      <div
+        className={`relative w-full overflow-hidden bg-[#f3f0ea] ${heightClass}`}
+      >
+        {stageMode === "live" && project.liveUrl ? (
+          <ScaledIframeViewport
+            url={project.liveUrl}
+            title={`${project.name} mobile live preview`}
+            virtualWidth={390}
+            reloadKey={reloadKey}
+          />
+        ) : currentScreen ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={unsplashUrl(currentScreen, 1200)}
+            alt={`${project.name} mobile view ${activeScreenIdx + 1}`}
+            onClick={() => setLightboxIdx(activeScreenIdx)}
+            data-cursor="ZOOM"
+            className="size-full cursor-zoom-in object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+          />
+        ) : (
+          <PlaceholderArtwork
+            photo={project.photo}
+            palette={project.palette}
+            label={project.name}
+            sublabel={project.accentLabel}
+            variant="project"
+          />
+        )}
+      </div>
+    </div>
   );
 
   return (
@@ -216,24 +455,198 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        {/* Section 2: Architectural Arch Hero Visual */}
+        {/* Section 2: True-Scale Live Dual-Device Website Stage */}
         <div
-          ref={heroFrameRef}
           data-case-reveal
-          className="mt-10 overflow-hidden rounded-t-[84px] rounded-b-[24px] border border-[#1d2b25]/12 sm:rounded-t-[140px] md:mt-14 md:rounded-t-[200px] md:rounded-b-[32px]"
+          data-orange-section="true"
+          className="mt-10 rounded-[28px] bg-[#0f7a55] p-4 text-[#f3f0ea] sm:p-6 md:mt-14 md:rounded-[36px] md:p-8 lg:p-10"
         >
-          <div
-            ref={heroMediaRef}
-            className="relative aspect-[16/10] w-full will-change-transform md:aspect-[16/8.6]"
-          >
-            <PlaceholderArtwork
-              photo={project.photo}
-              palette={project.palette}
-              label={project.name}
-              sublabel={project.accentLabel}
-              variant="project"
-            />
+          {/* Top Stage Toolbar */}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div
+              role="group"
+              aria-label="Preview viewport layout"
+              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#1d2b25]/25 p-1"
+            >
+              {(
+                [
+                  ["dual", "DESKTOP + MOBILE"],
+                  ["desktop", "DESKTOP"],
+                  ["mobile", "MOBILE"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setLayoutMode(key)}
+                  aria-pressed={layoutMode === key}
+                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors sm:px-4 ${
+                    layoutMode === key
+                      ? "bg-[#f3f0ea] text-[#1d2b25]"
+                      : "text-[#f3f0ea]/80 hover:text-[#f3f0ea]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {project.liveUrl && (
+                <div
+                  role="group"
+                  aria-label="Showcase mode"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#1d2b25]/25 p-1"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setStageMode("live")}
+                    aria-pressed={stageMode === "live"}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors sm:px-4 ${
+                      stageMode === "live"
+                        ? "bg-[#ff9ec4] text-[#1d2b25]"
+                        : "text-[#f3f0ea]/80 hover:text-[#f3f0ea]"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block size-1.5 rounded-full ${
+                        stageMode === "live" ? "bg-[#0f7a55]" : "bg-[#ff9ec4]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>LIVE WEBSITE</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStageMode("screens")}
+                    aria-pressed={stageMode === "screens"}
+                    className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors sm:px-4 ${
+                      stageMode === "screens"
+                        ? "bg-[#ff9ec4] text-[#1d2b25]"
+                        : "text-[#f3f0ea]/80 hover:text-[#f3f0ea]"
+                    }`}
+                  >
+                    SCREENSHOTS
+                  </button>
+                </div>
+              )}
+
+              {stageMode === "live" && project.liveUrl ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setReloadKey((k) => k + 1)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#f3f0ea]/30 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#f3f0ea] uppercase transition-colors hover:border-[#ff9ec4] hover:bg-[#ff9ec4] hover:text-[#1d2b25]"
+                  >
+                    <span>↻ RELOAD</span>
+                  </button>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="VISIT"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f0ea] px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#1d2b25] uppercase transition-colors hover:bg-[#ff9ec4]"
+                  >
+                    <span>OPEN FULL SITE ↗</span>
+                  </a>
+                </>
+              ) : (
+                allScreens.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx(activeScreenIdx)}
+                    data-cursor="ZOOM"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#f3f0ea]/30 px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#f3f0ea] uppercase transition-colors hover:border-[#ff9ec4] hover:bg-[#ff9ec4] hover:text-[#1d2b25]"
+                  >
+                    <span>EXPAND ⤢</span>
+                  </button>
+                )
+              )}
+            </div>
           </div>
+
+          {/* Stage Body */}
+          {layoutMode === "dual" ? (
+            <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-7">
+              <div className="lg:col-span-9">
+                {renderDesktopFrame("h-[340px] sm:h-[460px] lg:h-[620px]")}
+              </div>
+              <div className="lg:col-span-3">
+                {renderMobileFrame(
+                  "mx-auto w-[260px] sm:w-[290px] lg:w-full max-w-[300px]",
+                  "h-[500px] lg:h-[580px]"
+                )}
+              </div>
+            </div>
+          ) : layoutMode === "desktop" ? (
+            renderDesktopFrame(
+              "h-[380px] sm:h-[540px] lg:h-[74vh] lg:min-h-[580px] lg:max-h-[820px]"
+            )
+          ) : (
+            renderMobileFrame(
+              "mx-auto w-full max-w-[390px]",
+              "h-[660px] sm:h-[720px]"
+            )
+          )}
+
+          {/* Bottom Stage Info / Filmstrip */}
+          {stageMode === "live" && project.liveUrl ? (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3f0ea]/15 pt-4 text-[11px] font-semibold tracking-[0.12em] text-[#f3f0ea]/80 uppercase">
+              <span>
+                INTERACTIVE LIVE PREVIEW · SCROLL &amp; CLICK DIRECTLY INSIDE
+                THE FRAME
+              </span>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#ff9ec4] underline underline-offset-4 transition-colors hover:text-[#f3f0ea]"
+              >
+                Site blocked in preview? Open in new tab ↗
+              </a>
+            </div>
+          ) : (
+            allScreens.length > 1 && (
+              <div className="mt-5 flex items-center gap-3 overflow-x-auto pb-1">
+                {allScreens.map((screen, idx) => {
+                  const isActive = idx === activeScreenIdx;
+                  return (
+                    <button
+                      key={`${screen}-${idx}`}
+                      type="button"
+                      onClick={() => setActiveScreenIdx(idx)}
+                      aria-label={`View website screen ${idx + 1}`}
+                      aria-pressed={isActive}
+                      className={`group relative shrink-0 overflow-hidden rounded-[12px] border-2 transition-all ${
+                        isActive
+                          ? "border-[#ff9ec4] ring-2 ring-[#ff9ec4]/40"
+                          : "border-[#f3f0ea]/25 opacity-75 hover:border-[#f3f0ea]/60 hover:opacity-100"
+                      }`}
+                    >
+                      <div className="relative h-16 w-28 bg-[#1d2b25] sm:h-20 sm:w-36">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={unsplashUrl(screen, 400)}
+                          alt={`${project.name} thumbnail ${idx + 1}`}
+                          loading="lazy"
+                          className="size-full object-cover object-top"
+                        />
+                        <span
+                          className={`absolute bottom-1.5 left-1.5 rounded-full px-2 py-0.5 font-headline text-xs tracking-wider tabular-nums ${
+                            isActive
+                              ? "bg-[#ff9ec4] text-[#1d2b25]"
+                              : "bg-[#1d2b25]/85 text-[#f3f0ea]"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )
+          )}
         </div>
 
         {/* Section 3: Asymmetric 12-Column Editorial Case Story */}
@@ -392,43 +805,84 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        {/* Section 4: Rhythmic 1+2 Magazine Gallery */}
+        {/* Section 4: Uncropped Scrollable Website Screens Gallery */}
         {project.gallery && project.gallery.length > 0 && (
           <div className="mt-16 space-y-8 border-t border-[#1d2b25]/15 pt-12 md:mt-24 md:pt-16">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-[#1d2b25]">
                 <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55]" />
-                <h2 className="h3-type">VISUAL SHOWCASE</h2>
+                <h2 className="h3-type">INTERFACE &amp; FULL-PAGE SHOWCASE</h2>
               </div>
               <span className="text-xs font-semibold tracking-[0.14em] text-[#1d2b25]/60 uppercase tabular-nums">
-                {String(project.gallery.length).padStart(2, "0")} FRAMES
+                {String(project.gallery.length).padStart(2, "0")} SCREENS ·
+                SCROLL OR CLICK TO ZOOM
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
               {project.gallery.map((imgUrl, idx) => {
                 const isWide = idx % 3 === 0;
+                const foundIdx = allScreens.indexOf(imgUrl);
+                const targetLightboxIdx = foundIdx >= 0 ? foundIdx : 0;
+
                 return (
                   <figure
                     key={`${imgUrl}-${idx}`}
-                    className={`group ${isWide ? "md:col-span-2" : ""}`}
+                    className={isWide ? "md:col-span-2" : ""}
                   >
-                    <div className="overflow-hidden rounded-[24px] border border-[#1d2b25]/10 md:rounded-[28px]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={unsplashUrl(imgUrl, isWide ? 1800 : 1200)}
-                        alt={`${project.name} showcase ${idx + 1}`}
-                        loading="lazy"
-                        className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
-                          isWide ? "aspect-[16/9]" : "aspect-[4/3]"
-                        }`}
-                      />
+                    <div
+                      className={
+                        isWide
+                          ? "rounded-[28px] bg-[#e7e2d8] p-4 sm:p-7 md:p-10"
+                          : "rounded-[24px] bg-[#e7e2d8] p-3.5 sm:p-5"
+                      }
+                    >
+                      <div className="overflow-hidden rounded-[16px] border border-[#1d2b25]/12 bg-[#f3f0ea] shadow-[0_18px_48px_rgba(29,43,37,0.12)] md:rounded-[20px]">
+                        <div className="flex h-9 items-center justify-between border-b border-[#1d2b25]/10 bg-[#f3f0ea] px-4">
+                          <div
+                            className="flex items-center gap-1.5"
+                            aria-hidden="true"
+                          >
+                            <span className="size-2 rounded-full bg-[#ff9ec4]" />
+                            <span className="size-2 rounded-full bg-[#0f7a55]" />
+                            <span className="size-2 rounded-full bg-[#1d2b25]/25" />
+                          </div>
+                          <span className="max-w-[180px] truncate text-[10px] font-semibold tracking-wider text-[#1d2b25]/60 uppercase sm:max-w-xs">
+                            {domainText}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setLightboxIdx(targetLightboxIdx)}
+                            className="text-[10px] font-semibold tracking-wider text-[#0f7a55] uppercase transition-colors hover:text-[#1d2b25]"
+                          >
+                            EXPAND FULL ⤢
+                          </button>
+                        </div>
+
+                        <div
+                          data-lenis-prevent=""
+                          className={`overflow-y-auto bg-white ${
+                            isWide ? "max-h-[700px]" : "max-h-[540px]"
+                          }`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={unsplashUrl(imgUrl, isWide ? 1800 : 1400)}
+                            alt={`${project.name} full-page interface ${idx + 1}`}
+                            loading="lazy"
+                            onClick={() => setLightboxIdx(targetLightboxIdx)}
+                            data-cursor="ZOOM"
+                            className="block h-auto w-full cursor-zoom-in"
+                          />
+                        </div>
+                      </div>
                     </div>
+
                     <figcaption className="mt-3 flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] text-[#1d2b25]/60 uppercase">
                       <span className="tabular-nums">
                         FIG. {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span>{project.name}</span>
+                      <span>SCROLL INSIDE FRAME OR CLICK TO ZOOM</span>
                     </figcaption>
                   </figure>
                 );
@@ -443,7 +897,7 @@ export function ProjectDetailView({
             <TransitionLink
               href={projectHref(featuredNext)}
               data-cursor="NEXT"
-              className="group grid grid-cols-1 items-center gap-8 border-y border-[#1d2b25]/20 py-10 transition-colors md:grid-cols-12 md:py-14 focus:outline-none"
+              className="group grid grid-cols-1 items-center gap-8 border-y border-[#1d2b25]/20 py-10 transition-colors focus:outline-none md:grid-cols-12 md:py-14"
             >
               <div className="md:col-span-7">
                 <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#0f7a55] uppercase">
@@ -571,6 +1025,76 @@ export function ProjectDetailView({
           </TransitionLink>
         </div>
       </div>
+
+      {/* Full-Resolution Lightbox Modal */}
+      {lightboxIdx !== null && allScreens[lightboxIdx] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.name} screen preview`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setLightboxIdx(null);
+          }}
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#1d2b25]/92 p-4 text-[#f3f0ea] backdrop-blur-sm md:p-8"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <span className="font-headline text-xl tracking-wider uppercase tabular-nums md:text-2xl">
+              {project.name} · SCREEN{" "}
+              {String(lightboxIdx + 1).padStart(2, "0")} /{" "}
+              {String(allScreens.length).padStart(2, "0")}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              className="rounded-full bg-[#ff9ec4] px-4 py-1.5 font-headline text-base tracking-wider text-[#1d2b25] uppercase transition-colors hover:bg-[#f3f0ea]"
+            >
+              CLOSE (ESC)
+            </button>
+          </div>
+
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightboxIdx(null);
+            }}
+            className="flex flex-1 items-center justify-center overflow-hidden py-4"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={unsplashUrl(allScreens[lightboxIdx], 2200)}
+              alt={`${project.name} full resolution view ${lightboxIdx + 1}`}
+              className="max-h-[78vh] max-w-full rounded-[16px] object-contain shadow-2xl"
+            />
+          </div>
+
+          <div className="flex items-center justify-center gap-3">
+            {allScreens.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx(
+                      (lightboxIdx - 1 + allScreens.length) % allScreens.length
+                    )
+                  }
+                  className="rounded-full border border-[#f3f0ea]/30 px-5 py-2 font-headline text-lg tracking-wider text-[#f3f0ea] uppercase transition-colors hover:border-[#ff9ec4] hover:bg-[#ff9ec4] hover:text-[#1d2b25]"
+                >
+                  ← PREV
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx((lightboxIdx + 1) % allScreens.length)
+                  }
+                  className="rounded-full border border-[#f3f0ea]/30 px-5 py-2 font-headline text-lg tracking-wider text-[#f3f0ea] uppercase transition-colors hover:border-[#ff9ec4] hover:bg-[#ff9ec4] hover:text-[#1d2b25]"
+                >
+                  NEXT →
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </article>
   );
 }

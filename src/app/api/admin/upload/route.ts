@@ -4,14 +4,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { put } from "@vercel/blob";
 import { getAdminSession } from "@/lib/auth";
-
-const ALLOWED_TYPES: Record<string, string> = {
-  "image/jpeg": ".jpg",
-  "image/png": ".png",
-  "image/webp": ".webp",
-  "image/avif": ".avif",
-  "image/gif": ".gif",
-};
+import { detectImageType } from "@/lib/image-magic";
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
@@ -32,30 +25,46 @@ export async function POST(request: Request) {
       );
     }
 
-    const ext = ALLOWED_TYPES[file.type];
-    if (!ext) {
+    if (file.size === 0 || file.size > MAX_BYTES) {
       return NextResponse.json(
-        { error: "Format gambar harus JPG, PNG, WebP, AVIF, atau GIF" },
+        { error: "Ukuran gambar harus antara 1 byte hingga 5 MB" },
         { status: 400 }
       );
     }
 
-    if (file.size > MAX_BYTES) {
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const detected = detectImageType(buffer);
+
+    if (!detected) {
       return NextResponse.json(
-        { error: "Ukuran gambar maksimal 5 MB" },
+        { error: "File bukan gambar valid (JPG, PNG, WebP, AVIF, atau GIF)" },
         { status: 400 }
       );
     }
 
-    const filename = `uploads/${Date.now()}-${randomUUID().slice(0, 8)}${ext}`;
+    if (file.type && file.type !== detected.mime) {
+      return NextResponse.json(
+        { error: "Tipe file tidak sesuai dengan isi gambar" },
+        { status: 400 }
+      );
+    }
+
+    const filename = `uploads/${Date.now()}-${randomUUID().slice(0, 8)}${detected.ext}`;
 
     // Production / Cloud: Vercel Blob when BLOB_READ_WRITE_TOKEN is present
     if (process.env.BLOB_READ_WRITE_TOKEN) {
-      const blob = await put(filename, file, {
+      const blob = await put(filename, buffer, {
         access: "public",
-        contentType: file.type,
+        contentType: detected.mime,
       });
       return NextResponse.json({ url: blob.url, storage: "vercel-blob" });
+    }
+
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: "Penyimpanan media produksi belum dikonfigurasi." },
+        { status: 503 }
+      );
     }
 
     // Local development fallback: save under public/uploads/
@@ -63,7 +72,6 @@ export async function POST(request: Request) {
     await fs.mkdir(uploadsDir, { recursive: true });
     const basename = path.basename(filename);
     const dest = path.join(uploadsDir, basename);
-    const buffer = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(dest, buffer);
 
     return NextResponse.json({

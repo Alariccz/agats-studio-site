@@ -289,6 +289,8 @@ export function SiteFooter() {
         { role: "disciplines", name: "strategy, identity & kinetic web" },
         { role: "copyright", name: "© 2026 Agats. All rights reserved." },
       ]}
+      legalLabel="privacy"
+      legalHref="/privacy/"
       height="clamp(640px, 88svh, 920px)"
       wordmarkMaxHeight="44svh"
       paper={AGATS_CREAM}

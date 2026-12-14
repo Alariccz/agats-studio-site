@@ -145,8 +145,6 @@ export const SITE_BRAND = {
   transitionLine2: "BOLD MOTION DNA",
 };
 
-export const HERO_WORDS = ["all-in-one", "creative", "digital", "branding"];
-
 export const SERVICES: ServiceItem[] = [
   {
     id: "performance-growth",
@@ -195,115 +193,14 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: "client-one",
-    photo: "photo-1496181133206-80ce9b88a853",
-    name: "CLIENT ONE",
-    category: "Digital Presence",
-    summary:
-      "We built a playful, instantly recognizable digital identity for Client One. Through expressive visuals, crisp copywriting, and curated creator partnerships, we turned everyday moments into a memorable brand launch.",
-    tags: [
-      "Social Media",
-      "Influencer Marketing",
-      "Creative Concepts",
-      "Digital Advertising",
-      "Creative Campaigns",
-      "Copywriting",
-      "Graphic Design",
-    ],
-    palette: ["#DCECE4", "#B8D9CA", "#0F7A55"],
-    accentLabel: "BRAND LAUNCH 01",
-    metrics: [
-      { label: "Campaign Reach", value: "2.4M+" },
-      { label: "Engagement Lift", value: "+64%" },
-    ],
-  },
-  {
-    id: "client-two",
-    photo: "photo-1760180139823-527522243bae",
-    name: "CLIENT TWO",
-    category: "Creative Solutions",
-    summary:
-      "Following the rebrand of Client Two, we designed an integrated awareness campaign built to make community impact visible and deeply human across digital channels, press, and out-of-home formats.",
-    tags: [
-      "Creative Concepts",
-      "Creative Campaigns",
-      "PR",
-      "Graphic Design",
-      "OOH",
-      "Social Media",
-      "Digital Advertising",
-    ],
-    palette: ["#F9E2EC", "#F4C4D8", "#FF9EC4"],
-    accentLabel: "AWARENESS 02",
-    metrics: [
-      { label: "Volunteer Signups", value: "3.1x" },
-      { label: "Earned Media", value: "48 Stories" },
-    ],
-  },
-  {
-    id: "client-three",
-    photo: "photo-1743228672550-8b8f22cf0031",
-    name: "CLIENT THREE",
-    category: "Performance & Growth",
-    summary:
-      "For Client Three's multi-market retail ecosystem, we paired always-on performance funnels with sharp editorial storytelling—driving measurable e-commerce growth and sustained brand loyalty.",
-    tags: [
-      "Social Media",
-      "Digital Advertising",
-      "E-Commerce",
-      "Copywriting",
-      "Content Creation",
-      "Creative Campaigns",
-      "Graphic Design",
-    ],
-    palette: ["#E3EDE8", "#C3DDD0", "#0F7A55"],
-    accentLabel: "RETAIL GROWTH 03",
-    metrics: [
-      { label: "ROAS Improvement", value: "+42%" },
-      { label: "Repeat Orders", value: "+29%" },
-    ],
-  },
-];
+export const PROJECTS: ProjectItem[] = [];
 
-export const CLIENT_LOGOS = [
-  { name: "NORTHLINE", style: "pill" as const },
-  { name: "KINETA", style: "bubble" as const },
-  { name: "SOLARIS", style: "arc" as const },
-  { name: "VELOUR", style: "box" as const },
-  { name: "CRESTED", style: "dot" as const },
-  { name: "MONOLITH", style: "underline" as const },
-  { name: "LUMINA", style: "pill" as const },
-  { name: "VERDANT", style: "arc" as const },
-];
+export const CLIENT_LOGOS: {
+  name: string;
+  style: "pill" | "bubble" | "arc" | "box" | "dot" | "underline";
+}[] = [];
 
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "t-1",
-    quote:
-      "“A HIGHLY PROFESSIONAL AND SKILLED TEAM WHOSE COMMUNICATION IS WARM AND APPROACHABLE. FROM THE START, THEY BUILT TRUST AND CREATED A SENSE OF CLARITY WHILE KEEPING A FRIENDLY, HUMAN APPROACH. WE TRULY FELT LIKE PARTNERS, NOT JUST CLIENTS.”",
-    author: "ELENA K., CLIENT ONE",
-    company: "CLIENT ONE",
-    monogram: "C1",
-  },
-  {
-    id: "t-2",
-    quote:
-      "“THE COLLABORATION WAS MARKED BY HIGH-QUALITY, THOUGHTFUL, AND TIMELY DELIVERY ACROSS EVERY MILESTONE. COMMUNICATION WAS FAST AND TRANSPARENT, BUILT ON MUTUAL TRUST AND A CLEAR FOCUS ON MEASURABLE OUTCOMES.”",
-    author: "MARKO V., CLIENT TWO",
-    company: "CLIENT TWO",
-    monogram: "C2",
-  },
-  {
-    id: "t-3",
-    quote:
-      "“THEIR ABILITY TO PAIR SHARP ANALYTICS WITH BOLD CREATIVE DIRECTION CHANGED HOW WE LAUNCH CAMPAIGNS. EVERY SPRINT FELT ENERGIZED, DECISIVE, AND ROOTED IN REAL AUDIENCE INSIGHT.”",
-    author: "SARA M., CLIENT THREE",
-    company: "CLIENT THREE",
-    monogram: "C3",
-  },
-];
+export const TESTIMONIALS: TestimonialItem[] = [];
 
 export const BLOG_POSTS: BlogPost[] = [
   {

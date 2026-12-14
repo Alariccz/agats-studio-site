@@ -56,28 +56,6 @@ export function AsteriskIcon({ className = "size-6" }: { className?: string }) {
   );
 }
 
-export function PinwheelIcon({ className = "size-20" }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 120 120"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      {Array.from({ length: 8 }).map((_, i) => (
-        <path
-          key={i}
-          d="M60 60 C60 32, 76 14, 96 20 C84 36, 76 46, 60 60 Z"
-          fill="currentColor"
-          transform={`rotate(${i * 45} 60 60)`}
-        />
-      ))}
-      <circle cx="60" cy="60" r="10" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function ScallopedBlobShape({ className = "size-full" }: { className?: string }) {
   return (
     <svg
@@ -89,79 +67,6 @@ export function ScallopedBlobShape({ className = "size-full" }: { className?: st
     >
       <path d="M70 6 C80 6, 86 15, 95 19 C104 23, 115 21, 121 29 C127 37, 124 47, 128 56 C132 65, 138 73, 134 83 C130 93, 120 96, 115 105 C110 114, 108 124, 98 128 C88 132, 80 126, 70 128 C60 130, 52 136, 42 131 C32 126, 30 115, 23 107 C16 99, 7 94, 6 83 C5 72, 13 65, 16 55 C19 45, 15 35, 22 27 C29 19, 40 21, 49 16 C58 11, 60 6, 70 6 Z" />
     </svg>
-  );
-}
-
-export function SpringCoilSvg({
-  className = "h-[0.72em] w-auto",
-  pathRef,
-}: {
-  className?: string;
-  pathRef?: React.RefObject<SVGPathElement | null>;
-}) {
-  const loops = 9;
-  const startX = 12;
-  const step = 42;
-  let d = `M ${startX} 76 C ${startX + 12} 96, ${startX + 34} 96, ${startX + 42} 76`;
-  for (let i = 0; i < loops; i++) {
-    const x = startX + 42 + i * step;
-    d += ` C ${x + 14} 42, ${x - 2} 14, ${x - 16} 18 C ${x - 30} 22, ${x - 26} 86, ${x + 4} 92 C ${x + 28} 96, ${x + 42} 76, ${x + step} 76`;
-  }
-  const endX = startX + 42 + loops * step;
-  d += ` C ${endX + 10} 76, ${endX + 18} 70, ${endX + 24} 64`;
-
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={`0 0 ${endX + 36} 112`}
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        ref={pathRef}
-        d={d}
-        stroke="#0f7a55"
-        strokeWidth="9.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function RatingBadgeSvg({ className = "size-36 md:size-44" }: { className?: string }) {
-  return (
-    <div className={`relative inline-flex items-center justify-center ${className}`}>
-      <div className="spin-badge absolute inset-0 text-[#ff9ec4]">
-        <ScallopedBlobShape className="size-full text-[#ff9ec4]" />
-        <svg
-          viewBox="0 0 140 140"
-          className="absolute inset-0 size-full"
-          aria-hidden="true"
-        >
-          <defs>
-            <path
-              id="ratingBadgeCircle"
-              d="M 70, 70 m -48, 0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0"
-            />
-          </defs>
-          <text
-            fill="#1d2b25"
-            fontSize="9.2"
-            fontFamily="var(--font-headline)"
-            letterSpacing="2.1"
-          >
-            <textPath href="#ratingBadgeCircle" startOffset="0%">
-              OVERALL CLIENT RATING SCORE • OVERALL CLIENT RATING SCORE •
-            </textPath>
-          </text>
-        </svg>
-      </div>
-      <span className="relative z-10 font-headline text-5xl leading-none text-[#1d2b25] md:text-6xl">
-        9.6
-      </span>
-    </div>
   );
 }
 

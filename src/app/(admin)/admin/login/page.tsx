@@ -4,11 +4,12 @@ import React, { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Lock, Mail } from "lucide-react";
+import { getSafeAdminRedirect } from "@/lib/safe-redirect";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextUrl = searchParams.get("next") || "/admin/";
+  const nextUrl = getSafeAdminRedirect(searchParams.get("next"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -82,7 +83,7 @@ function LoginForm() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@agats.studio"
+                placeholder="you@domain.com"
                 className="w-full rounded-xl border border-[#1d2b25]/20 bg-[#f3f0ea]/40 py-2.5 pr-4 pl-10 text-sm text-[#1d2b25] focus:border-[#0f7a55] focus:bg-white focus:outline-none"
               />
             </div>

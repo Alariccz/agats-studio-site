@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROJECTS, type ProjectItem } from "@/lib/content";
+import type { ProjectItem } from "@/lib/content";
 import { slugify } from "@/lib/validation";
 import {
   DUR,
@@ -21,7 +21,7 @@ export function FeaturedWorkSection({
 }: {
   projects?: ProjectItem[];
 }) {
-  const items = projects && projects.length > 0 ? projects : PROJECTS;
+  const items = projects ?? [];
   const sectionRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -39,7 +39,7 @@ export function FeaturedWorkSection({
 
   // One-by-one reveal & scroll-driven focus highlight across each project row
   useEffect(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || items.length === 0) return;
     const reduced = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
@@ -78,13 +78,13 @@ export function FeaturedWorkSection({
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [items.length]);
 
   // Floating cursor-following preview card with velocity tilt (desktop fine pointer only)
   useEffect(() => {
     const list = listRef.current;
     const preview = previewRef.current;
-    if (!list || !preview || prefersReducedMotion()) return;
+    if (!list || !preview || items.length === 0 || prefersReducedMotion()) return;
 
     const isCoarse =
       window.matchMedia("(pointer: coarse)").matches ||
@@ -131,7 +131,7 @@ export function FeaturedWorkSection({
         window.clearTimeout(rotResetTimerRef.current);
       }
     };
-  }, []);
+  }, [items.length]);
 
   // Show/hide floating preview card cleanly based on hovered collapsed row
   const showPreview = hoveredIdx !== null && expandedIndex === null;
@@ -164,6 +164,10 @@ export function FeaturedWorkSection({
     setHighlightedIndex(idx);
     setExpandedIndex((prev) => (prev === idx ? null : idx));
   };
+
+  if (items.length === 0) {
+    return null;
+  }
 
   const previewProject = hoveredIdx !== null ? items[hoveredIdx] ?? items[0] : items[0];
 

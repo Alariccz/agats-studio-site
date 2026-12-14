@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { and, desc, eq, ne } from "drizzle-orm";
-import { getDb, hasDatabase } from "@/db";
+import { assertLocalStoreAllowed, getDb, hasDatabase } from "@/db";
 import {
   posts,
   type PostContentType,
@@ -137,6 +137,11 @@ function stripPostBodies(post: ManagedPost): ManagedPost {
 }
 
 async function readLocalPosts(): Promise<ManagedPost[]> {
+  const mode = assertLocalStoreAllowed("posts", "read");
+  if (mode === "build-prerender") {
+    return defaultSeedPosts();
+  }
+
   try {
     const raw = await fs.readFile(LOCAL_POSTS_FILE, "utf8");
     const parsed = JSON.parse(raw) as ManagedPost[];
@@ -149,12 +154,13 @@ async function readLocalPosts(): Promise<ManagedPost[]> {
     await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
     await fs.writeFile(LOCAL_POSTS_FILE, JSON.stringify(seeded, null, 2), "utf8");
   } catch {
-    // Ignore read-only fs (e.g. preview build without DATABASE_URL)
+    // Ignore read-only fs in local dev
   }
   return seeded;
 }
 
 async function writeLocalPosts(items: ManagedPost[]): Promise<void> {
+  assertLocalStoreAllowed("posts", "write");
   await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
   await fs.writeFile(LOCAL_POSTS_FILE, JSON.stringify(items, null, 2), "utf8");
 }
@@ -399,6 +405,7 @@ export async function createPost(input: PostInput): Promise<ManagedPost> {
     return rowToManagedPost(inserted);
   }
 
+  assertLocalStoreAllowed("posts", "write");
   const items = await readLocalPosts();
   if (items.some((p) => p.slug === input.slug)) {
     throw new Error("SLUG_EXISTS");
@@ -484,6 +491,7 @@ export async function updatePost(
     return updated ? rowToManagedPost(updated) : null;
   }
 
+  assertLocalStoreAllowed("posts", "write");
   const items = await readLocalPosts();
   const idx = items.findIndex((p) => p.id === id);
   if (idx === -1) return null;
@@ -541,6 +549,7 @@ export async function deletePost(id: string): Promise<boolean> {
     return deleted.length > 0;
   }
 
+  assertLocalStoreAllowed("posts", "write");
   const items = await readLocalPosts();
   const nextItems = items.filter((p) => p.id !== id);
   if (nextItems.length === items.length) return false;

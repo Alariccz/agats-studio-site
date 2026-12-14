@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 
 export const SESSION_COOKIE_NAME = "agats_admin_session";
 const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 7; // 7 days
+const MIN_AUTH_SECRET_LENGTH = 32;
 
 export interface AdminSession {
   sub: string;
@@ -12,8 +13,12 @@ export interface AdminSession {
 }
 
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET || "agats-dev-fallback-secret-change-in-production-32chars";
+  const secret = process.env.AUTH_SECRET?.trim();
+  if (!secret || secret.length < MIN_AUTH_SECRET_LENGTH) {
+    throw new Error(
+      `AUTH_SECRET must be set and at least ${MIN_AUTH_SECRET_LENGTH} characters long.`
+    );
+  }
   return new TextEncoder().encode(secret);
 }
 
@@ -34,8 +39,9 @@ export async function verifyAdminSession(
   token: string | undefined
 ): Promise<AdminSession | null> {
   if (!token) return null;
+  const secretKey = getSecretKey();
   try {
-    const { payload } = await jwtVerify(token, getSecretKey());
+    const { payload } = await jwtVerify(token, secretKey);
     if (
       typeof payload.sub !== "string" ||
       typeof payload.email !== "string" ||
@@ -43,7 +49,10 @@ export async function verifyAdminSession(
     ) {
       return null;
     }
-    const role = payload.role === "editor" ? "editor" : "admin";
+    if (payload.role !== "admin" && payload.role !== "editor") {
+      return null;
+    }
+    const role: AdminSession["role"] = payload.role;
     return {
       sub: payload.sub,
       email: payload.email,

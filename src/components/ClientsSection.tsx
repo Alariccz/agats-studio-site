@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { CLIENT_LOGOS, TESTIMONIALS } from "@/lib/content";
+import { TESTIMONIALS } from "@/lib/content";
 import type { ManagedClient } from "@/lib/clients-repository";
 import {
   DUR,
@@ -24,33 +24,27 @@ export function ClientsSection({
   const quoteRef = useRef<HTMLDivElement | null>(null);
   const [quoteIdx, setQuoteIdx] = useState(0);
 
-  const displayClients =
-    clients && clients.length > 0
-      ? clients.map((c) => ({
-          id: c.id,
-          name: c.name,
-          style: c.style,
-          logoUrl: c.logoUrl,
-          websiteUrl: c.websiteUrl,
-        }))
-      : CLIENT_LOGOS.map((c, idx) => ({
-          id: `static-${idx}`,
-          name: c.name,
-          style: c.style,
-          logoUrl: undefined as string | undefined,
-          websiteUrl: undefined as string | undefined,
-        }));
+  const displayClients = (clients ?? []).map((c) => ({
+    id: c.id,
+    name: c.name,
+    style: c.style,
+    logoUrl: c.logoUrl,
+    websiteUrl: c.websiteUrl,
+  }));
+
+  const hasClients = !testimonialsOnly && displayClients.length > 0;
+  const hasTestimonials = showTestimonials && TESTIMONIALS.length > 0;
 
   useEffect(() => {
-    if (!showTestimonials) return;
+    if (!hasTestimonials || TESTIMONIALS.length <= 1) return;
     const id = window.setInterval(() => {
       setQuoteIdx((prev) => (prev + 1) % TESTIMONIALS.length);
     }, QUOTE_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [showTestimonials]);
+  }, [hasTestimonials]);
 
   useEffect(() => {
-    if (!quoteRef.current) return;
+    if (!hasTestimonials || !quoteRef.current) return;
     const reduced = prefersReducedMotion();
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -60,9 +54,15 @@ export function ClientsSection({
       );
     }, quoteRef);
     return () => ctx.revert();
-  }, [quoteIdx]);
+  }, [quoteIdx, hasTestimonials]);
 
-  const activeTestimonial = TESTIMONIALS[quoteIdx];
+  if (!hasClients && !hasTestimonials) {
+    return null;
+  }
+
+  const activeTestimonial = hasTestimonials
+    ? TESTIMONIALS[quoteIdx % TESTIMONIALS.length]
+    : null;
 
   return (
     <section
@@ -70,7 +70,7 @@ export function ClientsSection({
         testimonialsOnly ? "py-16 md:py-24" : "py-14 md:py-20"
       }`}
     >
-      {!testimonialsOnly && (
+      {hasClients && (
         <div className="mx-auto max-w-[1240px] px-[var(--padding-x)]">
           <div className="flex items-center gap-1.5 text-[#1d2b25]">
             <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55] md:size-6" />
@@ -78,19 +78,12 @@ export function ClientsSection({
           </div>
 
           <h2 className="display-type mt-8 flex flex-col text-[clamp(3rem,13.8vw,6.25rem)]! text-[#1d2b25] md:mt-12 md:text-[120px]! xl:text-[170px]!">
-            <span className="flex flex-wrap items-center gap-x-4 gap-y-3 md:gap-x-6">
-              <span>BRANDS WE</span>
-              <span className="inline-flex items-center gap-2.5 rounded-full bg-[#0f7a55] px-4 py-1.5 font-headline text-xl leading-none tracking-wider text-[#f3f0ea] sm:px-5 sm:py-2 sm:text-2xl md:px-7 md:py-3 md:text-5xl">
-                <AsteriskIcon className="spin-asterisk size-5 text-[#ff9ec4] md:size-7" />
-                <span className="tabular-nums">9.6 / 10</span>
-              </span>
-            </span>
+            <span>BRANDS WE</span>
             <span>
               GROW <span className="text-[#0f7a55]">WITH</span> PRIDE.
             </span>
           </h2>
 
-          {/* Hairline Partner Grid */}
           <div className="mt-12 grid grid-cols-2 border-t border-l border-[#1d2b25]/15 md:mt-16 md:grid-cols-4">
             {displayClients.map((logo, idx) => {
               const num = String(idx + 1).padStart(2, "0");
@@ -143,8 +136,7 @@ export function ClientsSection({
         </div>
       )}
 
-      {/* Testimonials carousel (shown on /about) */}
-      {showTestimonials && (
+      {hasTestimonials && activeTestimonial && (
         <div
           className={`mx-auto max-w-[1040px] px-[var(--padding-x)] text-center ${
             testimonialsOnly

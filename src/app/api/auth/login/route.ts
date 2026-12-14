@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { loginSchema } from "@/lib/validation";
 import { authenticateAdmin } from "@/lib/auth-server";
 import { getSessionCookieOptions, signAdminSession } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+const LOGIN_RATE_LIMIT = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
 export async function POST(request: Request) {
   try {
@@ -12,6 +16,26 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: parsed.error.issues[0]?.message || "Input tidak valid" },
         { status: 400 }
+      );
+    }
+
+    const ip = getClientIp(request);
+    const normalizedEmail = parsed.data.email.trim().toLowerCase();
+    const rl = checkRateLimit(`login:${ip}:${normalizedEmail}`, {
+      limit: LOGIN_RATE_LIMIT,
+      windowMs: LOGIN_WINDOW_MS,
+    });
+
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "Terlalu banyak percobaan login. Silakan coba lagi dalam beberapa menit.",
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec) },
+        }
       );
     }
 

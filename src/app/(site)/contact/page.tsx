@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 import { AsteriskIcon } from "@/components/Icons";
+import { TransitionLink } from "@/components/PageTransition";
 
 const PROJECT_SCOPES = [
   "Brand Identity",
@@ -36,6 +37,7 @@ export default function ContactPage() {
     message: "",
     scopes: [] as string[],
     budget: "",
+    website: "",
   });
 
   useEffect(() => {
@@ -131,10 +133,13 @@ export default function ContactPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name,
+          name:
+            formData.name.trim() ||
+            (mode === "quick" ? "Quick Note Visitor" : ""),
           email: formData.email,
           phone: "",
           message: composedMessage,
+          website: formData.website,
         }),
       });
       const data = await res.json();
@@ -159,6 +164,7 @@ export default function ContactPage() {
       message: "",
       scopes: [],
       budget: "",
+      website: "",
     });
   };
 
@@ -168,7 +174,6 @@ export default function ContactPage() {
       className="relative min-h-[82vh] bg-[#f3f0ea] px-[var(--padding-x)] pt-[112px] pb-20 text-[#1d2b25] md:pt-[152px] md:pb-28"
     >
       <div className="mx-auto max-w-[1160px]">
-        {/* Top Row: Eyebrow + Pill Mode Switcher */}
         <div
           data-contact-reveal
           className="flex flex-wrap items-center justify-between gap-4"
@@ -295,6 +300,23 @@ export default function ContactPage() {
             onSubmit={handleSubmit}
             className="mt-10 space-y-10 md:mt-14 md:space-y-12"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+            >
+              <label htmlFor="brief-website">Website</label>
+              <input
+                id="brief-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, website: e.target.value }))
+                }
+              />
+            </div>
             {/* Sentence 1: Identity */}
             <div
               data-contact-reveal
@@ -432,17 +454,24 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Action Bar */}
+            {errorMessage && (
+              <p className="rounded-xl border border-red-700/30 bg-red-50 px-4 py-3 text-sm text-red-800">
+                {errorMessage}
+              </p>
+            )}
+
             <div
               data-contact-reveal
               className="flex flex-wrap items-center justify-between gap-6 border-t border-[#1d2b25]/15 pt-8"
             >
-              <button
-                type="submit"
-                data-cursor="SEND"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#0f7a55] py-2.5 pr-3 pl-7 font-headline text-xl tracking-wider text-[#f3f0ea] uppercase transition-colors duration-200 hover:bg-[#1d2b25]"
-              >
-                <span>SEND IT OVER</span>
+              <div className="flex flex-col items-start gap-2.5">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  data-cursor="SEND"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#0f7a55] py-2.5 pr-3 pl-7 font-headline text-xl tracking-wider text-[#f3f0ea] uppercase transition-colors duration-200 hover:bg-[#1d2b25] disabled:opacity-50"
+                >
+                  <span>{submitting ? "SENDING..." : "SEND IT OVER"}</span>
                 <span
                   className="relative inline-flex size-9 items-center justify-center overflow-hidden rounded-full bg-[#ff9ec4] text-[#1d2b25]"
                   aria-hidden="true"
@@ -474,7 +503,18 @@ export default function ContactPage() {
                     />
                   </svg>
                 </span>
-              </button>
+                </button>
+                <p className="text-[11px] text-[#1d2b25]/60">
+                  We only use your note to reply. Read our{" "}
+                  <TransitionLink
+                    href="/privacy/"
+                    className="font-semibold text-[#0f7a55] underline underline-offset-2 hover:text-[#1d2b25]"
+                  >
+                    Privacy Policy
+                  </TransitionLink>
+                  .
+                </p>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -526,6 +566,26 @@ export default function ContactPage() {
               onSubmit={handleSubmit}
               className="grid grid-cols-1 items-end gap-6 border-t border-[#1d2b25]/15 pt-8 md:grid-cols-[1fr_1.4fr_auto]"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+              >
+                <label htmlFor="quick-website">Website</label>
+                <input
+                  id="quick-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      website: e.target.value,
+                    }))
+                  }
+                />
+              </div>
               <div className="border-b-2 border-[#1d2b25]/25 pb-1 transition-colors focus-within:border-[#0f7a55]">
                 <label
                   htmlFor="quick-email"
