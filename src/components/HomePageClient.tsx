@@ -219,7 +219,6 @@ export function HomePageClient({
         <BlogCardsGrid
           posts={latestPosts.slice(0, 3)}
           variant="on-blue"
-          shape="arch"
         />
       </section>
     </>

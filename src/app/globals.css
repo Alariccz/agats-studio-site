@@ -146,20 +146,6 @@ body {
   }
 }
 
-/* Scalloped / wavy arch card mask */
-.arch-card-shape {
-  border-radius: 999px 999px 0 0;
-}
-
-.scallop-mask {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M64,14 C84,-4 112,-4 128,16 C146,-4 174,-4 192,16 C208,-4 236,-4 256,14 C284,40 304,98 304,160 C304,222 284,280 256,306 C236,324 208,324 192,304 C174,324 146,324 128,304 C112,324 84,324 64,306 C36,280 16,222 16,160 C16,98 36,40 64,14 Z'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M64,14 C84,-4 112,-4 128,16 C146,-4 174,-4 192,16 C208,-4 236,-4 256,14 C284,40 304,98 304,160 C304,222 284,280 256,306 C236,324 208,324 192,304 C174,324 146,324 128,304 C112,324 84,324 64,306 C36,280 16,222 16,160 C16,98 36,40 64,14 Z'/%3E%3C/svg%3E");
-  mask-size: 100% 100%;
-  -webkit-mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-}
-
 /* Marquee animation (30s linear infinite, paused on hover) */
 @keyframes marquee-scroll {
   0% {

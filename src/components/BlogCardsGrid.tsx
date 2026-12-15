@@ -18,18 +18,14 @@ gsap.registerPlugin(ScrollTrigger);
 interface BlogCardsGridProps {
   posts: BlogPost[];
   variant?: "on-blue" | "on-cream";
-  shape?: "arch" | "scallop";
 }
 
 export function BlogCardsGrid({
   posts,
   variant = "on-cream",
-  shape = "arch",
 }: BlogCardsGridProps) {
   const gridRef = useRef<HTMLDivElement | null>(null);
 
-  // Cards remain naturally visible (opacity 1) before scroll so full-page captures never see blank areas;
-  // ScrollTrigger onEnter plays the crisp stagger lift reveal for scrolling visitors
   useEffect(() => {
     if (!gridRef.current) return;
     const reduced = prefersReducedMotion();
@@ -67,8 +63,8 @@ export function BlogCardsGrid({
       ref={gridRef}
       className={
         isOnBlue
-          ? "no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[var(--padding-x)] pb-2 md:mx-auto md:mt-14 md:grid md:max-w-[1200px] md:grid-cols-3 md:gap-12 md:overflow-visible lg:gap-16"
-          : "mt-10 grid grid-cols-2 gap-x-5 gap-y-12 md:mt-14 md:grid-cols-3 md:gap-x-10 md:gap-y-14"
+          ? "no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[var(--padding-x)] pb-2 md:mx-auto md:mt-14 md:grid md:max-w-[1200px] md:grid-cols-3 md:gap-8 md:overflow-visible lg:gap-10"
+          : "mt-10 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 md:mt-14 md:grid-cols-3 md:gap-x-8 md:gap-y-12"
       }
     >
       {posts.map((post) => (
@@ -77,7 +73,7 @@ export function BlogCardsGrid({
           data-blog-card=""
           className={
             isOnBlue
-              ? "w-[72%] shrink-0 snap-start sm:w-[46%] md:w-full"
+              ? "w-[76%] shrink-0 snap-start sm:w-[48%] md:w-full"
               : "w-full"
           }
         >
@@ -87,33 +83,30 @@ export function BlogCardsGrid({
             className="group block w-full text-left focus:outline-none"
           >
             <div
-              className={`relative aspect-[4/4.3] w-full overflow-hidden ${
-                shape === "arch" ? "arch-card-shape" : "scallop-mask"
+              className={`relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border md:rounded-[24px] ${
+                isOnBlue ? "border-[#f3f0ea]/15" : "border-[#1d2b25]/12"
               }`}
             >
               <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
                 <PlaceholderArtwork
                   photo={post.photo}
                   palette={[post.palette[0], post.palette[1], "#F3F0EA"]}
-                  sublabel={categoryLabelEn(post.categories[0])}
                   variant="editorial"
-                  bottomOverlay
-                  lightText
                 />
               </div>
             </div>
 
-            <div className="mt-4 text-center">
+            <div className="mt-4 text-left">
               <p
-                className={`text-xs ${
-                  isOnBlue ? "text-[#f3f0ea]/80" : "text-[#1d2b25]/70"
+                className={`text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                  isOnBlue ? "text-[#ff9ec4]" : "text-[#0f7a55]"
                 }`}
               >
                 {post.type} •{" "}
                 {post.categories.map(categoryLabelEn).join(", ")}
               </p>
               <h3
-                className={`mt-2 font-body text-[16px] font-semibold leading-snug md:text-[18px] ${
+                className={`mt-2 font-body text-[17px] leading-snug font-semibold md:text-[18px] ${
                   isOnBlue
                     ? "text-[#f3f0ea] group-hover:text-[#ff9ec4]"
                     : "text-[#1d2b25] group-hover:text-[#0f7a55]"
@@ -123,7 +116,7 @@ export function BlogCardsGrid({
               </h3>
               <p
                 className={`mt-2 text-xs ${
-                  isOnBlue ? "text-[#f3f0ea]/60" : "text-[#1d2b25]/55"
+                  isOnBlue ? "text-[#f3f0ea]/65" : "text-[#1d2b25]/60"
                 }`}
               >
                 {formatDateEn(post.date)} • {readTimeEn(post.readingMinutes)}

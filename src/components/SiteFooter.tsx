@@ -264,11 +264,11 @@ export function SiteFooter() {
       navHref="/work/"
       chatHref="/contact/"
       chatLabel="start a project"
-      jobsLabel="open roles"
+      jobsLabel="what we do"
       jobs={[
-        { title: "motion designer", href: "/about/" },
-        { title: "brand strategist", href: "/about/" },
-        { title: "creative developer", href: "/about/" },
+        { title: "brand identity", href: "/work/" },
+        { title: "web & motion", href: "/work/" },
+        { title: "growth & campaigns", href: "/contact/" },
       ]}
       officeLabel="studio"
       address={["yogyakarta, indonesia", "working worldwide"]}

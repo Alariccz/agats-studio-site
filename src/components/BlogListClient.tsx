@@ -228,7 +228,6 @@ export function BlogListClient({ posts }: { posts: ManagedPost[] }) {
             <BlogCardsGrid
               posts={displayedPosts}
               variant="on-cream"
-              shape="arch"
             />
           ) : (
             <div className="mt-12 rounded-[24px] border border-[#1d2b25]/15 bg-white/60 px-6 py-12 text-center">

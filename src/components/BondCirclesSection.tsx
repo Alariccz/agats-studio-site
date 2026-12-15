@@ -146,16 +146,19 @@ function BondCirclesSectionInner() {
                   <PlaceholderArtwork
                     photo={pillar.photo}
                     palette={pillar.palette}
-                    label={pillar.title}
-                    sublabel={pillar.caption}
                     variant="culture"
+                    bottomOverlay
                   />
                 </div>
               ))}
 
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#1d2b25]/55 via-[#1d2b25]/15 to-transparent" />
+
               <div className="pointer-events-none absolute bottom-5 left-5 z-20 inline-flex items-center gap-2 rounded-full bg-[#1d2b25]/88 px-4 py-1.5 text-xs font-medium tracking-wider text-[#f3f0ea] uppercase backdrop-blur-xs">
                 <span className="size-1.5 rounded-full bg-[#ff9ec4]" />
-                <span>{activePillar.caption}</span>
+                <span>
+                  {activePillar.caption} · {activePillar.title}
+                </span>
               </div>
             </div>
           </div>

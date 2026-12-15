@@ -12,10 +12,10 @@ import { PricingSection } from "@/components/PricingSection";
 
 const HERO_LINES = ["INSIDE", "AGATS."];
 
-const OPEN_ROLES = [
-  { num: "01", title: "MOTION DESIGNER", mode: "REMOTE / HYBRID" },
-  { num: "02", title: "BRAND STRATEGIST", mode: "REMOTE / HYBRID" },
-  { num: "03", title: "CREATIVE DEVELOPER", mode: "REMOTE / HYBRID" },
+const PROCESS_STEPS = [
+  { num: "01", title: "DISCOVERY & STRATEGY", tag: "WEEK 01" },
+  { num: "02", title: "DIRECTION & CRAFT", tag: "WEEKS 02–04" },
+  { num: "03", title: "BUILD, MOTION & LAUNCH", tag: "SHIP LIVE" },
 ] as const;
 
 const CULTURE_CARDS = [
@@ -103,48 +103,48 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 2: Careers on Emerald #0F7A55 */}
+      {/* SECTION 2: Studio Process on Emerald #0F7A55 */}
       <section
         data-orange-section="true"
-        className="relative flex min-h-[485px] items-center bg-[#0f7a55] py-14 text-[#f3f0ea] md:min-h-[540px] md:py-20"
+        className="relative flex min-h-[485px] items-center border-b border-[#f3f0ea]/15 bg-[#0f7a55] py-14 text-[#f3f0ea] md:min-h-[540px] md:py-20"
       >
         <div className="mx-auto w-full max-w-[1440px] px-[var(--padding-x)]">
           <div className="mb-10 flex items-center gap-1.5 text-[#f3f0ea]">
             <AsteriskIcon className="spin-asterisk size-5 text-[#ff9ec4] md:size-6" />
-            <p className="h3-type">OUR CAREERS</p>
+            <p className="h3-type">HOW WE WORK</p>
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-12">
             <div className="flex flex-col justify-between gap-8 md:col-span-7">
               <div>
                 <h2 className="h2-type max-w-[520px] text-[#f3f0ea]">
-                  GREAT WORK STARTS WITH THE RIGHT PEOPLE FINDING EACH OTHER.
+                  CLEAR PROCESS, SHARP CRAFT, ZERO FLUFF.
                 </h2>
                 <p className="mt-4 max-w-[500px] text-[15px] leading-relaxed text-[#f3f0ea]/90 md:text-base">
-                  If you&apos;re a curious mind, a bold creator, or someone who
-                  loves building meaningful digital experiences, reach out with
-                  an open application.
+                  From first discovery call to launch day, we work directly with
+                  founders and teams—fast, transparent, and obsessed with
+                  every detail.
                 </p>
               </div>
 
               <ul className="border-t border-[#f3f0ea]/20">
-                {OPEN_ROLES.map((role) => (
-                  <li key={role.num} className="border-b border-[#f3f0ea]/20">
+                {PROCESS_STEPS.map((step) => (
+                  <li key={step.num} className="border-b border-[#f3f0ea]/20">
                     <TransitionLink
                       href="/contact/"
-                      data-cursor="APPLY"
+                      data-cursor="START"
                       className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 transition-colors"
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="font-headline text-xl text-[#ff9ec4] tabular-nums">
-                          {role.num}
+                          {step.num}
                         </span>
                         <span className="font-headline text-2xl tracking-wide text-[#f3f0ea] uppercase transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-[#ff9ec4] md:text-3xl">
-                          {role.title}
+                          {step.title}
                         </span>
                       </span>
                       <span className="rounded-full border border-[#f3f0ea]/30 px-3 py-1 text-[11px] font-medium tracking-wider text-[#f3f0ea]/80 uppercase group-hover:border-[#ff9ec4] group-hover:text-[#ff9ec4]">
-                        {role.mode}
+                        {step.tag}
                       </span>
                     </TransitionLink>
                   </li>
@@ -155,30 +155,29 @@ export default function AboutPage() {
             <div className="flex md:col-span-5 md:justify-end">
               <TransitionLink
                 href="/contact/"
-                data-cursor="APPLY"
+                data-cursor="TALK"
                 className="group flex h-full min-h-[290px] w-full flex-col justify-between rounded-[28px] bg-[#ff9ec4] p-6 text-[#1d2b25] transition-transform duration-300 hover:-translate-y-1 md:max-w-[380px] md:p-8"
               >
                 <div className="flex items-center justify-between">
                   <AsteriskIcon className="size-10 text-[#1d2b25] transition-transform duration-500 group-hover:rotate-90" />
                   <span className="font-headline text-xl tracking-wider text-[#1d2b25]/60">
-                    01
+                    24H
                   </span>
                 </div>
 
                 <div className="mt-8 space-y-2">
                   <h3 className="font-headline text-[26px] uppercase">
-                    OPEN APPLICATION
+                    START A PROJECT
                   </h3>
                   <p className="text-[15px] leading-relaxed text-[#1d2b25]/90">
-                    We&apos;re always looking for new talent. If you&apos;re
-                    interested in a role that&apos;s not currently listed, send us
-                    a note and your portfolio—we&apos;ll keep you in mind as soon
-                    as it opens.
+                    Have a launch, rebrand, or custom web build in mind? Share a
+                    short brief and we&apos;ll reply with a clear scope,
+                    timeline, and estimate within 24 hours.
                   </p>
                 </div>
 
                 <span className="mt-6 inline-flex items-center gap-2 font-headline text-[19px] tracking-wider uppercase underline underline-offset-4">
-                  LET&apos;S CONNECT →
+                  TELL US YOUR BRIEF →
                 </span>
               </TransitionLink>
             </div>

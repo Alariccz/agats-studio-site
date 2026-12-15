@@ -9,21 +9,39 @@ import {
 import { unsplashUrl } from "@/components/Icons";
 
 interface MontageFrame {
-  photo: string; // Unsplash dummy photo id, swap for the real reel later
+  photo: string;
   title: string;
   subtitle: string;
   badge: string;
 }
 
 const MONTAGE_FRAMES: MontageFrame[] = [
-  { photo: "photo-1603201667141-5a2d4c673378", title: "AGATS REEL 01", subtitle: "STRATEGY & CRAFT", badge: "SCENE 01 / 05" },
-  { photo: "photo-1628494391268-c9935bc384d5", title: "MOTION LAB 02", subtitle: "INTERACTIVE SYSTEMS", badge: "SCENE 02 / 05" },
-  { photo: "photo-1790861286837-3580e5c91683", title: "WORKSHOP 03", subtitle: "RAPID PROTOTYPES", badge: "SCENE 03 / 05" },
-  { photo: "photo-1762430187249-fe08df17185c", title: "CAMPAIGN 04", subtitle: "BRAND STORYTELLING", badge: "SCENE 04 / 05" },
-  { photo: "photo-1758691737584-a8f17fb34475", title: "LAUNCH DAY 05", subtitle: "AGATS • PAPUA", badge: "SCENE 05 / 05" },
+  {
+    photo: "/images/studio/diverse.jpg",
+    title: "INSIDE AGATS",
+    subtitle: "MULTIDISCIPLINARY TEAM",
+    badge: "SCENE 01 / 04",
+  },
+  {
+    photo: "/images/studio/curious.jpg",
+    title: "STRATEGY & CRAFT",
+    subtitle: "BRAND & UI EXPLORATION",
+    badge: "SCENE 02 / 04",
+  },
+  {
+    photo: "/images/studio/built.jpg",
+    title: "DESIGN PRECISION",
+    subtitle: "BUILT TO MATTER",
+    badge: "SCENE 03 / 04",
+  },
+  {
+    photo: "/images/studio/click.jpg",
+    title: "CLIENT PARTNERSHIP",
+    subtitle: "AGATS · YOGYAKARTA",
+    badge: "SCENE 04 / 04",
+  },
 ];
 
-/** Photo montage with hard cuts between scenes (all frames stay mounted so cuts are instant). */
 export function HeroMontageVideo({
   className = "aspect-[4/3.6] rounded-[24px]",
 }: {
@@ -51,31 +69,64 @@ export function HeroMontageVideo({
 
   return (
     <div
-      role="img"
-      aria-label="Agats reel placeholder montage"
+      role="region"
+      aria-label="Agats Studio creative reel"
       className={`relative w-full overflow-hidden bg-[#1d2b25] shadow-sm ${className}`}
     >
       {MONTAGE_FRAMES.map((frame, idx) => (
+        // eslint-disable-next-line @next/next/no-img-element
         <img
           key={frame.photo}
           src={unsplashUrl(frame.photo, 1400)}
-          alt=""
-          className="absolute inset-0 size-full object-cover"
+          alt={frame.title}
+          className="absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out"
           style={{ opacity: idx === sceneIdx ? 1 : 0 }}
         />
       ))}
-      <div className="pointer-events-none absolute inset-0 bg-[#1d2b25]/30" />
 
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-        <span className="absolute top-5 left-5 rounded-full bg-[#1d2b25]/80 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#f3f0ea] uppercase">
-          {currentFrame.badge}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1d2b25]/75 via-[#1d2b25]/20 to-[#1d2b25]/10" />
+
+      <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2 sm:top-5">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#1d2b25]/85 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#f3f0ea] uppercase shadow-sm backdrop-blur-xs">
+          <span className="size-1.5 rounded-full bg-[#ff9ec4]" aria-hidden="true" />
+          <span className="tabular-nums">{currentFrame.badge}</span>
         </span>
-        <span className="font-headline text-4xl tracking-wide text-[#f3f0ea] drop-shadow-xs md:text-5xl">
-          {currentFrame.title}
-        </span>
-        <span className="mt-2 rounded-full bg-[#f3f0ea]/85 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#1d2b25] uppercase">
-          {currentFrame.subtitle}
-        </span>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-5 bottom-5 z-10 flex flex-wrap items-end justify-between gap-4 sm:inset-x-7 sm:bottom-6">
+        <div>
+          <span className="inline-block rounded-full bg-[#f3f0ea]/90 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#1d2b25] uppercase">
+            {currentFrame.subtitle}
+          </span>
+          <p className="mt-2 font-headline text-4xl leading-none tracking-wide text-[#f3f0ea] drop-shadow-xs md:text-5xl">
+            {currentFrame.title}
+          </p>
+        </div>
+
+        <div
+          className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-[#1d2b25]/70 px-2.5 py-2 backdrop-blur-xs"
+          role="tablist"
+          aria-label="Reel scenes"
+        >
+          {MONTAGE_FRAMES.map((frame, idx) => {
+            const active = idx === sceneIdx;
+            return (
+              <button
+                key={frame.photo}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Show ${frame.title}`}
+                onClick={() => setSceneIdx(idx)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  active
+                    ? "w-6 bg-[#ff9ec4]"
+                    : "w-2 bg-[#f3f0ea]/45 hover:bg-[#f3f0ea]/80"
+                }`}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );

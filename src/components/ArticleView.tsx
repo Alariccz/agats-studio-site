@@ -115,7 +115,7 @@ export function ArticleView({
   const readLabel = isEn ? readTimeEn(post.readingMinutes) : post.readTime;
 
   return (
-    <article className="article-fade-in relative min-h-screen bg-[#f3f0ea] px-4 pt-[140px] pb-[80px] text-[#1d2b25] md:px-5 md:pt-[160px] md:pb-[120px]">
+    <article className="article-fade-in relative min-h-screen bg-[#f3f0ea] px-4 pt-[calc(var(--nav-height)+18px)] pb-[80px] text-[#1d2b25] md:px-5 md:pt-[calc(var(--nav-height)+24px)] md:pb-[120px]">
       <ArticleProgressBar />
 
       <div className="mx-auto max-w-[1200px]">
@@ -129,7 +129,7 @@ export function ArticleView({
         </TransitionLink>
 
         {/* Header */}
-        <header className="mx-auto mt-10 max-w-[820px] text-center md:mt-14">
+        <header className="mx-auto mt-6 max-w-[820px] text-center md:mt-8">
           <p className="inline-flex rounded-full bg-[#0f7a55] px-4 py-1.5 text-xs font-semibold tracking-wider text-[#f3f0ea] uppercase">
             {post.categories.map(categoryLabelEn).join(" • ")}
           </p>
@@ -249,7 +249,6 @@ export function ArticleView({
           <BlogCardsGrid
             posts={related}
             variant="on-cream"
-            shape="arch"
           />
         </section>
       </div>
