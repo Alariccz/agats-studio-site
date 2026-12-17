@@ -1,9 +1,21 @@
 /** @type {import('next').NextConfig} */
+const r2PublicHost = (() => {
+  try {
+    return process.env.R2_PUBLIC_URL
+      ? new URL(process.env.R2_PUBLIC_URL).hostname
+      : null;
+  } catch {
+    return null;
+  }
+})();
+
+const r2CspOrigin = r2PublicHost ? ` https://${r2PublicHost}` : "";
+
 const cspReportOnly = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://*.public.blob.vercel-storage.com",
+  `img-src 'self' data: blob: https://images.unsplash.com https://*.public.blob.vercel-storage.com https://*.r2.dev${r2CspOrigin}`,
   "font-src 'self' data:",
   "connect-src 'self'",
   "frame-src 'self' https:",
@@ -44,6 +56,13 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      {
+        protocol: "https",
+        hostname: "**.r2.dev",
+      },
+      ...(r2PublicHost
+        ? [{ protocol: "https", hostname: r2PublicHost }]
+        : []),
     ],
   },
   async headers() {

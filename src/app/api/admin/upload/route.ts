@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { put } from "@vercel/blob";
 import { getAdminSession } from "@/lib/auth";
 import { detectImageType } from "@/lib/image-magic";
+import { hasR2Config, uploadToR2 } from "@/lib/r2";
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
@@ -49,9 +50,21 @@ export async function POST(request: Request) {
       );
     }
 
-    const filename = `uploads/${Date.now()}-${randomUUID().slice(0, 8)}${detected.ext}`;
+    const now = new Date();
+    const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+    const filename = `uploads/${ym}/${Date.now()}-${randomUUID().slice(0, 8)}${detected.ext}`;
 
-    // Production / Cloud: Vercel Blob when BLOB_READ_WRITE_TOKEN is present
+    // Primary Cloud Storage: Cloudflare R2 (zero egress CDN)
+    if (hasR2Config()) {
+      const url = await uploadToR2({
+        key: filename,
+        body: buffer,
+        contentType: detected.mime,
+      });
+      return NextResponse.json({ url, storage: "cloudflare-r2" });
+    }
+
+    // Fallback Cloud Storage: Vercel Blob when BLOB_READ_WRITE_TOKEN is present
     if (process.env.BLOB_READ_WRITE_TOKEN) {
       const blob = await put(filename, buffer, {
         access: "public",
