@@ -1,5 +1,4 @@
-import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
-
+/** @type {import('next').NextConfig} */
 const r2PublicHost = (() => {
   try {
     return process.env.R2_PUBLIC_URL
@@ -76,10 +75,4 @@ const nextConfig = {
   },
 };
 
-export default function config(phase) {
-  return {
-    ...nextConfig,
-    // Keep production prerenders out of the development server's route cache.
-    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
-  };
-}
+export default nextConfig;
