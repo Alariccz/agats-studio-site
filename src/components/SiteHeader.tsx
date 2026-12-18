@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import {
   DUR,
-  EASE_HEADER,
   EASE_OUT,
   STAGGER,
   prefersReducedMotion,
@@ -27,13 +26,13 @@ export function SiteHeader() {
   const headerRef = useRef<HTMLElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const linksWrapRef = useRef<HTMLUListElement | null>(null);
-  const openScrollYRef = useRef<number>(0);
-  const lastScrollYRef = useRef<number>(0);
   const instantCloseRef = useRef(false);
 
-  // Hide header on scroll-down / inside orange sections, show on scroll-up (0.4s, power2.out)
   useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
+    let anchor = Math.max(0, window.scrollY);
+    let frame = 0;
+    let concealed = false;
+    setHidden(false);
 
     const detectSurface = (): HeaderSurface => {
       if (typeof document.elementsFromPoint === "function") {
@@ -73,73 +72,46 @@ export function SiteHeader() {
       return isHome && window.scrollY <= 40 ? "emerald" : "cream";
     };
 
-    const isInsideOrangeSection = () => {
-      const headerMidY = 34;
-      const orangeSections = document.querySelectorAll<HTMLElement>(
-        "[data-orange-section='true']"
-      );
-      for (const el of orangeSections) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= headerMidY && rect.bottom >= headerMidY) {
-          return true;
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      const focused = headerRef.current?.querySelector(":focus-visible");
+      // Accumulate slow gestures and ignore small changes in direction.
+      if (menuOpen || focused || y <= 60) {
+        concealed = false;
+        anchor = y;
+      } else if (concealed) {
+        anchor = Math.max(anchor, y);
+        if (anchor - y >= 10) {
+          concealed = false;
+          anchor = y;
+        }
+      } else {
+        anchor = Math.min(anchor, y);
+        if (y >= 100 && y - anchor >= 24) {
+          concealed = true;
+          anchor = y;
         }
       }
-      return false;
+      setHidden(concealed);
+      if (!concealed && !menuOpen) {
+        setScrolled(y > 140);
+        setSurface(detectSurface());
+      }
     };
 
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollYRef.current;
-
-      setScrolled(currentY > 140);
-      setSurface(detectSurface());
-
-      if (menuOpen && Math.abs(currentY - openScrollYRef.current) > 120) {
-        setMenuOpen(false);
-      }
-
-      if (menuOpen || currentY <= 40) {
-        setHidden(false);
-      } else if (delta > 4) {
-        // Scrolling down: hide header cleanly
-        setHidden(true);
-      } else if (delta < -4) {
-        // Scrolling up: reveal header
-        setHidden(false);
-      } else if (isInsideOrangeSection() && currentY > 120) {
-        setHidden(true);
-      }
-
-      lastScrollYRef.current = currentY;
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
-
-    onScroll();
-    const rafId = window.requestAnimationFrame(() => {
-      setSurface(detectSurface());
-    });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [menuOpen, isHome, pathname]);
-
-  // Animate header visibility with measured timing (0.4s, power2.out)
-  useEffect(() => {
-    if (!headerRef.current) return;
-    const reduced = prefersReducedMotion();
-    const ctx = gsap.context(() => {
-      gsap.to(headerRef.current, {
-        yPercent: reduced ? 0 : hidden && !menuOpen ? -100 : 0,
-        opacity: hidden && !menuOpen ? 0 : 1,
-        duration: DUR.headerToggle,
-        ease: EASE_HEADER,
-      });
-    }, headerRef);
-    return () => ctx.revert();
-  }, [hidden, menuOpen]);
 
   useEffect(() => {
     instantCloseRef.current = true;
@@ -207,7 +179,6 @@ export function SiteHeader() {
   const handleToggle = () => {
     if (!menuOpen) {
       setHoveredHref(null);
-      openScrollYRef.current = window.scrollY;
       setHidden(false);
     } else {
       setHoveredHref(null);
@@ -250,7 +221,11 @@ export function SiteHeader() {
 
   return (
     <>
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 will-change-transform">
+      <header
+        ref={headerRef}
+        onFocusCapture={() => setHidden(false)}
+        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"}`}
+      >
         <nav
           aria-label="Main Navigation"
           className={`h-[var(--nav-height)] w-full transition-colors duration-300 ${navThemeClass}`}

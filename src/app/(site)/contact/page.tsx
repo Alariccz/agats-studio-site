@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { z } from "zod";
+import { PRICING_PLANS } from "@/lib/content";
 import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 import { AsteriskIcon } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
@@ -22,6 +24,19 @@ const BUDGET_TIERS = [
   "Flexible",
 ] as const;
 
+const DRAFT_KEY = "agats:contact-draft:v1";
+const draftSchema = z.object({
+  name: z.string(),
+  company: z.string(),
+  email: z.string(),
+  message: z.string(),
+  scopes: z.array(z.enum(PROJECT_SCOPES)),
+  budget: z.union([z.literal(""), z.enum(BUDGET_TIERS)]),
+  mode: z.enum(["brief", "quick"]),
+  packageName: z.string(),
+  planId: z.string().nullable(),
+});
+
 export default function ContactPage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [mode, setMode] = useState<"brief" | "quick">("brief");
@@ -30,6 +45,8 @@ export default function ContactPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [studioTime, setStudioTime] = useState("");
+  const [packageName, setPackageName] = useState("");
+  const [draftReady, setDraftReady] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -39,6 +56,46 @@ export default function ContactPage() {
     budget: "",
     website: "",
   });
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("plan");
+    const plan = PRICING_PLANS.find((item) => item.id === id);
+    let draft;
+    try {
+      draft = draftSchema.safeParse(JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null")).data;
+    } catch {
+      // The form also works without browser storage.
+    }
+    if (draft) {
+      const { mode, packageName, planId, ...fields } = draft;
+      setFormData({ ...fields, website: "" });
+      setMode(mode);
+      setPackageName(packageName);
+    }
+    if (plan && draft?.planId !== id) {
+      setMode("brief");
+      setPackageName(plan.name);
+      setFormData((prev) => ({ ...prev, scopes: ["Motion & Web"] }));
+    }
+    setDraftReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!draftReady) return;
+    const { name, company, email, message, scopes, budget } = formData;
+    try {
+      if (submitted) {
+        sessionStorage.removeItem(DRAFT_KEY);
+        return;
+      }
+      const planId = new URLSearchParams(window.location.search).get("plan");
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        name, company, email, message, scopes, budget, mode, packageName, planId,
+      }));
+    } catch {
+      // Storage may be blocked or full.
+    }
+  }, [draftReady, formData, mode, packageName, submitted]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -122,6 +179,7 @@ export default function ContactPage() {
     setErrorMessage(null);
 
     const metaLines: string[] = [];
+    if (packageName) metaLines.push(`Package: ${packageName}`);
     if (formData.company.trim()) metaLines.push(`Company: ${formData.company.trim()}`);
     if (formData.scopes.length > 0) metaLines.push(`Scope: ${formData.scopes.join(", ")}`);
     if (formData.budget) metaLines.push(`Budget: ${formData.budget}`);
@@ -156,6 +214,7 @@ export default function ContactPage() {
   };
 
   const resetForm = () => {
+    setPackageName("");
     setSubmitted(false);
     setFormData({
       name: "",
@@ -193,6 +252,7 @@ export default function ContactPage() {
               role="tab"
               aria-selected={mode === "brief"}
               onClick={() => {
+                if (submitted) resetForm();
                 setMode("brief");
                 setSubmitted(false);
               }}
@@ -209,6 +269,7 @@ export default function ContactPage() {
               role="tab"
               aria-selected={mode === "quick"}
               onClick={() => {
+                if (submitted) resetForm();
                 setMode("quick");
                 setSubmitted(false);
               }}
@@ -317,6 +378,16 @@ export default function ContactPage() {
                 }
               />
             </div>
+            {packageName && (
+              <button
+                type="button"
+                aria-label={`Remove ${packageName} package`}
+                onClick={() => setPackageName("")}
+                className="mb-6 rounded-full bg-[#0f7a55] px-5 py-3 font-semibold text-[#f3f0ea]"
+              >
+                {packageName} package <span aria-hidden="true">×</span>
+              </button>
+            )}
             {/* Sentence 1: Identity */}
             <div
               data-contact-reveal

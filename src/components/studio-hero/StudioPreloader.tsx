@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useId, useRef } from "react";
+import React, { useLayoutEffect, useId, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AsteriskIcon, ScallopedBlobShape } from "@/components/Icons";
 import { SITE_BRAND } from "@/lib/content";
-import { EASE_PINWHEEL_IN } from "@/lib/motion";
+import { EASE_PINWHEEL_IN, prefersReducedMotion } from "@/lib/motion";
 import { AgatsSquircleMark } from "./AgatsSquircleMark";
 import {
   AGATS_EMERALD,
@@ -52,7 +52,7 @@ export function StudioPreloader({
   const onRevealCompleteRef = useRef(onRevealComplete);
   onRevealCompleteRef.current = onRevealComplete;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const overlay = overlayRef.current;
     const lockup = lockupRef.current;
     const scallop = scallopRef.current;
@@ -76,6 +76,16 @@ export function StudioPreloader({
       return;
     }
 
+    const sessionKey = "agats:preloader-seen";
+    try {
+      if (sessionStorage.getItem(sessionKey)) {
+        onRevealCompleteRef.current();
+        return;
+      }
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+    overlay.style.display = "flex";
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -88,6 +98,27 @@ export function StudioPreloader({
     raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
         if (cancelled) return;
+        try {
+          sessionStorage.setItem(sessionKey, "1");
+        } catch {
+          // The shared site layout still keeps it dismissed during navigation.
+        }
+
+        if (prefersReducedMotion()) {
+          overlay.dataset.simple = "true";
+          ctx = gsap.context(() => {
+            gsap.to(overlay, {
+              delay: 0.95,
+              duration: 0.2,
+              opacity: 0,
+              onComplete: () => {
+                window.dispatchEvent(new CustomEvent("agats:preloader-done"));
+                onRevealCompleteRef.current();
+              },
+            });
+          }, overlayRef);
+          return;
+        }
 
         ctx = gsap.context(() => {
           const computedGap =
@@ -424,6 +455,7 @@ export function StudioPreloader({
               },
               3.76
             );
+          tl.duration(1.25);
         }, overlayRef);
       });
     });
@@ -445,8 +477,9 @@ export function StudioPreloader({
       data-preloader="true"
       aria-hidden="true"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-[#f3f0ea] text-[#1d2b25] select-none"
-      style={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      style={{ display: "none", clipPath: "inset(0% 0% 0% 0%)" }}
     >
+      <span className="simple-intro font-headline text-6xl uppercase">{SITE_BRAND.name}</span>
       {/* Top-Left Agats Editorial Header Tag */}
       <div
         ref={chromeTopRef}

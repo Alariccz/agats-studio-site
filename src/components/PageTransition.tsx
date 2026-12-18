@@ -49,6 +49,24 @@ export function PageTransitionProvider({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const positions = useRef(new Map<string, number>());
+  const historyTarget = useRef<number | null>(null);
+  const activeUrl = useRef("");
+  useEffect(() => {
+    activeUrl.current = location.href;
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    const onPop = () => {
+      positions.current.set(activeUrl.current, window.scrollY);
+      activeUrl.current = location.href;
+      historyTarget.current = positions.current.get(location.href) ?? 0;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => {
+      history.scrollRestoration = previous;
+      window.removeEventListener("popstate", onPop);
+    };
+  }, []);
   const pinkPanelRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const line1Ref = useRef<HTMLSpanElement | null>(null);
@@ -219,6 +237,8 @@ export function PageTransitionProvider({
         return;
       }
 
+      positions.current.set(location.href, window.scrollY);
+      historyTarget.current = null;
       if (prefersReducedMotion() || !panelRef.current) {
         router.push(href);
         return;
@@ -348,6 +368,7 @@ export function PageTransitionProvider({
   // Sync reveal with Next.js pathname update & handle browser back/forward
   useEffect(() => {
     const current = normalizePath(pathname || "/");
+    activeUrl.current = location.href;
 
     if (phaseRef.current === "waiting") {
       if (targetPathRef.current === null || current === targetPathRef.current) {
@@ -377,12 +398,13 @@ export function PageTransitionProvider({
         }, holdMs);
       }
     } else if (phaseRef.current === "idle") {
-      window.dispatchEvent(new CustomEvent("agats:scroll-reset"));
-      window.scrollTo(0, 0);
+      const top = historyTarget.current ?? 0;
+      historyTarget.current = null;
       const id = window.requestAnimationFrame(() => {
         ScrollTrigger.refresh();
+        window.dispatchEvent(new CustomEvent("agats:scroll-reset", { detail: top }));
       });
-      rafIdsRef.current.push(id);
+      return () => window.cancelAnimationFrame(id);
     }
   }, [pathname, runReveal]);
 

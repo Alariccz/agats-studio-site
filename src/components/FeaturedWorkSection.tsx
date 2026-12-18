@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useNearViewport } from "./useNearViewport";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { ProjectItem } from "@/lib/content";
 import { slugify } from "@/lib/validation";
@@ -23,6 +24,8 @@ export function FeaturedWorkSection({
 }) {
   const items = projects ?? [];
   const sectionRef = useRef<HTMLElement | null>(null);
+  const near = useNearViewport(sectionRef);
+  const revealed = useRef(false);
   const listRef = useRef<HTMLDivElement | null>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const detailRef = useRef<HTMLDivElement | null>(null);
@@ -39,18 +42,19 @@ export function FeaturedWorkSection({
 
   // One-by-one reveal & scroll-driven focus highlight across each project row
   useEffect(() => {
-    if (!sectionRef.current || items.length === 0) return;
+    if (!near || !sectionRef.current || items.length === 0) return;
     const reduced = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
       const rows = rowRefs.current.filter(Boolean) as HTMLDivElement[];
 
-      if (!reduced && rows.length > 0) {
+      if (!reduced && !revealed.current && rows.length > 0) {
         ScrollTrigger.create({
           trigger: sectionRef.current,
           start: "top 82%",
           once: true,
           onEnter: () => {
+            revealed.current = true;
             gsap.fromTo(
               rows,
               { opacity: 0.2, y: 36 },
@@ -78,13 +82,13 @@ export function FeaturedWorkSection({
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [items.length]);
+  }, [items.length, near]);
 
   // Floating cursor-following preview card with velocity tilt (desktop fine pointer only)
   useEffect(() => {
     const list = listRef.current;
     const preview = previewRef.current;
-    if (!list || !preview || items.length === 0 || prefersReducedMotion()) return;
+    if (!near || !list || !preview || items.length === 0 || prefersReducedMotion()) return;
 
     const isCoarse =
       window.matchMedia("(pointer: coarse)").matches ||
@@ -131,20 +135,26 @@ export function FeaturedWorkSection({
         window.clearTimeout(rotResetTimerRef.current);
       }
     };
-  }, [items.length]);
+  }, [items.length, near]);
 
   // Show/hide floating preview card cleanly based on hovered collapsed row
-  const showPreview = hoveredIdx !== null && expandedIndex === null;
+  const showPreview = near && hoveredIdx !== null && expandedIndex === null;
   useEffect(() => {
     const preview = previewRef.current;
     if (!preview) return;
-    gsap.to(preview, {
+    if (!near) {
+      preview.style.opacity = "0";
+      setHoveredIdx(null);
+      return;
+    }
+    const tween = gsap.to(preview, {
       scale: showPreview ? 1 : 0.85,
       opacity: showPreview ? 1 : 0,
       duration: 0.25,
       ease: EASE_OUT,
     });
-  }, [showPreview]);
+    return () => { tween.kill(); };
+  }, [showPreview, near]);
 
   // Animate detail panel when a user clicks an item open
   useEffect(() => {

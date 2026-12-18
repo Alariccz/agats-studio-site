@@ -102,7 +102,7 @@ export function PricingSection() {
                   <p className="font-headline text-[22px] uppercase">{plan.timeline}</p>
                 </div>
                 <TransitionLink
-                  href="/contact/"
+                  href={`/contact/?plan=${plan.id}`}
                   data-cursor="TALK"
                   className="font-headline text-[20px] tracking-wider uppercase underline underline-offset-4 transition-opacity hover:opacity-70"
                 >

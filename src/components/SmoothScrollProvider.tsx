@@ -11,8 +11,16 @@ gsap.registerPlugin(ScrollTrigger);
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (prefersReducedMotion()) {
+      document.documentElement.classList.add("light-motion");
       ScrollTrigger.refresh();
-      return;
+      const reset = (event: Event) => window.scrollTo(0, (event as CustomEvent<number>).detail ?? 0);
+      window.addEventListener("agats:scroll-top", reset);
+      window.addEventListener("agats:scroll-reset", reset);
+      return () => {
+        document.documentElement.classList.remove("light-motion");
+        window.removeEventListener("agats:scroll-top", reset);
+        window.removeEventListener("agats:scroll-reset", reset);
+      };
     }
 
     const lenis = new Lenis({
@@ -27,9 +35,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       lenis.raf(time * 1000);
     };
 
-    const handleScrollReset = () => {
-      lenis.scrollTo(0, { immediate: true, force: true });
-      window.scrollTo(0, 0);
+    const handleScrollReset = (event: Event) => {
+      const top = (event as CustomEvent<number>).detail ?? 0;
+      lenis.resize();
+      lenis.scrollTo(top, { immediate: true, force: true });
     };
 
     const handleScrollTop = () => {

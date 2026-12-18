@@ -61,7 +61,14 @@ export function getCharTilt(index: number): number {
   return CHAR_TILTS[index % CHAR_TILTS.length];
 }
 
+// Memory is reported in GiB and isn't exposed by every mobile browser.
+export function isLimitedMobile(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia("(pointer: coarse)").matches) return false;
+  const { deviceMemory, hardwareConcurrency } = navigator as Navigator & { deviceMemory?: number };
+  return (deviceMemory !== undefined && deviceMemory <= 4) || hardwareConcurrency <= 4;
+}
+
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return isLimitedMobile() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

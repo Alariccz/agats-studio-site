@@ -14,6 +14,7 @@ import {
 } from "@/lib/motion";
 import { AsteriskIcon } from "@/components/Icons";
 import { AgatsHeroSection } from "@/components/AgatsHeroSection";
+import { useNearViewport } from "./useNearViewport";
 import { TransitionLink } from "@/components/PageTransition";
 import { ServicesSection } from "@/components/ServicesSection";
 import { FeaturedWorkSection } from "@/components/FeaturedWorkSection";
@@ -33,6 +34,7 @@ export function HomePageClient({
   projects?: ProjectItem[];
 }) {
   const manifestoRef = useRef<HTMLElement | null>(null);
+  const nearManifesto = useNearViewport(manifestoRef);
   const waveSvgRef = useRef<SVGSVGElement | null>(null);
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const manifestoH2Ref = useRef<HTMLHeadingElement | null>(null);
@@ -51,8 +53,10 @@ export function HomePageClient({
     }
 
     const reduced = prefersReducedMotion();
+    if (!reduced && !nearManifesto) return;
     const ctx = gsap.context(() => {
       if (reduced) {
+        gsap.set(manifestoRef.current, { height: "auto" });
         gsap.set(waveSvgRef.current, { opacity: 0 });
         gsap.set(manifestoH2Ref.current, { opacity: 1, y: 0 });
         return;
@@ -111,7 +115,7 @@ export function HomePageClient({
     }, manifestoRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [nearManifesto]);
 
   return (
     <>
@@ -169,6 +173,29 @@ export function HomePageClient({
 
       {/* SECTION 2 & 3: Services Accordion + Emerald Pill CTA */}
       <ServicesSection />
+
+      <section className="relative bg-[#f3f0ea] px-[var(--padding-x)] py-16 text-[#1d2b25] md:py-24">
+        <h2 className="h3-type flex items-center gap-2">
+          <AsteriskIcon className="spin-asterisk size-6 text-[#0f7a55]" />
+          OUR PROCESS
+        </h2>
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Discovery", "We meet with you to understand your audience, agree on goals, and set the scope and timeline."],
+            ["Design", "We sketch the structure and explore visual directions. Your feedback shapes the design we take into production."],
+            ["Production", "We build the pages, create motion, and test the experience across phones and desktops."],
+            ["Delivery", "We review the final details with you, launch the site, and show your team how to keep it updated."],
+          ].map(([step, description], index) => (
+            <li key={step} className="border-t border-[#1d2b25]/30 pt-4">
+              <h3 className="flex items-start gap-3 font-headline text-4xl uppercase md:text-5xl">
+                <span className="text-xl text-[#0f7a55]">0{index + 1}</span>
+                {step}
+              </h3>
+              <p className="mt-3 leading-relaxed">{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* SECTION 4: Featured Work List + Floating Cursor Preview */}
       <FeaturedWorkSection projects={projects} />

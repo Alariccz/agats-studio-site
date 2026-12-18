@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useNearViewport } from "./useNearViewport";
 import { TESTIMONIALS } from "@/lib/content";
 import type { ManagedClient } from "@/lib/clients-repository";
 import {
@@ -34,17 +35,18 @@ export function ClientsSection({
 
   const hasClients = !testimonialsOnly && displayClients.length > 0;
   const hasTestimonials = showTestimonials && TESTIMONIALS.length > 0;
+  const active = useNearViewport(quoteRef, hasTestimonials);
 
   useEffect(() => {
-    if (!hasTestimonials || TESTIMONIALS.length <= 1) return;
+    if (!active || TESTIMONIALS.length <= 1) return;
     const id = window.setInterval(() => {
       setQuoteIdx((prev) => (prev + 1) % TESTIMONIALS.length);
     }, QUOTE_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [hasTestimonials]);
+  }, [active]);
 
   useEffect(() => {
-    if (!hasTestimonials || !quoteRef.current) return;
+    if (!active || !quoteRef.current) return;
     const reduced = prefersReducedMotion();
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -54,7 +56,7 @@ export function ClientsSection({
       );
     }, quoteRef);
     return () => ctx.revert();
-  }, [quoteIdx, hasTestimonials]);
+  }, [quoteIdx, active]);
 
   if (!hasClients && !hasTestimonials) {
     return null;

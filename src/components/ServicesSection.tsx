@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useNearViewport } from "./useNearViewport";
 import { SERVICES } from "@/lib/content";
 import { DUR, EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 import { AsteriskIcon, ServiceSculpture } from "@/components/Icons";
@@ -10,6 +11,7 @@ import { TransitionLink } from "@/components/PageTransition";
 export function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const sculptureRef = useRef<HTMLDivElement | null>(null);
+  const near = useNearViewport(sculptureRef);
 
   // Collapse on narrow mobile (< 640px) both on mount and viewport resize
   useEffect(() => {
@@ -27,7 +29,7 @@ export function ServicesSection() {
   }, []);
 
   useEffect(() => {
-    if (!sculptureRef.current) return;
+    if (!near || !sculptureRef.current) return;
     const reduced = prefersReducedMotion();
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -43,7 +45,7 @@ export function ServicesSection() {
       );
     }, sculptureRef);
     return () => ctx.revert();
-  }, [activeIndex]);
+  }, [activeIndex, near]);
 
   const activeService = SERVICES[activeIndex >= 0 ? activeIndex : 0];
 

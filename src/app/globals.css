@@ -146,6 +146,23 @@ body {
   }
 }
 
+.simple-intro,
+[data-preloader][data-simple] > :not(.simple-intro) {
+  display: none;
+}
+
+[data-preloader][data-simple] > .simple-intro {
+  display: block;
+}
+
+.light-motion .spin-asterisk {
+  animation: none;
+}
+
+.light-motion header nav {
+  backdrop-filter: none;
+}
+
 /* Marquee animation (30s linear infinite, paused on hover) */
 @keyframes marquee-scroll {
   0% {
