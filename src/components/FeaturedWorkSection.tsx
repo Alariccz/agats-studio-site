@@ -49,25 +49,26 @@ export function FeaturedWorkSection({
       const rows = rowRefs.current.filter(Boolean) as HTMLDivElement[];
 
       if (!reduced && !revealed.current && rows.length > 0) {
-        ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: "top 82%",
-          once: true,
-          onEnter: () => {
-            revealed.current = true;
-            gsap.fromTo(
-              rows,
-              { opacity: 0.2, y: 36 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: DUR.base,
-                stagger: STAGGER.card,
-                ease: EASE_OUT,
-              }
-            );
-          },
-        });
+        // The start state applies now, before the rows scroll into view, so they never jump.
+        gsap.fromTo(
+          rows,
+          { opacity: 0.2, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: DUR.base,
+            stagger: STAGGER.card,
+            ease: EASE_OUT,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 82%",
+              once: true,
+              onEnter: () => {
+                revealed.current = true;
+              },
+            },
+          }
+        );
       }
 
       rows.forEach((row, idx) => {

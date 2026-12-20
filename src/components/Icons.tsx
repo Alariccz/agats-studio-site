@@ -168,6 +168,7 @@ export function PlaceholderArtwork({
   palette = ["#E6EFEA", "#C4DDD1", "#0F7A55"],
   label,
   sublabel,
+  alt = label ? `${label} placeholder visual` : "Agats placeholder visual",
   variant = "editorial",
   duotoneOverlay = false,
   bottomOverlay = false,
@@ -178,6 +179,7 @@ export function PlaceholderArtwork({
   palette?: string[];
   label?: string;
   sublabel?: string;
+  alt?: string;
   variant?: "editorial" | "portrait" | "project" | "culture";
   duotoneOverlay?: boolean;
   bottomOverlay?: boolean;
@@ -192,7 +194,7 @@ export function PlaceholderArtwork({
     <div className={`relative overflow-hidden select-none ${className}`}>
       <img
         src={src}
-        alt={label ? `${label} placeholder visual` : "Agats placeholder visual"}
+        alt={alt}
         className="absolute inset-0 size-full object-cover"
         loading="lazy"
       />

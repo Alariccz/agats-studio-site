@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useLayoutEffect, useId, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AsteriskIcon, ScallopedBlobShape } from "@/components/Icons";
@@ -16,6 +16,9 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Fixed ID: SiteShell renders one preloader, and useId can differ between server and client.
+const GOO_FILTER_ID = "agats-goo";
+
 interface StudioPreloaderProps {
   runId?: number;
   onRevealComplete: () => void;
@@ -25,9 +28,6 @@ export function StudioPreloader({
   runId = 0,
   onRevealComplete,
 }: StudioPreloaderProps) {
-  const rawId = useId();
-  const gooFilterId = `agats-goo-${rawId.replace(/:/g, "")}`;
-
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const lockupRef = useRef<HTMLDivElement | null>(null);
   const scallopRef = useRef<HTMLDivElement | null>(null);
@@ -539,7 +539,7 @@ export function StudioPreloader({
           >
             <defs>
               <filter
-                id={gooFilterId}
+                id={GOO_FILTER_ID}
                 x="-60%"
                 y="-60%"
                 width="220%"
@@ -560,7 +560,7 @@ export function StudioPreloader({
               </filter>
             </defs>
 
-            <g filter={`url(#${gooFilterId})`} fill={AGATS_EMERALD}>
+            <g filter={`url(#${GOO_FILTER_ID})`} fill={AGATS_EMERALD}>
               <rect
                 ref={coreRectRef}
                 x={SQUIRCLE_RECT.x}

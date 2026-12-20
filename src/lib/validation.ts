@@ -56,10 +56,22 @@ export const postInputSchema = z.object({
 export const postUpdateSchema = postInputSchema.partial();
 
 export const inquiryCreateSchema = z.object({
-  name: z.string().trim().min(2, "Nama minimal 2 karakter").max(120),
-  email: z.string().trim().email("Format email tidak valid").max(160),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Your name needs at least 2 characters.")
+    .max(120, "Your name can be up to 120 characters."),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(160, "Your email can be up to 160 characters."),
   phone: z.string().trim().max(40).optional().default(""),
-  message: z.string().trim().min(10, "Pesan minimal 10 karakter").max(5000),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Your message needs at least 10 characters.")
+    .max(5000, "Your message can be up to 5,000 characters."),
 });
 
 export const inquiryUpdateSchema = z.object({

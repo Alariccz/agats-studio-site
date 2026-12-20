@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     if (!rl.allowed) {
       return NextResponse.json(
         {
-          error: "Terlalu banyak pesan dikirim. Silakan coba lagi nanti.",
+          error: "Too many messages sent. Please try again later.",
         },
         {
           status: 429,
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         {
-          error: parsed.error.issues[0]?.message || "Data formulir tidak valid",
+          error: parsed.error.issues[0]?.message || "Please check the form and try again.",
           issues: parsed.error.issues,
         },
         { status: 400 }
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("POST /api/contact error:", error);
     return NextResponse.json(
-      { error: "Gagal mengirim pesan, silakan coba lagi" },
+      { error: "We couldn't send your message. Please try again." },
       { status: 500 }
     );
   }

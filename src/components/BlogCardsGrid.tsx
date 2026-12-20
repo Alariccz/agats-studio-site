@@ -33,24 +33,23 @@ export function BlogCardsGrid({
     if (!cards.length || reduced) return;
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: gridRef.current,
-        start: "top 88%",
-        once: true,
-        onEnter: () => {
-          gsap.fromTo(
-            cards,
-            { opacity: 0.25, y: 50 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: DUR.base,
-              stagger: STAGGER.card,
-              ease: EASE_OUT,
-            }
-          );
-        },
-      });
+      // The start state applies now, before the cards scroll into view, so they never jump.
+      gsap.fromTo(
+        cards,
+        { opacity: 0.25, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: DUR.base,
+          stagger: STAGGER.card,
+          ease: EASE_OUT,
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
     }, gridRef);
 
     return () => ctx.revert();

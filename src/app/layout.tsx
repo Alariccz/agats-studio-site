@@ -30,9 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_BRAND.name,
-    title: `${SITE_BRAND.name} — Creative & Motion Digital Agency`,
-    description:
-      "We bring strategy, creativity, and agile thinking together to help brands connect with people and turn that connection into real results.",
+    // No title/description here: Next.js fills them from each page's own metadata.
   },
 };
 

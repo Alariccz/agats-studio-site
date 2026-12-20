@@ -82,7 +82,8 @@ function BondCirclesSectionInner() {
                     type="button"
                     aria-expanded={active}
                     onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setActiveIdx(idx)}
+                    // mousemove, not mouseenter: scrolling past a still cursor must not resize the list
+                    onMouseMove={() => setActiveIdx(idx)}
                     data-cursor="VIEW"
                     className="group flex w-full items-baseline justify-between gap-4 text-left focus:outline-none"
                   >
