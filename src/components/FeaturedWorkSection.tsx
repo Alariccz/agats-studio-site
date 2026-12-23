@@ -22,7 +22,8 @@ export function FeaturedWorkSection({
 }: {
   projects?: ProjectItem[];
 }) {
-  const items = projects ?? [];
+  // Home shows only the first three projects, in the order set in the admin panel.
+  const items = (projects ?? []).slice(0, 3);
   const sectionRef = useRef<HTMLElement | null>(null);
   const near = useNearViewport(sectionRef);
   const revealed = useRef(false);
