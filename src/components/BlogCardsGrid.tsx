@@ -62,7 +62,7 @@ export function BlogCardsGrid({
       ref={gridRef}
       className={
         isOnBlue
-          ? "no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[var(--padding-x)] pb-2 md:mx-auto md:mt-14 md:grid md:max-w-[1200px] md:grid-cols-3 md:gap-8 md:overflow-visible lg:gap-10"
+          ? "no-scrollbar mt-10 flex snap-x snap-mandatory scroll-px-[var(--padding-x)] gap-4 overflow-x-auto px-[var(--padding-x)] pb-2 md:mx-auto md:mt-14 md:grid md:max-w-[1200px] md:grid-cols-3 md:gap-8 md:overflow-visible lg:gap-10"
           : "mt-10 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 md:mt-14 md:grid-cols-3 md:gap-x-8 md:gap-y-12"
       }
     >

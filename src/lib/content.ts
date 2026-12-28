@@ -2,7 +2,13 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  tags: string[];
+  /** Who the service suits. Shown on /about. */
+  forWho: string;
+  /** Home shows the names, /about adds the details. */
+  items: { name: string; detail: string }[];
+  deliverables: string[];
+  /** Project names from the admin panel that show this service. */
+  work: string[];
   motif: "boardwalk" | "spiral" | "shield";
 }
 
@@ -147,33 +153,41 @@ export const SITE_BRAND = {
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "performance-growth",
-    title: "Performance & Growth",
-    description:
-      "We track, measure, and optimize every touchpoint to build durable momentum.",
-    tags: [
-      "Digital advertising strategy",
-      "Analytics & reporting",
-      "Campaign tracking & optimization",
-      "Conversion rate optimization (CRO)",
-      "SEO",
-      "Email marketing",
-      "Web design & development",
-    ],
-    motif: "spiral",
-  },
-  {
     id: "creative-solutions",
     title: "CREATIVE SOLUTIONS",
     description:
       "We help you define who you are, what you stand for, and how to express it boldly.",
-    tags: [
-      "Brand identity",
-      "Social media presence strategy",
-      "Creative concepts",
-      "ATL & OOH campaigns",
-      "Integrated campaigns",
+    forWho:
+      "For new brands that need a face, and established ones whose look no longer fits.",
+    items: [
+      {
+        name: "Brand identity",
+        detail: "A logo, colors, and type, plus the rules for using them together.",
+      },
+      {
+        name: "Social media presence strategy",
+        detail: "A clear plan for what your brand posts, where, and in what voice.",
+      },
+      {
+        name: "Creative concepts",
+        detail: "One strong idea that gives your launch or campaign its direction.",
+      },
+      {
+        name: "ATL & OOH campaigns",
+        detail: "Billboards, print, and outdoor visuals people can read in seconds.",
+      },
+      {
+        name: "Integrated campaigns",
+        detail: "The same idea carried across social, web, and physical spaces.",
+      },
     ],
+    deliverables: [
+      "Logo files for print and screen",
+      "Brand guidelines",
+      "Social media templates",
+      "Campaign key visuals",
+    ],
+    work: ["Klowong", "Stillroom"],
     motif: "shield",
   },
   {
@@ -181,15 +195,86 @@ export const SERVICES: ServiceItem[] = [
     title: "Digital Presence",
     description:
       "We connect your brand with the right audience through thoughtful digital storytelling.",
-    tags: [
-      "Social media management",
-      "Content creation",
-      "Community management",
-      "Influencer marketing",
-      "Digital campaigns",
-      "Online & offline activations",
+    forWho:
+      "For businesses that want a website worth visiting and social channels that stay active.",
+    items: [
+      {
+        name: "Web design & development",
+        detail: "Responsive websites and web apps, designed and built by our team.",
+      },
+      {
+        name: "Social media management",
+        detail: "Planning, scheduling, and publishing, so your accounts never go quiet.",
+      },
+      {
+        name: "Content creation",
+        detail: "Posts, short videos, and captions made for each platform.",
+      },
+      {
+        name: "Community management",
+        detail: "Replies to comments and messages in your brand's voice.",
+      },
+      {
+        name: "Influencer marketing",
+        detail: "Creators who suit your audience, briefed and coordinated by us.",
+      },
+      {
+        name: "Digital campaigns",
+        detail: "Launches and promotions planned across your online channels.",
+      },
+      {
+        name: "Online & offline activations",
+        detail: "Events people can join, on screen or in person.",
+      },
     ],
+    deliverables: [
+      "A live website, which you can edit yourself from the Growth plan up",
+      "A monthly content calendar",
+      "Ready-to-post content",
+    ],
+    work: ["Stayo", "Lokala Coffee"],
     motif: "boardwalk",
+  },
+  {
+    id: "performance-growth",
+    title: "Performance & Growth",
+    description:
+      "We track, measure, and optimize every touchpoint to build durable momentum.",
+    forWho:
+      "For brands that already have an audience and want to know what brings in customers.",
+    items: [
+      {
+        name: "Digital advertising strategy",
+        detail: "Which platforms to advertise on, who to reach, and how to split the budget.",
+      },
+      {
+        name: "Analytics & reporting",
+        detail: "Your numbers in one place, explained without jargon.",
+      },
+      {
+        name: "Campaign tracking & optimization",
+        detail: "We watch live campaigns and adjust what isn't working.",
+      },
+      {
+        name: "Conversion rate optimization (CRO)",
+        detail: "Page changes that make it easier for visitors to buy or get in touch.",
+      },
+      {
+        name: "SEO",
+        detail: "Technical fixes and content that help people find you on Google.",
+      },
+      {
+        name: "Email marketing",
+        detail: "Newsletters and automated emails that bring customers back.",
+      },
+    ],
+    deliverables: [
+      "Tracking set up on your site",
+      "A campaign and budget plan",
+      "Regular reports in plain language",
+    ],
+    work: [],
+    motif: "spiral",
   },
 ];
 

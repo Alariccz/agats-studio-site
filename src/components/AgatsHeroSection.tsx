@@ -250,7 +250,7 @@ export function AgatsHeroSection() {
 
       {/* Bottom Balanced Editorial Split */}
       <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <h1 className="display-type flex flex-col text-[clamp(3.35rem,15.5vw,6.25rem)]! text-[#f3f0ea] md:text-[120px]! xl:text-[170px]!">
+        <h1 className="display-type flex flex-col text-[clamp(3.35rem,20vw,6.25rem)]! text-[#f3f0ea] md:text-[120px]! xl:text-[170px]!">
           <span className="overflow-hidden">
             <span data-hero-mask="" className="block">
               DESIGN &amp;

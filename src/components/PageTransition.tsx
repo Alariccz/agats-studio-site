@@ -42,6 +42,17 @@ function getPageContent(): HTMLElement | null {
   return document.querySelector<HTMLElement>("[data-page-content='true']");
 }
 
+/** Scroll position for the URL hash, or the top. Offsets ignore the page's transition transform. */
+function getHashTop(): number {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (!target) return 0;
+  let top = -(parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+  for (let el: HTMLElement | null = target; el; el = el.offsetParent as HTMLElement | null) {
+    top += el.offsetTop;
+  }
+  return Math.max(0, top);
+}
+
 export function PageTransitionProvider({
   children,
 }: {
@@ -382,8 +393,9 @@ export function PageTransitionProvider({
         revealTimerRef.current = window.setTimeout(() => {
           revealTimerRef.current = null;
           const id1 = window.requestAnimationFrame(() => {
-            window.dispatchEvent(new CustomEvent("agats:scroll-reset"));
-            window.scrollTo(0, 0);
+            const top = getHashTop();
+            window.dispatchEvent(new CustomEvent("agats:scroll-reset", { detail: top }));
+            window.scrollTo(0, top);
             const mainEl = getPageContent();
             if (mainEl) {
               gsap.set(mainEl, { y: 32, opacity: 0.6 });
@@ -398,10 +410,11 @@ export function PageTransitionProvider({
         }, holdMs);
       }
     } else if (phaseRef.current === "idle") {
-      const top = historyTarget.current ?? 0;
+      const saved = historyTarget.current;
       historyTarget.current = null;
       const id = window.requestAnimationFrame(() => {
         ScrollTrigger.refresh();
+        const top = saved ?? getHashTop();
         window.dispatchEvent(new CustomEvent("agats:scroll-reset", { detail: top }));
       });
       return () => window.cancelAnimationFrame(id);

@@ -172,7 +172,7 @@ export function HomePageClient({
       </section>
 
       {/* SECTION 2 & 3: Services Accordion + Emerald Pill CTA */}
-      <ServicesSection />
+      <ServicesSection projects={projects} />
 
       <section className="relative bg-[#f3f0ea] px-[var(--padding-x)] py-16 text-[#1d2b25] md:py-24">
         <h2 className="h3-type flex items-center gap-2">

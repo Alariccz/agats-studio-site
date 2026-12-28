@@ -163,6 +163,44 @@ body {
   backdrop-filter: none;
 }
 
+/* Home services: cards stack on scroll, each title strip stays visible above the next card */
+.service-stack {
+  --service-strip: 60px;
+  --service-top: calc(var(--nav-height) + 12px);
+  display: flow-root; /* keeps the last card's margin inside the stack */
+}
+
+/* Holds the finished stack in place for a moment before it scrolls away. */
+.service-stack::after {
+  content: "";
+  display: block;
+  height: 20vh;
+}
+
+.light-motion .service-stack::after {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .service-stack {
+    --service-strip: 88px;
+  }
+}
+
+.service-card {
+  position: sticky;
+  top: calc(var(--service-top) + var(--i) * var(--service-strip));
+  height: clamp(440px, calc(100svh - var(--service-top) - 2 * var(--service-strip) - 20px), 580px);
+  /* Equal release point, so the finished stack scrolls away as one piece. */
+  margin-bottom: calc(var(--after) * var(--service-strip) + 24px);
+}
+
+.light-motion .service-card {
+  position: relative;
+  top: auto;
+  margin-bottom: 24px;
+}
+
 /* Marquee animation (30s linear infinite, paused on hover) */
 @keyframes marquee-scroll {
   0% {

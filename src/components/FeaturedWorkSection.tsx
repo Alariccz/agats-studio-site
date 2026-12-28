@@ -260,7 +260,7 @@ export function FeaturedWorkSection({
                     className={`display-type text-[clamp(2.4rem,11vw,5.2rem)]! leading-[0.88]! uppercase transition-colors duration-300 md:text-[120px]! xl:text-[170px]! ${
                       isHighlighted
                         ? "text-[#1d2b25]"
-                        : "text-[#9aa59f] group-hover:text-[#1d2b25]"
+                        : "text-[#1d2b25] group-hover:text-[#1d2b25] lg:text-[#9aa59f]"
                     }`}
                   >
                     {project.name}
@@ -298,6 +298,25 @@ export function FeaturedWorkSection({
                   </button>
                 </div>
               </div>
+
+              {/* The hover preview needs a mouse, so touch layouts show the artwork inline. */}
+              {!isExpanded && (
+                <TransitionLink
+                  href={`/work/${slugify(project.name) || project.id}/`}
+                  aria-label={`View ${project.name} case study`}
+                  className="relative mt-4 block aspect-[16/10] overflow-hidden rounded-[20px] lg:hidden"
+                >
+                  <PlaceholderArtwork
+                    photo={project.photo}
+                    palette={project.palette}
+                    alt=""
+                    variant="project"
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-[#f3f0ea] px-3.5 py-1.5 text-xs font-semibold text-[#1d2b25] md:hidden">
+                    {project.category}
+                  </span>
+                </TransitionLink>
+              )}
 
               {/* Detail panel opens cleanly when clicked */}
               {isExpanded && (

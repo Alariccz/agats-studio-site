@@ -34,6 +34,7 @@ export async function PATCH(
     }
 
     revalidatePath("/");
+    revalidatePath("/about");
     revalidatePath("/work");
     revalidatePath("/work/[slug]", "page");
     revalidatePath("/sitemap.xml");
@@ -67,6 +68,7 @@ export async function DELETE(
     }
 
     revalidatePath("/");
+    revalidatePath("/about");
     revalidatePath("/work");
     revalidatePath("/work/[slug]", "page");
     revalidatePath("/sitemap.xml");

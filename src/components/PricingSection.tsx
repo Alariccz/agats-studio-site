@@ -33,7 +33,7 @@ const TONES: Record<
 
 export function PricingSection() {
   return (
-    <section className="relative bg-[#f3f0ea] px-[var(--padding-x)] pt-6 pb-16 text-[#1d2b25] md:pt-8 md:pb-24">
+    <section id="pricing" className="relative scroll-mt-16 bg-[#f3f0ea] px-[var(--padding-x)] pt-6 pb-16 text-[#1d2b25] md:pt-8 md:pb-24">
       <div className="flex items-center gap-1.5">
         <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55] md:size-6" />
         <p className="h3-type">OUR PRICING</p>
