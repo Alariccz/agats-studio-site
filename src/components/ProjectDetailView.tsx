@@ -12,6 +12,7 @@ import {
 } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
 import { ArticleProgressBar } from "@/components/ArticleProgressBar";
+import { ProjectStage } from "@/components/ProjectStage";
 
 function projectHref(project: Pick<ProjectItem, "id" | "name">): string {
   return `/work/${slugify(project.name) || project.id}/`;
@@ -23,146 +24,6 @@ function displayDomain(url: string | undefined, slug: string): string {
   return cleaned || `agats.studio/work/${slug}`;
 }
 
-function ScaledIframeViewport({
-  url,
-  title,
-  virtualWidth,
-  reloadKey,
-}: {
-  url: string;
-  title: string;
-  virtualWidth: number;
-  reloadKey: number;
-}) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const [loaded, setLoaded] = useState(false);
-  const [interactive, setInteractive] = useState(false);
-
-  useEffect(() => {
-    setLoaded(false);
-    setInteractive(false);
-    const fallbackId = window.setTimeout(() => {
-      setLoaded(true);
-    }, 4000);
-    return () => window.clearTimeout(fallbackId);
-  }, [url, reloadKey]);
-
-  useEffect(() => {
-    if (!interactive) return;
-
-    const onPointerDownOutside = (e: PointerEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setInteractive(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setInteractive(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", onPointerDownOutside);
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDownOutside);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [interactive]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const measure = () => {
-      const rect = el.getBoundingClientRect();
-      const nextW = Math.round(rect.width);
-      const nextH = Math.round(rect.height);
-      if (nextW > 0 && nextH > 0) {
-        setSize((prev) =>
-          prev.w === nextW && prev.h === nextH ? prev : { w: nextW, h: nextH }
-        );
-      }
-    };
-
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver(() => measure());
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const scale = size.w > 0 ? size.w / virtualWidth : 1;
-  const scaledHeight =
-    size.h > 0 && scale > 0
-      ? Math.ceil(size.h / scale)
-      : Math.ceil((virtualWidth * 10) / 16);
-
-  return (
-    <div
-      ref={containerRef}
-      data-lenis-prevent={interactive ? "" : undefined}
-      onMouseLeave={() => setInteractive(false)}
-      style={{ contain: "layout paint" }}
-      className="group/viewport relative size-full overflow-hidden overscroll-contain bg-[#f3f0ea]"
-    >
-      <iframe
-        key={`${url}-${reloadKey}`}
-        src={url}
-        title={title}
-        onLoad={() => setLoaded(true)}
-        loading="lazy"
-        style={{
-          width: `${virtualWidth}px`,
-          height: `${scaledHeight}px`,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-        }}
-        className={`block border-0 bg-white ${
-          interactive ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-      />
-
-      {!interactive && loaded && (
-        <button
-          type="button"
-          onClick={() => setInteractive(true)}
-          data-cursor="INTERACT"
-          aria-label={`Activate interactive mode for ${title}`}
-          className="absolute inset-0 z-10 flex items-end justify-end bg-transparent p-3 focus:outline-none"
-        >
-          <span className="rounded-full border border-[#f3f0ea]/30 bg-[#1d2b25]/85 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#f3f0ea] uppercase opacity-75 shadow-md backdrop-blur-xs transition-all duration-200 group-hover/viewport:bg-[#0f7a55] group-hover/viewport:opacity-100 md:opacity-0">
-            CLICK TO INTERACT
-          </span>
-        </button>
-      )}
-
-      {interactive && loaded && (
-        <button
-          type="button"
-          onClick={() => setInteractive(false)}
-          className="absolute right-3 bottom-3 z-20 rounded-full border border-[#1d2b25]/20 bg-[#ff9ec4] px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#1d2b25] uppercase shadow-md transition-colors hover:bg-[#1d2b25] hover:text-[#f3f0ea]"
-        >
-          ✕ EXIT INTERACT
-        </button>
-      )}
-
-      <div
-        aria-hidden={loaded}
-        className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#f3f0ea] text-[#1d2b25] transition-opacity duration-300 ${
-          loaded ? "pointer-events-none opacity-0" : "opacity-100"
-        }`}
-      >
-        <AsteriskIcon className="spin-asterisk size-8 text-[#0f7a55]" />
-        <span className="text-[11px] font-semibold tracking-[0.16em] text-[#1d2b25]/70 uppercase">
-          LOADING LIVE SITE...
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export function ProjectDetailView({
   project,
   related,
@@ -172,11 +33,6 @@ export function ProjectDetailView({
 }) {
   const articleRef = useRef<HTMLElement | null>(null);
 
-  const [layoutMode, setLayoutMode] = useState<"dual" | "desktop" | "mobile">(
-    "dual"
-  );
-  const [reloadKey, setReloadKey] = useState(0);
-  const [activeScreenIdx, setActiveScreenIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const projectSlug = slugify(project.name) || project.id;
@@ -195,9 +51,6 @@ export function ProjectDetailView({
   }, [project.photo, project.gallery]);
 
   useEffect(() => {
-    setActiveScreenIdx(0);
-    setLayoutMode("dual");
-    setReloadKey(0);
     setLightboxIdx(null);
   }, [project.id, project.liveUrl]);
 
@@ -254,120 +107,11 @@ export function ProjectDetailView({
     };
   }, [lightboxIdx, allScreens.length]);
 
-  const currentScreen = allScreens[activeScreenIdx] ?? allScreens[0];
   const domainText = displayDomain(project.liveUrl, projectSlug);
   const featuredNext = related[0];
   const secondaryRelated = related.slice(1);
   const hasNarrative = Boolean(
     project.challenge || project.solution || project.outcome
-  );
-
-  const renderDesktopFrame = (heightClass: string) => (
-    <div className="w-full overflow-hidden rounded-[18px] border border-[#f3f0ea]/20 bg-[#1d2b25] shadow-[0_32px_80px_rgba(29,43,37,0.38)] md:rounded-[22px]">
-      <div className="flex h-10 items-center justify-between border-b border-[#1d2b25]/12 bg-[#f3f0ea] px-4 md:h-11">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-[#ff9ec4]" />
-          <span className="size-2.5 rounded-full bg-[#0f7a55]" />
-          <span className="size-2.5 rounded-full bg-[#1d2b25]/25" />
-        </div>
-
-        <div className="flex max-w-[210px] items-center gap-2 truncate rounded-full bg-[#1d2b25]/6 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#1d2b25]/80 sm:max-w-[380px]">
-          {project.liveUrl && (
-            <span
-              className="inline-block size-2 shrink-0 animate-pulse rounded-full bg-[#0f7a55]"
-              aria-hidden="true"
-            />
-          )}
-          <span className="truncate">{domainText}</span>
-        </div>
-
-        <div className="flex min-w-[60px] justify-end">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[11px] font-semibold tracking-wider text-[#0f7a55] uppercase transition-colors hover:text-[#1d2b25]"
-            >
-              OPEN ↗
-            </a>
-          )}
-        </div>
-      </div>
-
-      <div
-        className={`relative w-full overflow-hidden bg-[#f3f0ea] ${heightClass}`}
-      >
-        {project.liveUrl ? (
-          <ScaledIframeViewport
-            url={project.liveUrl}
-            title={`${project.name} desktop live preview`}
-            virtualWidth={1440}
-            reloadKey={reloadKey}
-          />
-        ) : currentScreen ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={unsplashUrl(currentScreen, 1800)}
-            alt={`${project.name} desktop view ${activeScreenIdx + 1}`}
-            onClick={() => setLightboxIdx(activeScreenIdx)}
-            data-cursor="ZOOM"
-            className="size-full cursor-zoom-in object-cover object-top transition-transform duration-500 hover:scale-[1.015]"
-          />
-        ) : (
-          <PlaceholderArtwork
-            photo={project.photo}
-            palette={project.palette}
-            label={project.name}
-            sublabel={project.accentLabel}
-            variant="project"
-          />
-        )}
-      </div>
-    </div>
-  );
-
-  const renderMobileFrame = (wrapperClass: string, heightClass: string) => (
-    <div
-      className={`overflow-hidden rounded-[38px] border-[7px] border-[#1d2b25] bg-[#1d2b25] shadow-[0_32px_80px_rgba(29,43,37,0.42)] ${wrapperClass}`}
-    >
-      <div
-        className="flex h-6 items-center justify-center bg-[#1d2b25]"
-        aria-hidden="true"
-      >
-        <span className="h-1.5 w-14 rounded-full bg-[#f3f0ea]/20" />
-      </div>
-
-      <div
-        className={`relative w-full overflow-hidden bg-[#f3f0ea] ${heightClass}`}
-      >
-        {project.liveUrl ? (
-          <ScaledIframeViewport
-            url={project.liveUrl}
-            title={`${project.name} mobile live preview`}
-            virtualWidth={390}
-            reloadKey={reloadKey}
-          />
-        ) : currentScreen ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={unsplashUrl(currentScreen, 1200)}
-            alt={`${project.name} mobile view ${activeScreenIdx + 1}`}
-            onClick={() => setLightboxIdx(activeScreenIdx)}
-            data-cursor="ZOOM"
-            className="size-full cursor-zoom-in object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-          />
-        ) : (
-          <PlaceholderArtwork
-            photo={project.photo}
-            palette={project.palette}
-            label={project.name}
-            sublabel={project.accentLabel}
-            variant="project"
-          />
-        )}
-      </div>
-    </div>
   );
 
   return (
@@ -400,18 +144,12 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        {/* Full-Width Monumental Title Block */}
-        <div data-case-reveal className="py-4 md:py-6">
-          <h1 className="display-type flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[clamp(3.4rem,15vw,7rem)]! leading-[0.86]! text-[#1d2b25] uppercase md:text-[132px]! xl:text-[176px]!">
-            <span>{project.name}</span>
-            <span
-              className="inline-flex shrink-0 self-center text-[#ff9ec4]"
-              aria-hidden="true"
-            >
-              <AsteriskIcon className="spin-asterisk size-8 sm:size-12 md:size-16 lg:size-20" />
-            </span>
-          </h1>
-        </div>
+        <ProjectStage
+          key={project.id}
+          project={project}
+          screens={allScreens}
+          onZoom={setLightboxIdx}
+        />
 
         {/* 4-Column Swiss Hairline Metadata Bar */}
         <div
@@ -505,164 +243,6 @@ export function ProjectDetailView({
               </>
             )}
           </div>
-        </div>
-
-        {/* Section 2: True-Scale Live Dual-Device Website Stage */}
-        <div
-          data-case-reveal
-          data-orange-section="true"
-          className="mt-10 rounded-[28px] bg-[#0f7a55] p-4 text-[#f3f0ea] sm:p-6 md:mt-14 md:rounded-[36px] md:p-8 lg:p-10"
-        >
-          {/* Top Stage Toolbar */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div
-              role="group"
-              aria-label="Preview viewport layout"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#1d2b25]/25 p-1"
-            >
-              {(
-                [
-                  ["dual", "DESKTOP + MOBILE"],
-                  ["desktop", "DESKTOP"],
-                  ["mobile", "MOBILE"],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setLayoutMode(key)}
-                  aria-pressed={layoutMode === key}
-                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors sm:px-4 ${
-                    layoutMode === key
-                      ? "bg-[#f3f0ea] text-[#1d2b25]"
-                      : "text-[#f3f0ea]/80 hover:text-[#f3f0ea]"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-
-              {project.liveUrl ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setReloadKey((k) => k + 1)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#f3f0ea]/30 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#f3f0ea] uppercase transition-colors hover:border-[#ff9ec4] hover:bg-[#ff9ec4] hover:text-[#1d2b25]"
-                  >
-                    <span>↻ RELOAD</span>
-                  </button>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="VISIT"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f0ea] px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#1d2b25] uppercase transition-colors hover:bg-[#ff9ec4]"
-                  >
-                    <span>OPEN FULL SITE ↗</span>
-                  </a>
-                </>
-              ) : (
-                allScreens.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIdx(activeScreenIdx)}
-                    data-cursor="ZOOM"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#f3f0ea]/30 px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#f3f0ea] uppercase transition-colors hover:border-[#ff9ec4] hover:bg-[#ff9ec4] hover:text-[#1d2b25]"
-                  >
-                    <span>EXPAND ⤢</span>
-                  </button>
-                )
-              )}
-            </div>
-          </div>
-
-          {/* Stage Body */}
-          {layoutMode === "dual" ? (
-            <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-7">
-              <div className="lg:col-span-8 xl:col-span-9">
-                {renderDesktopFrame(
-                  "h-[340px] sm:h-[460px] lg:h-[530px] xl:h-[580px]"
-                )}
-              </div>
-              <div className="lg:col-span-4 xl:col-span-3">
-                {renderMobileFrame(
-                  "mx-auto w-[250px] sm:w-[275px] lg:w-full lg:max-w-[285px]",
-                  "aspect-[9/18.5]"
-                )}
-              </div>
-            </div>
-          ) : layoutMode === "desktop" ? (
-            renderDesktopFrame(
-              "h-[380px] sm:h-[540px] lg:h-[74vh] lg:min-h-[580px] lg:max-h-[820px]"
-            )
-          ) : (
-            renderMobileFrame(
-              "mx-auto w-full max-w-[340px]",
-              "aspect-[9/19]"
-            )
-          )}
-
-          {/* Bottom Stage Info / Filmstrip */}
-          {project.liveUrl ? (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3f0ea]/15 pt-4 text-[11px] font-semibold tracking-[0.12em] text-[#f3f0ea]/80 uppercase">
-              <span>
-                LIVE PREVIEW · CLICK INSIDE A FRAME TO INTERACT (SCROLL-SAFE BY
-                DEFAULT)
-              </span>
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#ff9ec4] underline underline-offset-4 transition-colors hover:text-[#f3f0ea]"
-              >
-                Site blocked in preview? Open in new tab ↗
-              </a>
-            </div>
-          ) : (
-            allScreens.length > 1 && (
-              <div className="mt-5 flex items-center gap-3 overflow-x-auto pb-1">
-                {allScreens.map((screen, idx) => {
-                  const isActive = idx === activeScreenIdx;
-                  return (
-                    <button
-                      key={`${screen}-${idx}`}
-                      type="button"
-                      onClick={() => setActiveScreenIdx(idx)}
-                      aria-label={`View website screen ${idx + 1}`}
-                      aria-pressed={isActive}
-                      className={`group relative shrink-0 overflow-hidden rounded-[12px] border-2 transition-all ${
-                        isActive
-                          ? "border-[#ff9ec4] ring-2 ring-[#ff9ec4]/40"
-                          : "border-[#f3f0ea]/25 opacity-75 hover:border-[#f3f0ea]/60 hover:opacity-100"
-                      }`}
-                    >
-                      <div className="relative h-16 w-28 bg-[#1d2b25] sm:h-20 sm:w-36">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={unsplashUrl(screen, 400)}
-                          alt={`${project.name} thumbnail ${idx + 1}`}
-                          loading="lazy"
-                          className="size-full object-cover object-top"
-                        />
-                        <span
-                          className={`absolute bottom-1.5 left-1.5 rounded-full px-2 py-0.5 font-headline text-xs tracking-wider tabular-nums ${
-                            isActive
-                              ? "bg-[#ff9ec4] text-[#1d2b25]"
-                              : "bg-[#1d2b25]/85 text-[#f3f0ea]"
-                          }`}
-                        >
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )
-          )}
         </div>
 
         {/* Section 3: Asymmetric 12-Column Editorial Case Story */}
