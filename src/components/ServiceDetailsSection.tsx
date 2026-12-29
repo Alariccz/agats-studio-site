@@ -24,7 +24,6 @@ const PICTURES: Record<string, string> = {
   "Community management": "community",
   "Influencer marketing": "influencer",
   "Digital campaigns": "campaigns",
-  "Online & offline activations": "booth",
   "Digital advertising strategy": "ads",
   "Analytics & reporting": "analytics",
   "Campaign tracking & optimization": "tracking",

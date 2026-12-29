@@ -30,7 +30,7 @@ export function AgatsHeroSection() {
     const ctx = gsap.context(() => {}, sectionRef);
     let hasPlayed = false;
 
-    const playEntrance = () => {
+    const playEntrance = (afterIntro = false) => {
       if (hasPlayed || !sectionRef.current) return;
       hasPlayed = true;
 
@@ -38,7 +38,7 @@ export function AgatsHeroSection() {
         const tl = gsap.timeline();
         tl.fromTo(
           maskEls,
-          { yPercent: 40, opacity: 0.15 },
+          afterIntro ? { yPercent: 105, opacity: 1 } : { yPercent: 40, opacity: 0.15 },
           {
             yPercent: 0,
             opacity: 1,
@@ -50,7 +50,7 @@ export function AgatsHeroSection() {
           0
         ).fromTo(
           fadeEls,
-          { y: 14, opacity: 0.2 },
+          { y: 14, opacity: afterIntro ? 0 : 0.2 },
           {
             y: 0,
             opacity: 1,
@@ -96,7 +96,7 @@ export function AgatsHeroSection() {
     }
 
     const onPreloaderDone = () => {
-      playEntrance();
+      playEntrance(true);
     };
 
     window.addEventListener("agats:preloader-done", onPreloaderDone);
@@ -250,7 +250,7 @@ export function AgatsHeroSection() {
 
       {/* Bottom Balanced Editorial Split */}
       <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <h1 className="display-type flex flex-col text-[clamp(3.35rem,20vw,6.25rem)]! text-[#f3f0ea] md:text-[120px]! xl:text-[170px]!">
+        <h1 className="display-type flex flex-col whitespace-nowrap text-[clamp(3.35rem,20vw,6.25rem)]! text-[#f3f0ea] md:text-[120px]! xl:text-[170px]!">
           <span className="overflow-hidden">
             <span data-hero-mask="" className="block">
               DESIGN &amp;

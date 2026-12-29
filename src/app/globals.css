@@ -146,13 +146,15 @@ body {
   }
 }
 
-.simple-intro,
-[data-preloader][data-simple] > :not(.simple-intro) {
-  display: none;
+/* Uncovers the page if the script that plays the intro never starts. */
+[data-preloader] {
+  animation: preloader-failsafe 0s 8s forwards;
 }
 
-[data-preloader][data-simple] > .simple-intro {
-  display: block;
+@keyframes preloader-failsafe {
+  to {
+    visibility: hidden;
+  }
 }
 
 .light-motion .spin-asterisk {

@@ -1,3 +1,5 @@
+import { IMAGE_HOSTS, IMAGE_WIDTHS } from "./src/lib/image-config.mjs";
+
 /** @type {import('next').NextConfig} */
 const r2PublicHost = (() => {
   try {
@@ -45,25 +47,16 @@ const nextConfig = {
     staticGenerationMaxConcurrency: 2,
     staticGenerationRetryCount: 3,
   },
+  // SiteImage runs in the browser and needs to know this host too.
+  env: { NEXT_PUBLIC_R2_HOST: r2PublicHost ?? "" },
   images: {
-    unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**.public.blob.vercel-storage.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "**.r2.dev",
-      },
-      ...(r2PublicHost
-        ? [{ protocol: "https", hostname: r2PublicHost }]
-        : []),
-    ],
+    deviceSizes: IMAGE_WIDTHS,
+    imageSizes: [],
+    qualities: [75],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+    remotePatterns: [...IMAGE_HOSTS, ...(r2PublicHost ? [r2PublicHost] : [])].map(
+      (hostname) => ({ protocol: "https", hostname })
+    ),
   },
   async headers() {
     return [

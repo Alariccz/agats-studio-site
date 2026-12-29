@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
 } from "@/lib/motion";
 import { AsteriskIcon, ClientLogoImg } from "@/components/Icons";
+import { SiteImage } from "@/components/SiteImage";
 
 export function ClientsSection({
   showTestimonials = false,
@@ -95,9 +96,10 @@ export function ClientsSection({
                     {num}
                   </span>
                   {logo.logoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={logo.logoUrl}
+                    <SiteImage
+                      photo={logo.logoUrl}
+                      sizes="160px"
+                      loading="lazy"
                       alt={`${logo.name} partner logo`}
                       className="max-h-12 w-auto max-w-[160px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 md:max-h-14"
                     />

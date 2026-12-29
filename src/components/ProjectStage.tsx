@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import type { ProjectItem } from "@/lib/content";
-import { PlaceholderArtwork, unsplashUrl } from "@/components/Icons";
+import { PlaceholderArtwork } from "@/components/Icons";
+import { SiteImage } from "@/components/SiteImage";
 import styles from "./ProjectStage.module.css";
 
 type Device = "desktop" | "mobile";
@@ -34,8 +35,7 @@ function Cover({ photo, hidden }: { photo?: string; hidden?: boolean }) {
       className={`${styles.cover} ${hidden ? styles.ready : ""}`}
     >
       {photo && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={unsplashUrl(photo, 1400)} alt="" />
+        <SiteImage photo={photo} sizes="(min-width: 768px) 70vw, 100vw" alt="" />
       )}
       <span className={styles.note}>Loading live site</span>
     </div>
@@ -235,9 +235,9 @@ export function ProjectStage({
                 onClick={() => onZoom(screens.indexOf(shownScreen))}
                 className={styles.explore}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={unsplashUrl(shownScreen, 1800)}
+                <SiteImage
+                  photo={shownScreen}
+                  sizes="(min-width: 768px) 80vw, 100vw"
                   alt=""
                   className="size-full object-cover object-top"
                 />
@@ -295,8 +295,7 @@ export function ProjectStage({
                   aria-pressed={screen === i}
                   onClick={() => setScreen(i)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={unsplashUrl(item, 300)} alt="" loading="lazy" />
+                  <SiteImage photo={item} sizes="150px" alt="" loading="lazy" />
                 </button>
               ))}
             </div>

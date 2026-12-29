@@ -1,6 +1,11 @@
 "use client";
 
 import React from "react";
+import { SiteImage } from "@/components/SiteImage";
+
+export const LOGO_SPIRAL =
+  "M113 100 A13 13 0 0 0 87 100 A26 26 0 0 0 139 100 A39 39 0 0 0 61 100 A52 52 0 0 0 165 100";
+export const LOGO_STEM = "M165 61 V152";
 
 /**
  * Agats lockup: spiral "a" (Asmat carving motif) + "agats." wordmark.
@@ -17,20 +22,24 @@ export function StudioWordmark({
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 160" fill="none" className={className} aria-hidden="true">
       <g stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round">
         <svg x="0" y="8" width="150" height="142" viewBox="40 40 140 132" overflow="visible">
-          <path d="M113 100 A13 13 0 0 0 87 100 A26 26 0 0 0 139 100 A39 39 0 0 0 61 100 A52 52 0 0 0 165 100" />
-          <path d="M165 61 V152" />
+          <g data-logo-mark="">
+            <path d={LOGO_SPIRAL} />
+            <path d={LOGO_STEM} />
+          </g>
         </svg>
         <svg x="180" y="0" width="404" height="160" viewBox="-6 4 404 160" overflow="visible">
-          <circle cx="40" cy="70" r="30" />
-          <path d="M70 40 V100" />
-          <circle cx="125" cy="70" r="30" />
-          <path d="M155 40 V118 A30 30 0 0 1 125 148 A18 18 0 0 1 107 130 A9 9 0 0 1 116 121" />
-          <circle cx="210" cy="70" r="30" />
-          <path d="M240 40 V100" />
-          <path d="M276 16 V84 A16 16 0 0 0 292 100 H298" />
-          <path d="M262 42 H296" />
-          <path d="M359 49 C352 37 322 37 320 54 C318 70 361 66 361 84 C361 103 328 106 317 92" />
-          <circle cx="386" cy="98" r="9" fill={accent} stroke="none" />
+          <g data-logo-letters="">
+            <circle cx="40" cy="70" r="30" />
+            <path d="M70 40 V100" />
+            <circle cx="125" cy="70" r="30" />
+            <path d="M155 40 V118 A30 30 0 0 1 125 148 A18 18 0 0 1 107 130 A9 9 0 0 1 116 121" />
+            <circle cx="210" cy="70" r="30" />
+            <path d="M240 40 V100" />
+            <path d="M276 16 V84 A16 16 0 0 0 292 100 H298" />
+            <path d="M262 42 H296" />
+            <path d="M359 49 C352 37 322 37 320 54 C318 70 361 66 361 84 C361 103 328 106 317 92" />
+            <circle cx="386" cy="98" r="9" fill={accent} stroke="none" />
+          </g>
         </svg>
       </g>
     </svg>
@@ -155,14 +164,6 @@ function buildArtworkDataUri(
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-/** Resolves full URLs / local uploads directly, or builds an Unsplash URL from a photo id. */
-export function unsplashUrl(id: string, width = 1200) {
-  if (/^https?:\/\//i.test(id) || id.startsWith("/") || id.startsWith("data:")) {
-    return id;
-  }
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
-}
-
 export function PlaceholderArtwork({
   photo,
   palette = ["#E6EFEA", "#C4DDD1", "#0F7A55"],
@@ -187,13 +188,13 @@ export function PlaceholderArtwork({
   className?: string;
 }) {
   const [c1, c2 = "#C4DDD1", c3 = "#F3F0EA"] = palette;
-  const src = photo ? unsplashUrl(photo) : buildArtworkDataUri(c1, c2, c3, variant);
   const light = lightText || Boolean(photo); // labels sit on a darkened photo
 
   return (
     <div className={`relative overflow-hidden select-none ${className}`}>
-      <img
-        src={src}
+      <SiteImage
+        photo={photo || buildArtworkDataUri(c1, c2, c3, variant)}
+        sizes="auto, (min-width: 768px) 60vw, 100vw"
         alt={alt}
         className="absolute inset-0 size-full object-cover"
         loading="lazy"

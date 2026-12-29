@@ -222,10 +222,6 @@ export const SERVICES: ServiceItem[] = [
         name: "Digital campaigns",
         detail: "Launches and promotions planned across your online channels.",
       },
-      {
-        name: "Online & offline activations",
-        detail: "Events people can join, on screen or in person.",
-      },
     ],
     deliverables: [
       "A live website, which you can edit yourself from the Growth plan up",

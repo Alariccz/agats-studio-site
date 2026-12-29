@@ -8,11 +8,11 @@ import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 import {
   AsteriskIcon,
   PlaceholderArtwork,
-  unsplashUrl,
 } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
 import { ArticleProgressBar } from "@/components/ArticleProgressBar";
 import { ProjectStage } from "@/components/ProjectStage";
+import { SiteImage } from "@/components/SiteImage";
 
 function projectHref(project: Pick<ProjectItem, "id" | "name">): string {
   return `/work/${slugify(project.name) || project.id}/`;
@@ -452,9 +452,9 @@ export function ProjectDetailView({
                         </div>
 
                         <div className="aspect-[16/10] w-full overflow-hidden bg-white">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={unsplashUrl(imgUrl, 1600)}
+                          <SiteImage
+                            photo={imgUrl}
+                            sizes="auto, (min-width: 768px) 60vw, 100vw"
                             alt={`${project.name} desktop screen ${idx + 1}`}
                             loading="lazy"
                             onClick={() => setLightboxIdx(targetLightboxIdx)}
@@ -646,9 +646,9 @@ export function ProjectDetailView({
             }}
             className="flex flex-1 items-center justify-center overflow-hidden py-4"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={unsplashUrl(allScreens[lightboxIdx], 2200)}
+            <SiteImage
+              photo={allScreens[lightboxIdx]}
+              sizes="100vw"
               alt={`${project.name} full resolution view ${lightboxIdx + 1}`}
               className="max-h-[78vh] max-w-full rounded-[16px] object-contain shadow-2xl"
             />

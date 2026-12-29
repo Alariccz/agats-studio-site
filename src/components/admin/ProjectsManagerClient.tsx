@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import type { ProjectCategory, ProjectMetric } from "@/db/schema";
 import type { ManagedProject } from "@/lib/projects-repository";
-import { unsplashUrl } from "@/components/Icons";
+import { unsplashUrl } from "@/lib/unsplash";
 
 const CATEGORIES: ProjectCategory[] = [
   "Digital Presence",

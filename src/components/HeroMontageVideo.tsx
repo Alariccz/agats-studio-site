@@ -6,7 +6,7 @@ import {
   MONTAGE_INITIAL_HOLD_MS,
   prefersReducedMotion,
 } from "@/lib/motion";
-import { unsplashUrl } from "@/components/Icons";
+import { SiteImage } from "@/components/SiteImage";
 
 interface MontageFrame {
   photo: string;
@@ -48,9 +48,12 @@ export function HeroMontageVideo({
   className?: string;
 }) {
   const [sceneIdx, setSceneIdx] = useState(0);
+  const [loadRest, setLoadRest] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
+    // The other scenes wait so the first picture gets the connection to itself.
+    const restTimeout = window.setTimeout(() => setLoadRest(true), MONTAGE_INITIAL_HOLD_MS / 2);
     let intervalId: number | undefined;
     const startTimeout = window.setTimeout(() => {
       setSceneIdx((prev) => (prev + 1) % MONTAGE_FRAMES.length);
@@ -60,6 +63,7 @@ export function HeroMontageVideo({
     }, MONTAGE_INITIAL_HOLD_MS);
 
     return () => {
+      window.clearTimeout(restTimeout);
       window.clearTimeout(startTimeout);
       if (intervalId !== undefined) window.clearInterval(intervalId);
     };
@@ -73,11 +77,12 @@ export function HeroMontageVideo({
       aria-label="Agats Studio creative reel"
       className={`relative w-full overflow-hidden bg-[#1d2b25] shadow-sm ${className}`}
     >
-      {MONTAGE_FRAMES.map((frame, idx) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+      {MONTAGE_FRAMES.slice(0, loadRest ? undefined : 1).map((frame, idx) => (
+        <SiteImage
           key={frame.photo}
-          src={unsplashUrl(frame.photo, 1400)}
+          photo={frame.photo}
+          sizes="(min-width: 1024px) 66vw, 100vw"
+          fetchPriority={idx === 0 ? "high" : "low"}
           alt={frame.title}
           className="absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out"
           style={{ opacity: idx === sceneIdx ? 1 : 0 }}
