@@ -22,6 +22,7 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { FeaturedWorkSection } from "@/components/FeaturedWorkSection";
 import { ClientsSection } from "@/components/ClientsSection";
 import { BondCirclesSection } from "@/components/BondCirclesSection";
+import { SectionCurve } from "@/components/SectionCurve";
 import { BlogCardsGrid } from "@/components/BlogCardsGrid";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -190,6 +191,7 @@ export function HomePageClient({
       <ClientsSection showTestimonials={false} clients={clients} />
 
       {/* SECTION 6: Deep Forest Arch Studio Ethos Showcase */}
+      <SectionCurve />
       <BondCirclesSection />
 
       {/* SECTION 7: Studio Journal / Blog Cards on Emerald #0F7A55 */}
