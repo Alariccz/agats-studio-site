@@ -6,6 +6,7 @@ import { z } from "zod";
 import { PRICING_PLANS } from "@/lib/content";
 import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 import { AsteriskIcon } from "@/components/Icons";
+import { HelloHand } from "@/components/HelloHand";
 import { TransitionLink } from "@/components/PageTransition";
 
 const PROJECT_SCOPES = [
@@ -287,17 +288,12 @@ export default function ContactPage() {
         {/* Monumental Single-Block Heading */}
         <div
           data-contact-reveal
-          className="mt-6 border-b border-[#1d2b25]/15 pb-8 md:mt-8 md:pb-10"
+          className="relative mt-6 border-b border-[#1d2b25]/15 pb-8 md:mt-8 md:pb-10"
         >
           <h1 className="display-type text-[clamp(3rem,13vw,6.25rem)]! leading-[0.88]! text-[#1d2b25] md:text-[110px]! xl:text-[148px]!">
-            <span className="flex flex-wrap items-center gap-x-3 sm:gap-x-4">
+            <span className="flex items-end justify-between">
               <span>SAY HELLO</span>
-              <span
-                className="inline-flex shrink-0 text-[#ff9ec4]"
-                aria-hidden="true"
-              >
-                <AsteriskIcon className="spin-asterisk size-8 sm:size-12 md:size-16 lg:size-20" />
-              </span>
+              <HelloHand className="-mt-[0.6em] w-[1.55em] shrink-0 md:-mt-[0.26em] md:w-[1.2em] xl:absolute xl:right-0 xl:bottom-7 xl:mt-0 xl:w-[250px]" />
             </span>
             <span className="block">
               LET&apos;S MAKE IT <span className="text-[#0f7a55]">BOLD.</span>

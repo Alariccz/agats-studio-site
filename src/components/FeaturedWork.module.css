@@ -78,6 +78,38 @@
   outline-offset: 3px;
 }
 
+/* Phones: the first project large, the others two in a row. */
+@media (max-width: 639px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .list > li + li {
+    margin-top: 0;
+  }
+
+  .list > li:first-child,
+  .list > li:nth-child(even):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .list > li + li:not(:nth-child(even):last-child) h3 {
+    margin-top: 10px;
+    font-size: 1.6rem;
+  }
+
+  .list > li + li:not(:nth-child(even):last-child) .category {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+  }
+
+  .list > li + li .thumb {
+    border-radius: 16px;
+  }
+}
+
 /* Keep in step with WIDE_SCREEN in FeaturedWorkSection.tsx. */
 @media (min-width: 900px) {
   .work {

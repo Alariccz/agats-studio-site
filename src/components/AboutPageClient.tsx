@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { SITE_BRAND, type ProjectItem } from "@/lib/content";
 import { HERO_CHAR_COLORS } from "@/lib/motion";
-import { AsteriskIcon, PlaceholderArtwork } from "@/components/Icons";
+import { AsteriskIcon } from "@/components/Icons";
+import { SiteImage } from "@/components/SiteImage";
+import { useNearViewport } from "./useNearViewport";
 import { SplitHeading } from "@/components/SplitHeading";
 import { HeroMontageVideo } from "@/components/HeroMontageVideo";
 import { ClientsSection } from "@/components/ClientsSection";
@@ -19,22 +21,26 @@ const PROCESS_STEPS = [
   { num: "03", title: "BUILD, MOTION & LAUNCH", tag: "SHIP LIVE" },
 ] as const;
 
+// Unsplash photo ids.
 const CULTURE_CARDS = [
-  { id: "c1", photo: "photo-1582298538104-fe2e74c27f59", label: "AGATS NOTES", sub: "MORNING STANDUP", palette: ["#E6EFEA", "#C4DDD1", "#0F7A55"] },
-  { id: "c2", photo: "photo-1574717024653-61fd2cf4d44d", label: "CRAFT ROOM", sub: "MOTION SPRINTS", palette: ["#FBE6EF", "#F5C6DA", "#FF9EC4"] },
-  { id: "c3", photo: "photo-1574100004472-e536d3b6bacc", label: "DESIGN CRIT", sub: "WORKSHOP TABLE", palette: ["#E8EFEA", "#C7DCD0", "#1D2B25"] },
-  { id: "c4", photo: "photo-1758520144658-c87be518b87e", label: "LAUNCH DAY", sub: "SHIPPING LIVE", palette: ["#F9E2EC", "#FF9EC4", "#0F7A55"] },
-  { id: "c5", photo: "photo-1533226458520-6f71cffeaa6a", label: "TYPE LAB", sub: "GRID STUDIES", palette: ["#F3F0EA", "#D5E2DB", "#0F7A55"] },
-  { id: "c6", photo: "photo-1561123760-0b8467594a63", label: "STORYBOARD", sub: "FRAME TIMING", palette: ["#F7E4EC", "#F2C4D8", "#1D2B25"] },
-  { id: "c7", photo: "photo-1568808880686-d7f08f37ddfc", label: "BRAND DESK", sub: "COLOR SYSTEMS", palette: ["#E3EDE8", "#BDD9CB", "#FF9EC4"] },
-  { id: "c8", photo: "photo-1641355527446-232d7f1f2c10", label: "STRATEGY WALL", sub: "AUDIENCE MAP", palette: ["#EAF0EC", "#C9DBD1", "#0F7A55"] },
-  { id: "c9", photo: "photo-1790861878557-ceac982b7c4b", label: "PROTOTYPE", sub: "INTERACTION QA", palette: ["#FBE6EF", "#F4C2D7", "#0F7A55"] },
-  { id: "c10", photo: "photo-1601118964938-228a89955311", label: "AGATS HOUSE", sub: "TEAM RETRO", palette: ["#E6EFEA", "#C4DDD1", "#FF9EC4"] },
+  { photo: "photo-1791691322791-db2dbcbee8d1", label: "AGATS NOTES", sub: "Morning standup" },
+  { photo: "photo-1542124061437-b227f39e39a9", label: "CRAFT ROOM", sub: "Motion sprints" },
+  { photo: "photo-1785508279029-561060595880", label: "DESIGN CRIT", sub: "Workshop table" },
+  { photo: "photo-1725875583170-1ece2d2f9a5a", label: "LAUNCH DAY", sub: "Shipping live" },
+  { photo: "photo-1581544291234-31340be4b1b8", label: "TYPE LAB", sub: "Grid studies" },
+  { photo: "photo-1730890754711-25ccad324305", label: "STORYBOARD", sub: "Frame timing" },
+  { photo: "photo-1581079288371-ea1d68ec6105", label: "BRAND DESK", sub: "Color systems" },
+  { photo: "photo-1676276383599-478e31770aac", label: "STRATEGY WALL", sub: "Audience map" },
+  { photo: "photo-1775477036892-e1e8b50c0e66", label: "PROTOTYPE", sub: "Interaction QA" },
+  { photo: "photo-1786727018291-e10bcc609c5e", label: "AGATS HOUSE", sub: "Team retro" },
 ];
 
 const CULTURE_MARQUEE = [...CULTURE_CARDS, ...CULTURE_CARDS];
 
 export function AboutPageClient({ projects }: { projects: ProjectItem[] }) {
+  const cultureRef = useRef<HTMLDivElement | null>(null);
+  const nearCulture = useNearViewport(cultureRef);
+
   return (
     <>
       {/* SECTION 0: Editorial About Hero on Warm Cream #F3F0EA */}
@@ -203,25 +209,35 @@ export function AboutPageClient({ projects }: { projects: ProjectItem[] }) {
             <p className="h3-type">LIFE AT AGATS</p>
           </div>
 
-          <div className="marquee-wrapper w-full overflow-hidden py-3">
+          <div ref={cultureRef} className="marquee-wrapper w-full overflow-hidden py-3">
             <div className="marquee-track flex items-start gap-5 px-[var(--padding-x)]">
               {CULTURE_MARQUEE.map((card, idx) => (
-                <div
-                  key={`${card.id}-${idx}`}
-                  className={`shrink-0 overflow-hidden bg-[#f3f0ea]/20 transition-transform duration-300 hover:-translate-y-2 ${
-                    idx % 2 === 1
-                      ? "aspect-[4/4.6] w-[220px] rounded-t-[120px] rounded-b-[24px] sm:w-[270px] md:w-[320px]"
-                      : "aspect-[4/3.6] w-[220px] rounded-[24px] sm:w-[270px] md:w-[320px]"
-                  }`}
+                <figure
+                  key={`${card.photo}-${idx}`}
+                  aria-hidden={idx >= CULTURE_CARDS.length}
+                  className="relative mb-9 w-[220px] shrink-0 transition-transform duration-300 hover:-translate-y-2 sm:w-[270px] md:w-[320px]"
                 >
-                  <PlaceholderArtwork
-                    photo={card.photo}
-                    palette={card.palette}
-                    label={card.label}
-                    sublabel={card.sub}
-                    variant="culture"
+                  {/* Lazy pictures would slide in empty, so load them all once the strip is near. */}
+                  <SiteImage
+                    photo={`https://images.unsplash.com/${card.photo}?fit=crop&w=640&h=${idx % 2 === 1 ? 736 : 576}`}
+                    sizes="(min-width: 768px) 320px, (min-width: 640px) 270px, 220px"
+                    alt=""
+                    width={640}
+                    height={idx % 2 === 1 ? 736 : 576}
+                    loading={nearCulture ? "eager" : "lazy"}
+                    className={`h-auto w-full bg-[#f3f0ea]/20 ${
+                      idx % 2 === 1 ? "rounded-t-[120px] rounded-b-[24px]" : "rounded-[24px]"
+                    }`}
                   />
-                </div>
+                  <figcaption className="absolute -bottom-6 left-3 -rotate-2 rounded-[4px] bg-[#f7f2e8] px-3 pt-2 pb-1.5 text-[#1d2b25] shadow-[0_5px_9px_rgba(13,26,20,0.32)] md:-bottom-7 md:left-[18px]">
+                    <span className="block font-headline text-[22px] leading-[0.95] md:text-[27px]">
+                      {card.label}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-tight font-bold md:text-xs">
+                      {card.sub}
+                    </span>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>

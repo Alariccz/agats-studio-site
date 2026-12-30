@@ -71,7 +71,7 @@ export function FeaturedWorkSection({
   return (
     <section
       id="work"
-      className="relative bg-[#f3f0ea] px-[var(--padding-x)] py-14 text-[#1d2b25] md:py-20"
+      className="relative bg-[#f3f0ea] px-[var(--padding-x)] pt-8 pb-12 text-[#1d2b25] sm:py-14 md:py-20"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className={styles.head}>

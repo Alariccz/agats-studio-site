@@ -183,6 +183,12 @@ body {
   display: none;
 }
 
+@media (max-width: 639px) {
+  .service-stack::after {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .service-stack {
     --service-strip: 88px;

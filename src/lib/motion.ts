@@ -39,7 +39,7 @@ export const HERO_CHAR_COLORS = {
 
 export const CURSOR_LERP = 0.15;
 export const QUOTE_INTERVAL_MS = 5000;
-export const MONTAGE_CUT_MS = 1100;
+export const MONTAGE_CUT_MS = 3000;
 export const MONTAGE_INITIAL_HOLD_MS = 4500;
 
 export const MANIFESTO_TIMELINE = {
@@ -52,6 +52,15 @@ export const MANIFESTO_TIMELINE = {
   statementInDur: 0.18,
   statementHoldDur: 0.16,
   statementOffsetY: 50,
+} as const;
+
+/** The section is shorter on phones, so the statement follows the wave without an empty gap. */
+export const MANIFESTO_TIMELINE_PHONE = {
+  ...MANIFESTO_TIMELINE,
+  waveSlideDur: 0.8,
+  statementInAt: 0.48,
+  statementInDur: 0.2,
+  statementHoldDur: 0.32,
 } as const;
 
 // Deterministic per-character tilt so SSR hydration matches client animation.

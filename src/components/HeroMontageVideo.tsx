@@ -17,25 +17,25 @@ interface MontageFrame {
 
 const MONTAGE_FRAMES: MontageFrame[] = [
   {
-    photo: "/images/studio/diverse.jpg",
+    photo: "photo-1787425490439-078c74dca822",
     title: "INSIDE AGATS",
     subtitle: "MULTIDISCIPLINARY TEAM",
     badge: "SCENE 01 / 04",
   },
   {
-    photo: "/images/studio/curious.jpg",
+    photo: "photo-1643822308521-1da534425d82",
     title: "STRATEGY & CRAFT",
     subtitle: "BRAND & UI EXPLORATION",
     badge: "SCENE 02 / 04",
   },
   {
-    photo: "/images/studio/built.jpg",
+    photo: "photo-1586939972395-e6252c703f1b",
     title: "DESIGN PRECISION",
     subtitle: "BUILT TO MATTER",
     badge: "SCENE 03 / 04",
   },
   {
-    photo: "/images/studio/click.jpg",
+    photo: "photo-1543874768-af0b9c4090d5",
     title: "CLIENT PARTNERSHIP",
     subtitle: "AGATS · YOGYAKARTA",
     badge: "SCENE 04 / 04",

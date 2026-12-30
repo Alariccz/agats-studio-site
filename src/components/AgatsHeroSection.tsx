@@ -9,11 +9,17 @@ import { TransitionLink } from "@/components/PageTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SPIRAL =
+  "M170 165 A22 22 0 0 0 126 165 A44 44 0 0 0 214 165 A66 66 0 0 0 82 165 A88 88 0 0 0 258 165 A110 110 0 0 0 38 165";
+const DOT_RADIUS = 13;
+
 export function AgatsHeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const spiralBgRef = useRef<SVGSVGElement | null>(null);
   const spiralPathRef = useRef<SVGPathElement | null>(null);
-  const orbitDotRef = useRef<SVGGElement | null>(null);
+  const trailRef = useRef<SVGPathElement | null>(null);
+  const dotRef = useRef<SVGCircleElement | null>(null);
+  const motionRef = useRef<HTMLSpanElement | null>(null);
   const ctaWrapRef = useRef<HTMLSpanElement | null>(null);
 
   // Preloader-synced masked slide-up entrance + spiral draw (content stays visible by default)
@@ -107,11 +113,10 @@ export function AgatsHeroSection() {
     };
   }, []);
 
-  // Gentle scroll-parallax depth & slow orbiting dot on background Asmat spiral
+  // Gentle scroll-parallax depth on the background Asmat spiral
   useEffect(() => {
     const section = sectionRef.current;
     const spiral = spiralBgRef.current;
-    const orbitDot = orbitDotRef.current;
     if (!section || !spiral || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
@@ -126,19 +131,95 @@ export function AgatsHeroSection() {
           scrub: true,
         },
       });
-
-      if (orbitDot) {
-        gsap.to(orbitDot, {
-          rotation: 360,
-          duration: 24,
-          repeat: -1,
-          ease: "none",
-          svgOrigin: "160 160",
-        });
-      }
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  // The pink dot runs along the spiral with a lighter trail, and "MOTION" stretches letter by letter.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const trail = trailRef.current;
+    const dot = dotRef.current;
+    const letters = motionRef.current?.children;
+    if (!section || !trail || !dot || !letters || prefersReducedMotion()) return;
+
+    const length = trail.getTotalLength();
+    const at = { tail: 0, head: 0 };
+
+    // Which parts of the path run behind text. The dot fades there so the words stay readable.
+    const STEPS = 160;
+    let behindText: boolean[] = [];
+    const measure = () => {
+      const matrix = trail.getScreenCTM();
+      if (!matrix) return;
+      const reach = DOT_RADIUS * Math.hypot(matrix.a, matrix.b) + 6;
+      const range = document.createRange();
+      const words = document.querySelectorAll("[data-hero-mask], [data-hero-fade], header a, header button");
+      const boxes = [...words].map((el) => {
+        range.selectNodeContents(el);
+        const text = range.getBoundingClientRect();
+        // A headline line can be mid-entrance, so its height comes from the mask around it.
+        const box = (el.hasAttribute("data-hero-mask") ? el.parentElement! : el).getBoundingClientRect();
+        return { left: text.left, right: text.right, top: box.top, bottom: box.bottom };
+      });
+      behindText = Array.from({ length: STEPS + 1 }, (_, i) => {
+        const { x, y } = trail.getPointAtLength((length * i) / STEPS).matrixTransform(matrix);
+        return boxes.some(
+          (b) =>
+            Math.hypot(
+              x - Math.max(b.left, Math.min(b.right, x)),
+              y - Math.max(b.top, Math.min(b.bottom, y))
+            ) < reach
+        );
+      });
+    };
+
+    const draw = () => {
+      const visible = at.head - at.tail;
+      trail.style.strokeDasharray = `${visible} ${length + 40}`;
+      trail.style.strokeDashoffset = String(-at.tail);
+      // A round cap would leave a spot behind when nothing is drawn.
+      trail.style.opacity = visible < 0.5 ? "0" : "1";
+      const point = trail.getPointAtLength(at.head);
+      dot.setAttribute("cx", String(point.x));
+      dot.setAttribute("cy", String(point.y));
+      dot.style.opacity = behindText[Math.round((at.head / length) * STEPS)] ? "0.16" : "1";
+    };
+
+    const loops: gsap.core.Timeline[] = [];
+    const ctx = gsap.context(() => {
+      draw();
+      loops.push(
+        gsap
+          .timeline({ repeat: -1, paused: true, onUpdate: draw })
+          .to(at, { head: length, duration: 5.2, ease: "power1.inOut" }, 0)
+          .to(at, { tail: length, duration: 4, ease: "power1.inOut" }, 3.2)
+          .to(dot, { attr: { r: 0 }, duration: 0.3, ease: "power2.in" }, 7)
+          .set(at, { tail: 0, head: 0 }, 7.35)
+          .to(dot, { attr: { r: DOT_RADIUS }, duration: 0.35, ease: "back.out(2)" }, 7.4),
+        gsap
+          .timeline({ repeat: -1, repeatDelay: 3.6, paused: true })
+          .to(letters, { scaleY: 1.14, duration: 0.26, ease: "power2.out", stagger: 0.055 }, 1.6)
+          .to(letters, { scaleY: 1, duration: 0.6, ease: "elastic.out(1,0.45)", stagger: 0.055 }, 1.86)
+      );
+    }, sectionRef);
+
+    const observer = new IntersectionObserver(([entry]) =>
+      loops.forEach((loop) => (entry.isIntersecting ? loop.play() : loop.pause()))
+    );
+    observer.observe(section);
+    const resize = new ResizeObserver(measure);
+    resize.observe(section);
+    document.fonts.ready.then(measure);
+
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      ctx.revert();
+      trail.removeAttribute("style");
+      dot.removeAttribute("style");
+    };
   }, []);
 
   // Gentle pointer parallax on background spiral & magnetic pull on CTA pill
@@ -217,26 +298,24 @@ export function AgatsHeroSection() {
       data-orange-section="true"
       className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-[#0f7a55] px-[var(--padding-x)] pt-[calc(var(--nav-height)+16px)] pb-6 text-[#f3f0ea]"
     >
-      {/* Animated Asmat spiral emblem + slow orbiting pink accent in negative space */}
-      <svg
-        ref={spiralBgRef}
-        viewBox="0 0 320 320"
-        fill="none"
+      {/* The Asmat spiral fills the hero. The wrapper places it, the svg inside moves. */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-8 -right-12 size-[260px] will-change-transform sm:size-[320px] md:top-6 md:right-4 md:size-[460px] lg:size-[540px]"
+        className="pointer-events-none absolute top-[36%] left-[58%] aspect-square w-[max(150vw,92svh)] -translate-x-1/2 -translate-y-1/2 lg:top-1/2 lg:left-[69%] lg:w-[max(72vw,128svh)]"
       >
-        <path
-          ref={spiralPathRef}
-          d="M170 165 A22 22 0 0 0 126 165 A44 44 0 0 0 214 165 A66 66 0 0 0 82 165 A88 88 0 0 0 258 165 A110 110 0 0 0 38 165"
-          stroke="#f3f0ea"
-          strokeOpacity="0.13"
+        <svg
+          ref={spiralBgRef}
+          viewBox="25 42 246 246"
+          fill="none"
           strokeWidth="22"
           strokeLinecap="round"
-        />
-        <g ref={orbitDotRef}>
-          <circle cx="160" cy="36" r="5" fill="#ff9ec4" fillOpacity="0.85" />
-        </g>
-      </svg>
+          className="size-full overflow-visible will-change-transform"
+        >
+          <path ref={spiralPathRef} d={SPIRAL} stroke="#f3f0ea" strokeOpacity="0.06" />
+          <path ref={trailRef} d={SPIRAL} stroke="#f3f0ea" strokeOpacity="0.1" />
+          <circle ref={dotRef} cx="170" cy="165" r={DOT_RADIUS} fill="#ff9ec4" className="transition-opacity duration-300" />
+        </svg>
+      </div>
 
       {/* Top Quiet Origin Rail */}
       <div
@@ -250,15 +329,26 @@ export function AgatsHeroSection() {
 
       {/* Bottom Balanced Editorial Split */}
       <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <h1 className="display-type flex flex-col whitespace-nowrap text-[clamp(3.35rem,20vw,6.25rem)]! text-[#f3f0ea] md:text-[120px]! xl:text-[170px]!">
+        <h1
+          aria-label="Design & motion for bold brands."
+          className="display-type flex flex-col whitespace-nowrap text-[max(3.35rem,min(20.4vw,15svh))]! text-[#f3f0ea] lg:text-[clamp(120px,min(12.45vw,22.2svh),260px)]!"
+        >
           <span className="overflow-hidden">
             <span data-hero-mask="" className="block">
               DESIGN &amp;
             </span>
           </span>
-          <span className="overflow-hidden">
+          {/* The extra room on top keeps the stretching letters inside the mask. */}
+          <span className="-mt-[0.1em] overflow-hidden pt-[0.1em]">
             <span data-hero-mask="" className="block">
-              <span className="text-[#ff9ec4]">MOTION</span> FOR
+              <span ref={motionRef} className="text-[#ff9ec4]">
+                {[..."MOTION"].map((letter, i) => (
+                  <span key={i} className="inline-block origin-bottom">
+                    {letter}
+                  </span>
+                ))}
+              </span>{" "}
+              FOR
             </span>
           </span>
           <span className="overflow-hidden">
@@ -277,7 +367,7 @@ export function AgatsHeroSection() {
             connect brands with people.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-4 whitespace-nowrap">
             <span ref={ctaWrapRef} className="inline-flex will-change-transform">
               <TransitionLink
                 href="/contact/"

@@ -3485,7 +3485,7 @@ export const BLOG_POSTS: BlogPost[] = [
 export const BOND_PILLARS: BondPillar[] = [
   {
     id: "curious",
-    photo: "/images/studio/curious.jpg",
+    photo: "photo-1769776399336-37f4d5030f6b",
     title: "CURIOUS BE(E)INGS",
     description:
       "What connects us is curiosity. It keeps us moving, learning, and exploring fresh directions. We do our best work when we share, question, and build something meaningful together.",
@@ -3494,7 +3494,7 @@ export const BOND_PILLARS: BondPillar[] = [
   },
   {
     id: "diverse",
-    photo: "/images/studio/diverse.jpg",
+    photo: "photo-1582058091505-f87a2e55a40f",
     title: "DIVERSE BUNCH",
     description:
       "We are strategists, creatives, motion engineers, and analysts. Each of us brings a distinct perspective—listening closely so the strongest ideas surface as one.",
@@ -3503,7 +3503,7 @@ export const BOND_PILLARS: BondPillar[] = [
   },
   {
     id: "built",
-    photo: "/images/studio/built.jpg",
+    photo: "photo-1575364289437-fb1479d52732",
     title: "BUILT TO MATTER",
     description:
       "Everything we create has a purpose. From first concept to final interaction, we focus on work that moves the needle for brands, people, and craft alike.",
@@ -3512,7 +3512,7 @@ export const BOND_PILLARS: BondPillar[] = [
   },
   {
     id: "click",
-    photo: "/images/studio/click.jpg",
+    photo: "photo-1688334080376-23ee3c4c6634",
     title: "TOGETHER, WE CLICK",
     description:
       "We care deeply about what we do and who we build with. Strong bonds make everything flow better—turning brave ideas into solutions that truly work.",

@@ -1,0 +1,40 @@
+.hand {
+  position: relative;
+  display: block;
+  aspect-ratio: 800 / 760;
+}
+
+.hand img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hand img:last-child {
+    transform-origin: 50% 90%;
+    animation: wave 4.5s ease-in-out infinite;
+  }
+}
+
+:global(.light-motion) .hand img {
+  animation: none;
+}
+
+@keyframes wave {
+  0%,
+  46%,
+  100% {
+    transform: rotate(0);
+  }
+  8%,
+  24%,
+  38% {
+    transform: rotate(9deg);
+  }
+  16%,
+  31% {
+    transform: rotate(-7deg);
+  }
+}

@@ -10,6 +10,7 @@ import {
   EASE_LINEAR,
   EASE_OUT,
   MANIFESTO_TIMELINE,
+  MANIFESTO_TIMELINE_PHONE,
   prefersReducedMotion,
 } from "@/lib/motion";
 import { AsteriskIcon } from "@/components/Icons";
@@ -17,6 +18,7 @@ import { AgatsHeroSection } from "@/components/AgatsHeroSection";
 import { useNearViewport } from "./useNearViewport";
 import { TransitionLink } from "@/components/PageTransition";
 import { ServicesSection } from "@/components/ServicesSection";
+import { ProcessSection } from "@/components/ProcessSection";
 import { FeaturedWorkSection } from "@/components/FeaturedWorkSection";
 import { ClientsSection } from "@/components/ClientsSection";
 import { BondCirclesSection } from "@/components/BondCirclesSection";
@@ -62,13 +64,18 @@ export function HomePageClient({
         return;
       }
 
+      // Same breakpoint as the section height below.
+      const timing = window.matchMedia("(max-width: 639px)").matches
+        ? MANIFESTO_TIMELINE_PHONE
+        : MANIFESTO_TIMELINE;
+
       gsap.set(waveSvgRef.current, { opacity: 1 });
       gsap.set(textPathRef.current, {
-        attr: { startOffset: MANIFESTO_TIMELINE.waveStartOffset },
+        attr: { startOffset: timing.waveStartOffset },
       });
       gsap.set(manifestoH2Ref.current, {
         opacity: 0,
-        y: MANIFESTO_TIMELINE.statementOffsetY,
+        y: timing.statementOffsetY,
       });
 
       const tl = gsap.timeline({
@@ -83,9 +90,9 @@ export function HomePageClient({
       tl.to(
         textPathRef.current,
         {
-          attr: { startOffset: MANIFESTO_TIMELINE.waveEndOffset },
+          attr: { startOffset: timing.waveEndOffset },
           ease: EASE_LINEAR,
-          duration: MANIFESTO_TIMELINE.waveSlideDur,
+          duration: timing.waveSlideDur,
         },
         0
       )
@@ -94,9 +101,9 @@ export function HomePageClient({
           {
             opacity: 0,
             ease: EASE_IO,
-            duration: MANIFESTO_TIMELINE.waveFadeDur,
+            duration: timing.waveFadeDur,
           },
-          MANIFESTO_TIMELINE.waveFadeAt
+          timing.waveFadeAt
         )
         .to(
           manifestoH2Ref.current,
@@ -104,13 +111,13 @@ export function HomePageClient({
             opacity: 1,
             y: 0,
             ease: EASE_OUT,
-            duration: MANIFESTO_TIMELINE.statementInDur,
+            duration: timing.statementInDur,
           },
-          MANIFESTO_TIMELINE.statementInAt
+          timing.statementInAt
         )
         .to(manifestoH2Ref.current, {
           opacity: 1,
-          duration: MANIFESTO_TIMELINE.statementHoldDur,
+          duration: timing.statementHoldDur,
         });
     }, manifestoRef);
 
@@ -126,7 +133,7 @@ export function HomePageClient({
       <section
         ref={manifestoRef}
         data-cursor-color="#0f7a55"
-        className="relative h-[400vh] md:h-[500vh]"
+        className="relative h-[220vh] sm:h-[400vh] md:h-[500vh]"
       >
         <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#ff9ec4] text-[#0f7a55]">
           <div className="absolute top-0 left-0 flex items-center gap-1.5 p-[var(--padding-x)] text-[#0f7a55]">
@@ -174,28 +181,7 @@ export function HomePageClient({
       {/* SECTION 2 & 3: Services Accordion + Emerald Pill CTA */}
       <ServicesSection projects={projects} />
 
-      <section className="relative bg-[#f3f0ea] px-[var(--padding-x)] py-16 text-[#1d2b25] md:py-24">
-        <h2 className="h3-type flex items-center gap-2">
-          <AsteriskIcon className="spin-asterisk size-6 text-[#0f7a55]" />
-          OUR PROCESS
-        </h2>
-        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Discovery", "We meet with you to understand your audience, agree on goals, and set the scope and timeline."],
-            ["Design", "We sketch the structure and explore visual directions. Your feedback shapes the design we take into production."],
-            ["Production", "We build the pages, create motion, and test the experience across phones and desktops."],
-            ["Delivery", "We review the final details with you, launch the site, and show your team how to keep it updated."],
-          ].map(([step, description], index) => (
-            <li key={step} className="border-t border-[#1d2b25]/30 pt-4">
-              <h3 className="flex items-start gap-3 font-headline text-4xl uppercase md:text-5xl">
-                <span className="text-xl text-[#0f7a55]">0{index + 1}</span>
-                {step}
-              </h3>
-              <p className="mt-3 leading-relaxed">{description}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <ProcessSection />
 
       {/* SECTION 4: Featured Work List + Floating Cursor Preview */}
       <FeaturedWorkSection projects={projects} />
