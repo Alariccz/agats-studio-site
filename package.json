@@ -10,7 +10,8 @@
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx src/db/seed.ts",
-    "r2:migrate": "tsx src/db/migrate-r2.ts"
+    "r2:migrate": "tsx src/db/migrate-r2.ts",
+    "r2:switch-domain": "tsx src/db/switch-r2-domain.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1192.0",

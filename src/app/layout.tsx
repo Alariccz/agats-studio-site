@@ -17,7 +17,9 @@ const mulish = Mulish({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+).replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,11 +29,34 @@ export const metadata: Metadata = {
   },
   description:
     "We bring strategy, creativity, and agile thinking together to help brands connect with people and turn that connection into real results.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: SITE_BRAND.name,
     // No title/description here: Next.js fills them from each page's own metadata.
+    url: siteUrl,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_BRAND.name} — Creative & Motion Digital Agency`,
+    description:
+      "We bring strategy, creativity, and agile thinking together to help brands connect with people and turn that connection into real results.",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: `${SITE_BRAND.name} Studio`,
+  url: siteUrl,
+  logo: `${siteUrl}/brand/agats-logo-dark.png`,
+  email: "agatsstudio@gmail.com",
+  sameAs: [
+    "https://www.instagram.com/agatsstudio/",
+    "https://www.linkedin.com",
+  ],
 };
 
 export default function RootLayout({
@@ -42,6 +67,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bebasNeue.variable} ${mulish.variable}`}>
       <body id="top" className="min-h-screen bg-[#f3f0ea] text-[#1d2b25] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         {children}
       </body>
     </html>
