@@ -275,7 +275,7 @@ export function SiteFooter() {
       mapLabel="inside agats"
       mapHref="/about/"
       contactLabel="contact"
-      email="agatsstudio@gmail.com"
+      email="hello@agatsstudio.com"
       copiedLabel="copied, talk soon!"
       note="*[ah-gahts] noun ● Studio — connected craft & bold motion DNA."
       socials={[

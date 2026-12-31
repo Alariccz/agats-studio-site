@@ -52,7 +52,7 @@ const organizationJsonLd = {
   name: `${SITE_BRAND.name} Studio`,
   url: siteUrl,
   logo: `${siteUrl}/brand/agats-logo-dark.png`,
-  email: "agatsstudio@gmail.com",
+  email: "hello@agatsstudio.com",
   sameAs: [
     "https://www.instagram.com/agatsstudio/",
     "https://www.linkedin.com",

@@ -165,7 +165,7 @@ export default function ContactPage() {
   };
 
   const handleCopyEmail = async () => {
-    const email = "agatsstudio@gmail.com";
+    const email = "hello@agatsstudio.com";
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
@@ -595,7 +595,7 @@ export default function ContactPage() {
                   }`}
                 >
                   <span>
-                    {copied ? "COPIED — TALK SOON!" : "agatsstudio@gmail.com"}
+                    {copied ? "COPIED — TALK SOON!" : "hello@agatsstudio.com"}
                   </span>
                 </button>
                 <span className="text-xs font-semibold tracking-[0.12em] text-[#1d2b25]/55 uppercase tabular-nums">
@@ -624,7 +624,7 @@ export default function ContactPage() {
                   {copied ? "COPIED — TALK SOON!" : "CLICK TO COPY"}
                 </span>
                 <span className="display-type break-all text-[clamp(2.2rem,9.5vw,5.2rem)]! leading-none! text-[#0f7a55] transition-colors group-hover:text-[#1d2b25]">
-                  agatsstudio@gmail.com
+                  hello@agatsstudio.com
                 </span>
               </button>
             </div>

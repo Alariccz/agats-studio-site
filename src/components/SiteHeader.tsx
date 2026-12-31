@@ -339,10 +339,10 @@ export function SiteHeader() {
         <div className="mx-auto flex w-full max-w-[1170px] flex-wrap items-center justify-between gap-3 border-t border-[#f3f0ea]/20 pt-5 text-xs font-medium tracking-[0.12em] text-[#f3f0ea]/80 uppercase md:text-sm">
           <span>Yogyakarta, Indonesia — Working Worldwide</span>
           <a
-            href="mailto:agatsstudio@gmail.com"
+            href="mailto:hello@agatsstudio.com"
             className="text-[#ff9ec4] transition-colors hover:text-[#f3f0ea]"
           >
-            agatsstudio@gmail.com
+            hello@agatsstudio.com
           </a>
         </div>
       </div>
