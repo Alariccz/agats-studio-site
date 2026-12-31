@@ -1,202 +1,218 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SERVICES, type ProjectItem, type ServiceItem } from "@/lib/content";
-import { EASE_LINEAR, prefersReducedMotion } from "@/lib/motion";
-import { slugify } from "@/lib/validation";
+import { SERVICES } from "@/lib/content";
+import { prefersReducedMotion } from "@/lib/motion";
 import { AsteriskIcon } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CARD_STYLES: Record<
-  string,
-  { card: string; accent: string }
-> = {
-  "creative-solutions": {
-    card: "bg-[#ff9ec4] text-[#1d2b25]",
-    accent: "text-[#1d2b25]",
-  },
-  "digital-presence": {
-    card: "bg-[#0f7a55] text-[#f3f0ea]",
-    accent: "text-[#ff9ec4]",
-  },
-  "performance-growth": {
-    card: "bg-[#1d2b25] text-[#f3f0ea]",
-    accent: "text-[#ff9ec4]",
-  },
-};
+// The manifesto: plain words, the asterisk token, and one keyword per service (by index).
+type Part = { word: string } | { token: true } | { service: number; label: string };
 
-function ServiceMedia({
-  service,
-  projects,
-}: {
-  service: ServiceItem;
-  projects: ProjectItem[];
-}) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [paused, setPaused] = useState(false);
-  const [canPlay, setCanPlay] = useState(false);
+const words = (text: string): Part[] => text.split(" ").map((word) => ({ word }));
 
-  useEffect(() => setCanPlay(!prefersReducedMotion()), []);
+const SENTENCE: Part[] = [
+  ...words("We shape how a brand looks and speaks"),
+  { token: true },
+  ...words("through"),
+  { service: 0, label: "creative solutions" },
+  ...words(", put it where people actually are with a real"),
+  { service: 1, label: "digital presence" },
+  ...words(", and keep it moving with"),
+  { service: 2, label: "performance & growth" },
+  ...words("you can measure."),
+];
 
-  // Play only while the card is on screen, so the clips download when needed.
+const TOTAL = String(SERVICES.length).padStart(2, "0");
+
+// Text colour for each service number on hover, in the site's palette.
+const NUMBER_COLORS = ["#ff9ec4", "#0f7a55", "#1d2b25"];
+
+export function ServicesSection() {
+  const outerRef = useRef<HTMLDivElement | null>(null);
+  const countRef = useRef<HTMLSpanElement | null>(null);
+  const [active, setActive] = useState(-1);
+
+  // The stage is pinned by CSS sticky; scrolling through it lights the sentence word by word.
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !canPlay) return;
-    if (paused) {
-      video.pause();
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    });
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [canPlay, paused]);
-
-  const linked = service.work.flatMap(
-    (name) => projects.find((p) => p.name.toLowerCase() === name.toLowerCase()) ?? []
-  );
-
-  return (
-    <div className="relative min-h-0 flex-1 overflow-hidden md:h-full md:flex-none">
-      <video
-        ref={videoRef}
-        src={`/videos/services/${service.id}.mp4`}
-        poster={`/videos/services/${service.id}.jpg`}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        tabIndex={-1}
-        className="absolute inset-0 size-full object-cover"
-      />
-      {linked.length > 0 && (
-        <ul className="absolute bottom-4 left-4 flex flex-wrap gap-2 pr-16">
-          {linked.map((project) => (
-            <li key={project.id}>
-              <TransitionLink
-                href={`/work/${slugify(project.name) || project.id}/`}
-                data-cursor="VIEW"
-                className="inline-flex min-h-9 items-center rounded-full bg-[#f3f0ea] px-4 text-sm font-semibold text-[#1d2b25] transition-colors duration-200 hover:bg-[#1d2b25] hover:text-[#f3f0ea]"
-              >
-                {project.name}
-              </TransitionLink>
-            </li>
-          ))}
-        </ul>
-      )}
-      {canPlay && (
-        <button
-          type="button"
-          aria-label={`${paused ? "Play" : "Pause"} ${service.title} video`}
-          onClick={() => setPaused((prev) => !prev)}
-          className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-[#1d2b25]/75 text-[#f3f0ea] transition-colors duration-200 hover:bg-[#1d2b25]"
-        >
-          <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor" aria-hidden="true">
-            {paused ? (
-              <path d="M4 2.5v11l9-5.5z" />
-            ) : (
-              <path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" />
-            )}
-          </svg>
-        </button>
-      )}
-    </div>
-  );
-}
-
-export function ServicesSection({ projects = [] }: { projects?: ProjectItem[] }) {
-  const stackRef = useRef<HTMLDivElement | null>(null);
-
-  // CSS sticky does the stacking. This only shrinks a card while the next one covers it.
-  useEffect(() => {
-    if (!stackRef.current || prefersReducedMotion()) return;
+    const outer = outerRef.current;
+    if (!outer || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".service-card");
-      cards.slice(0, -1).forEach((card, idx) => {
-        const next = cards[idx + 1];
-        gsap.to(card.firstElementChild, {
-          scale: 1 - (cards.length - 1 - idx) * 0.025,
-          ease: EASE_LINEAR,
-          scrollTrigger: {
-            trigger: next,
-            start: "top bottom",
-            end: () => `top ${parseFloat(getComputedStyle(next).top) || 0}px`,
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        });
+      const units = gsap.utils.toArray<HTMLElement>("[data-unit]", outer);
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: outer,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
       });
-    }, stackRef);
+      units.forEach((unit, i) => {
+        const at = i * 0.5;
+        const kind = unit.dataset.unit;
+        if (kind === "word") {
+          gsap.set(unit, { opacity: 0.13 });
+          tl.to(unit, { opacity: 1, duration: 0.4 }, at);
+        } else if (kind === "token") {
+          gsap.set(unit, { scale: 0 });
+          tl.to(unit, { scale: 1, duration: 0.5, ease: "back.out(2)" }, at);
+        } else {
+          const marker = unit.querySelector<HTMLElement>("[data-marker]");
+          gsap.set(unit, { color: "rgba(29,43,37,0.16)" });
+          gsap.set(marker, { scaleX: 0 });
+          tl.to(unit, { color: "#1d2b25", duration: 0.3 }, at);
+          tl.to(marker, { scaleX: 1, duration: 1.2 }, at);
+          const n = String(Number(kind) + 1).padStart(2, "0");
+          const prev = String(Number(kind)).padStart(2, "0");
+          tl.call(
+            () => {
+              if (countRef.current) countRef.current.textContent = tl.scrollTrigger?.direction === -1 ? prev : n;
+            },
+            undefined,
+            at + 0.6
+          );
+        }
+      });
+      // A short hold after the last word, so the finished sentence stays in place for a moment.
+      tl.to({}, { duration: 2 });
+      if (countRef.current) countRef.current.textContent = "00";
+    }, outer);
     return () => ctx.revert();
   }, []);
 
   return (
     <>
-      <section
-        id="services"
-        className="relative bg-[#f3f0ea] px-[var(--padding-x)] pt-16 pb-10 md:pt-24"
-      >
-        <div className="flex items-center gap-1.5 text-[#1d2b25]">
-          <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55] md:size-6" />
-          <p className="h3-type">SERVICES</p>
+      <section id="services" className="relative bg-[#f3f0ea] text-[#1d2b25]">
+        <div ref={outerRef} className="services-manifesto">
+          <div className="services-stage px-[var(--padding-x)]">
+            <div className="mx-auto w-full max-w-[1240px]">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <AsteriskIcon className="spin-asterisk size-5 text-[#0f7a55] md:size-6" />
+                  <p className="h3-type">SERVICES</p>
+                </div>
+                <p className="font-headline text-xl text-[#1d2b25]/45 tabular-nums md:text-2xl" aria-hidden="true">
+                  <span ref={countRef} className="text-[#1d2b25]">
+                    {TOTAL}
+                  </span>{" "}
+                  / {TOTAL}
+                </p>
+              </div>
+
+              <h2 className="mt-8 text-[clamp(1.9rem,4.5vw,4.4rem)] leading-[1.16] font-medium tracking-[-0.025em] md:mt-12">
+                {SENTENCE.map((part, i) => {
+                  if ("word" in part) {
+                    return (
+                      <Fragment key={i}>
+                        {i > 0 && !part.word.startsWith(",") ? " " : ""}
+                        <span data-unit="word">{part.word}</span>
+                      </Fragment>
+                    );
+                  }
+                  if ("token" in part) {
+                    return (
+                      <Fragment key={i}>
+                        {" "}
+                        <span
+                          data-unit="token"
+                          aria-hidden="true"
+                          className="inline-grid size-[0.78em] place-items-center rounded-full bg-[#0f7a55] align-[-0.08em] text-[#f3f0ea]"
+                        >
+                          <AsteriskIcon className="spin-asterisk size-[56%]" />
+                        </span>
+                      </Fragment>
+                    );
+                  }
+                  const service = SERVICES[part.service];
+                  const on = active === part.service;
+                  return (
+                    <Fragment key={i}>
+                      {" "}
+                      <span
+                        data-unit={part.service}
+                        onMouseEnter={() => setActive(part.service)}
+                        onMouseLeave={() => setActive(-1)}
+                        className={`relative isolate inline-block px-[0.14em] pt-[0.06em] align-[-0.04em] font-headline text-[1.2em] leading-[0.9] font-normal tracking-normal uppercase transition-colors duration-300 ${on ? "text-[#f3f0ea]!" : ""}`}
+                      >
+                        <span
+                          data-marker
+                          aria-hidden="true"
+                          className={`absolute inset-x-0 top-[0.02em] bottom-[0.06em] -z-10 origin-left rounded-[0.12em] transition-colors duration-300 ${on ? "bg-[#1d2b25]" : "bg-[#ff9ec4]"}`}
+                        />
+                        {part.label}
+                        <sup
+                          className={`relative top-[0.25em] ml-[0.12em] align-top text-[0.3em] transition-colors duration-300 ${on ? "text-[#ff9ec4]" : "text-[#0f7a55]"}`}
+                        >
+                          {String(part.service + 1).padStart(2, "0")}
+                        </sup>
+                        <span className="sr-only"> ({service.title})</span>
+                      </span>
+                    </Fragment>
+                  );
+                })}
+              </h2>
+            </div>
+          </div>
         </div>
 
-        <div ref={stackRef} className="service-stack mx-auto mt-8 max-w-[1240px] md:mt-12">
-          {SERVICES.map((service, idx) => {
-            const style = CARD_STYLES[service.id];
-            return (
-              <div
+        {/* Index of the three services, all details visible */}
+        <div className="services-index relative px-[var(--padding-x)] pb-16 md:pb-24">
+          <ul className="mx-auto grid max-w-[1240px] border-t border-[#1d2b25] md:grid-cols-3">
+            {SERVICES.map((service, idx) => (
+              <li
                 key={service.id}
-                className="service-card"
-                style={{ "--i": idx, "--after": SERVICES.length - 1 - idx } as React.CSSProperties}
+                className={`border-b border-[#1d2b25]/18 transition-opacity duration-400 md:border-b-0 md:px-7 md:first:pl-0 md:last:pr-0 md:not-first:border-l ${active >= 0 && active !== idx ? "opacity-35" : ""}`}
+                onMouseEnter={() => setActive(idx)}
+                onMouseLeave={() => setActive(-1)}
               >
-                <article
-                  className={`flex h-full origin-top flex-col overflow-hidden rounded-[24px] md:grid md:grid-cols-[1.35fr_1fr] md:rounded-[30px] ${style.card}`}
+                <TransitionLink
+                  href={`/about/#${service.id}`}
+                  data-cursor="READ"
+                  aria-label={`${service.title}: see details`}
+                  className="group flex h-full flex-col py-6 md:pt-5 md:pb-1"
+                  style={{ "--num": NUMBER_COLORS[idx] } as React.CSSProperties}
                 >
-                  {/* Phones: title, video, then text, so the video stays in view longest. */}
-                  <div className="contents md:flex md:flex-col md:justify-between md:gap-4 md:px-8 md:pb-8">
-                    <h2 className="flex h-[var(--service-strip)] shrink-0 items-center gap-3 px-5 font-headline text-[8.4vw] leading-none whitespace-nowrap uppercase sm:text-[2.75rem] md:gap-5 md:px-0 md:text-[clamp(2rem,5vw,4.25rem)]">
-                      <span className={`text-xl tabular-nums md:text-2xl ${style.accent}`}>
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      {service.title}
-                    </h2>
-                    <div className="order-1 px-5 pt-4 pb-5 md:order-none md:p-0">
-                      <p className="max-w-[36ch] text-base leading-snug font-medium md:text-xl lg:text-2xl">
-                        {service.description}
-                      </p>
-                      <ul className="mt-2.5 text-[13px] leading-relaxed md:mt-6 md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-1.5 md:text-[15px] md:leading-snug">
-                        {service.items.map(({ name }) => (
-                          <li
-                            key={name}
-                            className="inline not-last:after:content-['\00a0·_'] md:block md:not-last:after:content-none"
-                          >
-                            {name}
-                          </li>
-                        ))}
-                      </ul>
-                      <TransitionLink
-                        href={`/about/#${service.id}`}
-                        aria-label={`See details about ${service.title}`}
-                        data-cursor="READ"
-                        className="mt-3 inline-block text-sm font-bold underline underline-offset-4 md:mt-6 md:text-base"
-                      >
-                        See details
-                      </TransitionLink>
-                    </div>
-                  </div>
-                  <ServiceMedia service={service} projects={projects} />
-                </article>
-              </div>
-            );
-          })}
+                  <span
+                    className={`services-num font-headline text-[64px] leading-[0.8] md:text-[96px] ${active === idx ? "is-on" : ""}`}
+                    aria-hidden="true"
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-4 font-headline text-[28px] leading-none uppercase md:text-[30px]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#1d2b25]/80 md:min-h-[4.7em]">
+                    {service.description}
+                  </p>
+                  <ul className="mt-4 mb-6 grid grid-cols-2 gap-x-3.5 gap-y-1.5 text-[13.5px] leading-snug">
+                    {service.items.map(({ name }) => (
+                      <li key={name}>
+                        <span className="font-bold text-[#0f7a55]" aria-hidden="true">
+                          +{" "}
+                        </span>
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-auto inline-flex items-center gap-2.5 text-sm font-bold">
+                    See details
+                    <span
+                      className="flex size-[30px] items-center justify-center rounded-full border border-current text-[13px] transition-transform duration-300 group-hover:-rotate-45"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </span>
+                </TransitionLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

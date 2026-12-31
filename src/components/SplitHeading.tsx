@@ -27,10 +27,6 @@ interface SplitHeadingProps {
   suffix?: React.ReactNode;
 }
 
-export function countSplitChars(lines: string[]): number {
-  return lines.join("").replace(/\s/g, "").length;
-}
-
 export function SplitHeading({
   lines,
   as = "h1",

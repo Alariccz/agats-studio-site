@@ -2,8 +2,6 @@
 
 export const EASE_OUT = "power3.out";
 export const EASE_IO = "power2.inOut";
-export const EASE_HEADER = "power2.out";
-export const EASE_PINWHEEL_IN = "back.out(1.7)";
 export const EASE_LINEAR = "none";
 
 export const DUR = {

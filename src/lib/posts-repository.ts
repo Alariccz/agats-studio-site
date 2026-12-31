@@ -225,12 +225,6 @@ export async function listPosts(filter?: ListPostsFilter): Promise<ManagedPost[]
   return applyFilters(items, filter);
 }
 
-export async function getPublishedPosts(
-  filter?: Omit<ListPostsFilter, "status">
-): Promise<ManagedPost[]> {
-  return listPosts({ ...filter, status: "published" });
-}
-
 export async function listPostSummaries(
   filter?: ListPostsFilter & { limit?: number }
 ): Promise<ManagedPost[]> {

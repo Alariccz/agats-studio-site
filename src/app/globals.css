@@ -165,48 +165,57 @@ body {
   backdrop-filter: none;
 }
 
-/* Home services: cards stack on scroll, each title strip stays visible above the next card */
-.service-stack {
-  --service-strip: 60px;
-  --service-top: calc(var(--nav-height) + 12px);
-  display: flow-root; /* keeps the last card's margin inside the stack */
+/* Home services: the manifesto stays pinned while its words light up on scroll */
+.services-manifesto {
+  height: 180svh;
 }
 
-/* Holds the finished stack in place for a moment before it scrolls away. */
-.service-stack::after {
-  content: "";
-  display: block;
-  height: 20vh;
+.services-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--nav-height);
 }
 
-.light-motion .service-stack::after {
-  display: none;
-}
-
-@media (max-width: 639px) {
-  .service-stack::after {
-    display: none;
-  }
+/* The index rises into the stage's empty lower part as the pin releases. */
+.services-index {
+  margin-top: -12svh;
 }
 
 @media (min-width: 768px) {
-  .service-stack {
-    --service-strip: 88px;
+  .services-manifesto {
+    height: 220svh;
   }
 }
 
-.service-card {
-  position: sticky;
-  top: calc(var(--service-top) + var(--i) * var(--service-strip));
-  height: clamp(440px, calc(100svh - var(--service-top) - 2 * var(--service-strip) - 20px), 580px);
-  /* Equal release point, so the finished stack scrolls away as one piece. */
-  margin-bottom: calc(var(--after) * var(--service-strip) + 24px);
+.light-motion .services-manifesto {
+  height: auto;
 }
 
-.light-motion .service-card {
+.light-motion .services-stage {
   position: relative;
-  top: auto;
-  margin-bottom: 24px;
+  height: auto;
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+}
+
+.light-motion .services-index {
+  margin-top: 0;
+}
+
+/* Outlined service number; it fills with the service colour on hover */
+.services-num {
+  color: transparent;
+  -webkit-text-stroke: 1.2px #1d2b25;
+  transition: color 0.4s, -webkit-text-stroke-color 0.4s;
+}
+
+.services-num.is-on {
+  color: var(--num);
+  -webkit-text-stroke-color: var(--num);
 }
 
 /* Marquee animation (30s linear infinite, paused on hover) */

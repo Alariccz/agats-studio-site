@@ -50,15 +50,6 @@ function getR2Client(cfg: R2Config): S3Client {
   return globalForR2.__agatsR2Client;
 }
 
-export function getR2PublicUrl(key: string): string {
-  const cfg = getR2Config();
-  if (!cfg) {
-    throw new Error("Cloudflare R2 is not configured.");
-  }
-  const cleanKey = key.replace(/^\/+/, "");
-  return `${cfg.publicUrl}/${cleanKey}`;
-}
-
 export async function uploadToR2(params: {
   key: string;
   body: Buffer | Uint8Array;

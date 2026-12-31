@@ -180,7 +180,7 @@ export function HomePageClient({
       </section>
 
       {/* SECTION 2 & 3: Services Accordion + Emerald Pill CTA */}
-      <ServicesSection projects={projects} />
+      <ServicesSection />
 
       <ProcessSection />
 

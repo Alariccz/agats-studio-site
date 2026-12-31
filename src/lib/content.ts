@@ -9,7 +9,6 @@ export interface ServiceItem {
   deliverables: string[];
   /** Project names from the admin panel that show this service. */
   work: string[];
-  motif: "boardwalk" | "spiral" | "shield";
 }
 
 export interface ProjectItem {
@@ -188,7 +187,6 @@ export const SERVICES: ServiceItem[] = [
       "Campaign key visuals",
     ],
     work: ["Klowong", "Stillroom"],
-    motif: "shield",
   },
   {
     id: "digital-presence",
@@ -229,7 +227,6 @@ export const SERVICES: ServiceItem[] = [
       "Ready-to-post content",
     ],
     work: ["Stayo", "Lokala Coffee"],
-    motif: "boardwalk",
   },
   {
     id: "performance-growth",
@@ -270,16 +267,8 @@ export const SERVICES: ServiceItem[] = [
       "Regular reports in plain language",
     ],
     work: [],
-    motif: "spiral",
   },
 ];
-
-export const PROJECTS: ProjectItem[] = [];
-
-export const CLIENT_LOGOS: {
-  name: string;
-  style: "pill" | "bubble" | "arc" | "box" | "dot" | "underline";
-}[] = [];
 
 export const TESTIMONIALS: TestimonialItem[] = [];
 
